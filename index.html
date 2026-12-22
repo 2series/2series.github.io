@@ -6,7 +6,7 @@
   <title>Rihad Variawa — Principal Software Engineer</title>
   <meta name="description" content="Principal Software Engineer · 12+ years shipping high-throughput distributed systems across London, South Africa, Shanghai, and Seoul." />
   <meta property="og:title" content="Rihad Variawa — Principal Software Engineer" />
-  <meta property="og:description" content="Interactive 3D globe, live backpressure load simulator, MCP guardrail demo, and 12 years of distributed systems receipts." />
+  <meta property="og:description" content="Interactive 3D globe, live weather &amp; news wire, backpressure load simulator, MCP guardrail demo, and 12 years of distributed systems receipts." />
   <meta property="og:image" content="https://github.com/2series.png?size=400" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23dfba74'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +42,7 @@
       --bg: #f6f4ef;
       --surface: rgba(255, 255, 255, 0.9);
       --surface-solid: #ffffff;
-      --surface-deep: rgba(241, 245, 249, 0.9);
+      --surface-deep: rgba(241, 245, 249, 0.92);
       --header-bg: rgba(246, 244, 239, 0.86);
       --line: rgba(15, 23, 42, 0.1);
       --line-strong: rgba(15, 23, 42, 0.2);
@@ -187,9 +187,36 @@
     .pill-btn:hover { border-color: var(--gold); color: var(--gold); }
     .pill-btn.tldr { border-color: rgba(223, 186, 116, 0.45); color: var(--gold); }
 
+    /* Live Pulse Bar */
+    .live-pulse-bar {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-deep);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .live-pulse-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 7px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .live-pulse-inner::-webkit-scrollbar { display: none; }
+    .pulse-tag { color: var(--cyan); font-weight: 600; flex-shrink: 0; }
+    .pulse-sep { color: var(--line-strong); flex-shrink: 0; }
+    .live-pulse-inner a { flex-shrink: 0; transition: color 0.15s ease; }
+    .live-pulse-inner a:hover { color: var(--gold); }
+    .live-pulse-inner strong { color: var(--ink); font-weight: 600; }
+
     /* Hero */
     .hero {
-      padding: 54px 0 48px;
+      padding: 50px 0 46px;
       display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; align-items: center;
     }
 
@@ -257,7 +284,7 @@
     .globe-topbar strong { color: var(--ink); }
 
     .globe-stage {
-      position: relative; width: 100%; height: 375px; cursor: grab;
+      position: relative; width: 100%; height: 370px; cursor: grab;
       overflow: hidden; border-radius: 12px; margin-top: 8px;
       background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 72%);
     }
@@ -310,6 +337,39 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic; font-size: 1.18rem; line-height: 1.3; color: var(--ink);
     }
+
+    .city-wx-news {
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-deep);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      display: grid;
+      gap: 8px;
+    }
+    .wx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .wx-row strong { color: var(--cyan); }
+    .wx-row span { color: var(--muted); }
+    .news-list { display: grid; gap: 5px; min-height: 48px; }
+    .news-list a {
+      color: var(--text);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s ease;
+    }
+    .news-list a:hover { color: var(--gold); }
+    .news-list a::before { content: "↗ "; color: var(--gold); }
 
     /* Metric Band */
     .metric-band {
@@ -376,9 +436,7 @@
     }
     .slider-row label { color: var(--muted); }
     .slider-row strong { color: var(--ink); min-width: 82px; }
-    input[type="range"] {
-      flex: 1; min-width: 140px; accent-color: var(--cyan); cursor: pointer;
-    }
+    input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--cyan); cursor: pointer; }
 
     .toggle-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .sim-toggle {
@@ -613,8 +671,8 @@
       .nav-links { display: none; }
       .globe-stage { height: 310px; }
       .city-pills { grid-template-columns: repeat(2, 1fr); }
-      .sim-kpis { grid-template-columns: repeat(3, 1fr); }
-      .wrap { padding: 0 18px; }
+      .kpi .kv { font-size: 0.92rem; }
+      .wrap, .live-pulse-inner { padding-left: 18px; padding-right: 18px; }
     }
   </style>
 </head>
@@ -646,6 +704,13 @@
       </div>
     </div>
   </header>
+
+  <div class="live-pulse-bar">
+    <div class="live-pulse-inner" id="livePulse">
+      <span class="pulse-tag">● LIVE</span>
+      <span>Syncing GitHub &amp; engineering wire…</span>
+    </div>
+  </div>
 
   <main id="top" class="wrap">
     <!-- HERO -->
@@ -679,7 +744,7 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE 3D GLOBE (NO NASA LABEL, LIVE CLOCKS & FIBER RTT) -->
+      <!-- INTERACTIVE 3D GLOBE + LIVE WEATHER & HEADLINES -->
       <div class="globe-card">
         <div class="globe-topbar">
           <span><strong>GLOBAL FOOTPRINT</strong> · 2010–2026</span>
@@ -705,6 +770,16 @@
           </div>
           <div class="city-story" id="cityStory">“Home base. Rebuilt Tier-1 bank Postgres with zero downtime.”</div>
         </div>
+
+        <div class="city-wx-news">
+          <div class="wx-row">
+            <strong id="wxMain">Weather loading…</strong>
+            <span id="wxSub"></span>
+          </div>
+          <div class="news-list" id="cityNews">
+            <span>Fetching live headlines…</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -725,7 +800,6 @@
       </div>
 
       <div class="lab-grid reveal">
-        <!-- LOAD SIMULATOR -->
         <div class="lab-card">
           <div class="lab-head">
             <div>
@@ -761,7 +835,6 @@
           <div class="sim-verdict" id="simVerdict">Gateway returns HTTP 202 + UUID immediately; workers drain safely at steady pace.</div>
         </div>
 
-        <!-- PYDANTIC / MCP GUARDRAIL DEMO -->
         <div class="lab-card">
           <div class="lab-head">
             <div>
@@ -994,10 +1067,15 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // Safe HTML & URL helpers
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const safeUrl = (u = "") => (/^https?:\/\//i.test(u) ? u : "#");
     const getEmail = () => ["rihadv021", "gmail.com"].join("@");
 
     const haversineKm = (lat1, lon1, lat2, lon2) => {
-      const toRad = (d) => d * Math.PI / 180;
+      const toRad = (d) => (d * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
@@ -1027,11 +1105,18 @@
       }
     };
 
+    const WMO = {
+      0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+      45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+      61: "Light rain", 63: "Rain", 65: "Heavy rain", 71: "Light snow",
+      73: "Snow", 80: "Showers", 81: "Showers", 95: "Thunderstorm"
+    };
+
     const CITIES = [
-      { id: "jhb", label: "Joburg", title: "Johannesburg, South Africa", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", story: "“Home base. Rebuilt Tier-1 bank Postgres with zero downtime.”" },
-      { id: "ldn", label: "London", title: "London, United Kingdom", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", story: "“Making LangGraph & MCP agents safe enough for enterprise prod.”" },
-      { id: "sha", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", story: "“Keeping event pipes calm when markets go vertical.”" },
-      { id: "sel", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", story: "“Where I learned sub-5ms still feels slow when order books swing.”" }
+      { id: "jhb", label: "Joburg", title: "Johannesburg, South Africa", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", q: "Johannesburg tech OR South Africa", story: "“Home base. Rebuilt Tier-1 bank Postgres with zero downtime.”" },
+      { id: "ldn", label: "London", title: "London, United Kingdom", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", q: "London AI OR fintech", story: "“Making LangGraph & MCP agents safe enough for enterprise prod.”" },
+      { id: "sha", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", q: "Shanghai tech OR AI", story: "“Keeping event pipes calm when markets go vertical.”" },
+      { id: "sel", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", q: "Seoul tech OR semiconductor", story: "“Where I learned sub-5ms still feels slow when order books swing.”" }
     ];
 
     const ARCS = [
@@ -1041,14 +1126,12 @@
       { startLat: CITIES[2].lat, startLng: CITIES[2].lng, endLat: CITIES[3].lat, endLng: CITIES[3].lng }
     ];
 
-    // Two subtle tilted orbital satellite paths
     const makeOrbit = (inc, offset, alt) => {
       const pts = [];
       for (let i = 0; i <= 120; i++) {
         const lng = -180 + i * 3;
         const rad = ((lng + offset) * Math.PI) / 180;
-        const lat = Math.sin(rad) * inc;
-        pts.push([lat, lng, alt]);
+        pts.push([Math.sin(rad) * inc, lng, alt]);
       }
       return { coords: pts };
     };
@@ -1095,7 +1178,110 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    // Globe
+    // ================= LIVE PULSE BAR =================
+    const loadPulse = async () => {
+      const parts = [];
+      try {
+        const gh = await fetch("https://api.github.com/users/2series/events/public?per_page=8").then((r) => r.json());
+        const push = Array.isArray(gh) && gh.find((e) => e.type === "PushEvent");
+        if (push && push.repo && push.repo.name) {
+          const repoName = esc(push.repo.name.replace("2series/", ""));
+          const repoHref = esc(safeUrl(`https://github.com/${push.repo.name}`));
+          parts.push(`<a href="${repoHref}" target="_blank" rel="noreferrer">Latest push: <strong>${repoName}</strong></a>`);
+        }
+      } catch {}
+      try {
+        const hn = await fetch("https://hn.algolia.com/api/v1/search_by_date?query=langgraph%20OR%20kafka%20OR%20postgres%20OR%20kubernetes&tags=story&hitsPerPage=3").then((r) => r.json());
+        (hn.hits || []).forEach((h) => {
+          if (!h.title) return;
+          const url = esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`));
+          const title = esc(String(h.title).slice(0, 60));
+          parts.push(`<a href="${url}" target="_blank" rel="noreferrer" title="${esc(h.title)}">${title}</a>`);
+        });
+      } catch {}
+      const bar = document.getElementById("livePulse");
+      if (parts.length && bar) {
+        bar.innerHTML = `<span class="pulse-tag">● LIVE</span>` + parts.join(`<span class="pulse-sep">·</span>`);
+      } else if (bar) {
+        bar.innerHTML = `<span class="pulse-tag">● LIVE</span><span>Remote across UK / EU / US EST · SAST (UTC+2)</span>`;
+      }
+    };
+    loadPulse();
+
+    // ================= LIVE CITY WEATHER & HEADLINES (WITH ABORT GUARD) =================
+    let cityReqToken = 0;
+    let cityCtrl = null;
+    const loadCityLive = async (city) => {
+      const token = ++cityReqToken;
+      if (cityCtrl) cityCtrl.abort();
+      cityCtrl = new AbortController();
+      const { signal } = cityCtrl;
+
+      const wxMain = document.getElementById("wxMain");
+      const wxSub = document.getElementById("wxSub");
+      const newsEl = document.getElementById("cityNews");
+
+      wxMain.textContent = `${city.label}: loading…`;
+      wxSub.textContent = "";
+      newsEl.innerHTML = `<span>Fetching live headlines…</span>`;
+
+      // Weather (Open-Meteo)
+      try {
+        const w = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lng}&current=temperature_2m,weather_code,wind_speed_10m,is_day`,
+          { signal }
+        ).then((r) => r.json());
+        if (token !== cityReqToken) return;
+        const cur = w.current;
+        if (cur) {
+          const cond = WMO[cur.weather_code] || "Clear";
+          const icon = cur.is_day ? "☀" : "☾";
+          wxMain.textContent = `${icon} ${city.label} · ${Math.round(cur.temperature_2m)}°C · ${cond}`;
+          wxSub.textContent = `Wind ${Math.round(cur.wind_speed_10m)} km/h`;
+        }
+      } catch (e) {
+        if (e.name !== "AbortError" && token === cityReqToken) {
+          wxMain.textContent = `${city.label} · Weather offline`;
+        }
+      }
+
+      // Headlines (Google News RSS via rss2json, fallback to HN Algolia)
+      try {
+        const rss = `https://news.google.com/rss/search?q=${encodeURIComponent(city.q)}&hl=en-US&gl=US&ceid=US:en`;
+        const data = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`, { signal }).then((r) => r.json());
+        if (token !== cityReqToken) return;
+        const items = (data.items || []).slice(0, 3);
+        if (items.length) {
+          newsEl.innerHTML = items.map((it) => {
+            const title = esc((it.title || "").split(" - ")[0]);
+            const href = esc(safeUrl(it.link));
+            return `<a href="${href}" target="_blank" rel="noreferrer" title="${title}">${title}</a>`;
+          }).join("");
+          return;
+        }
+        throw new Error("empty");
+      } catch (e) {
+        if (e.name === "AbortError" || token !== cityReqToken) return;
+        try {
+          const hn = await fetch(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(city.label)}&tags=story&hitsPerPage=3`, { signal }).then((r) => r.json());
+          if (token !== cityReqToken) return;
+          const hits = hn.hits || [];
+          newsEl.innerHTML = hits.length
+            ? hits.map((h) => {
+                const t = esc(h.title || "");
+                const u = esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`));
+                return `<a href="${u}" target="_blank" rel="noreferrer" title="${t}">${t}</a>`;
+              }).join("")
+            : `<span>No live stories available right now.</span>`;
+        } catch (err) {
+          if (err.name !== "AbortError" && token === cityReqToken) {
+            newsEl.innerHTML = `<span>Live headlines temporarily unavailable.</span>`;
+          }
+        }
+      }
+    };
+
+    // ================= 3D GLOBE =================
     let currentMode = "satellite";
     let world = null;
     let currentAlt = 2.05;
@@ -1123,6 +1309,7 @@
       }
       document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.id === city.id));
       tickClocks();
+      loadCityLive(city); // synced for pills, globe pins, globe labels, AND ⌘K!
       if (fly && world) {
         world.controls().autoRotate = false;
         currentAlt = 1.65;
@@ -1152,7 +1339,7 @@
         .pathDashLength(0.08).pathDashGap(0.06).pathDashAnimateTime(18000).pathStroke(0.9)
         .ringsData(CITIES).ringLat("lat").ringLng("lng").ringMaxRadius(6.5).ringPropagationSpeed(2.2).ringRepeatPeriod(1500)
         .pointsData(CITIES).pointLat("lat").pointLng("lng").pointAltitude(0.03).pointRadius(0.65)
-        .pointLabel((d) => `<b>${d.title}</b><br/>${fmtClock(d.tz)} ${d.code}`)
+        .pointLabel((d) => `<b>${esc(d.title)}</b><br/>${fmtClock(d.tz)} ${esc(d.code)}`)
         .onPointClick((c) => selectCity(c, true))
         .labelsData(CITIES).labelLat("lat").labelLng("lng").labelText("label")
         .labelSize(1.55).labelDotRadius(0.42).labelResolution(2).labelAltitude(0.04)
@@ -1183,6 +1370,9 @@
       mount.innerHTML = '<div style="height:100%;display:grid;place-items:center;font-family:JetBrains Mono,monospace;font-size:12px;color:#94a3b8;text-align:center;padding:24px;">WebGL unavailable in this browser view.</div>';
     }
 
+    // Boot initial city live weather + news
+    loadCityLive(CITIES[0]);
+
     const setMode = (mode) => {
       currentMode = mode;
       document.documentElement.setAttribute("data-theme", mode);
@@ -1191,7 +1381,7 @@
     };
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-    // ================= LAB 1: LOAD SIMULATOR =================
+    // ================= LAB 1: LOAD SIMULATOR (NO CANVAS THRASHING) =================
     let simRps = 3500, asyncOn = true, breakerOn = true;
     const history = Array(55).fill(3.2);
     const rpsSlider = document.getElementById("rpsSlider");
@@ -1255,11 +1445,16 @@
       document.getElementById("kpiQueue").textContent = `${queue.toLocaleString()} msgs`;
       document.getElementById("simVerdict").textContent = verdict;
 
-      // Draw oscilloscope
+      // Resize canvas bitmap only when dimensions actually change
       const rect = scope.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        scope.width = rect.width * dpr; scope.height = rect.height * dpr;
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (scope.width !== targetW || scope.height !== targetH) {
+          scope.width = targetW;
+          scope.height = targetH;
+        }
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const w = rect.width, h = rect.height;
         sctx.clearRect(0, 0, w, h);
@@ -1293,7 +1488,7 @@
     const gTerm = document.getElementById("guardTerm");
     const gBadge = document.getElementById("guardBadge");
     const ps = [document.getElementById("pStep1"), document.getElementById("pStep2"), document.getElementById("pStep3")];
-    const clearPipe = () => ps.forEach((p) => p.className = "pipe-node");
+    const clearPipe = () => ps.forEach((p) => (p.className = "pipe-node"));
 
     document.getElementById("btnValid").addEventListener("click", () => {
       clearPipe(); ps[0].classList.add("pass");
@@ -1322,6 +1517,11 @@
     });
 
     // ================= MODALS: SEARCHABLE ⌘K & TL;DR =================
+    const cmdBackdrop = document.getElementById("cmdBackdrop");
+    const cmdSearch = document.getElementById("cmdSearch");
+    const cmdList = document.getElementById("cmdList");
+    const tldrBackdrop = document.getElementById("tldrBackdrop");
+
     const ACTIONS = [
       { label: "Open 20-Second Executive Brief (TL;DR)", hint: "Quick read", run: () => tldrBackdrop.classList.add("open") },
       { label: "Try Live Lab · Load Simulator & Guardrail", hint: "01", href: "#lab" },
@@ -1342,18 +1542,13 @@
       { label: "Open Medium", hint: "↗", url: "https://medium.com/@rihadvariawa" }
     ];
 
-    const cmdBackdrop = document.getElementById("cmdBackdrop");
-    const cmdSearch = document.getElementById("cmdSearch");
-    const cmdList = document.getElementById("cmdList");
-    const tldrBackdrop = document.getElementById("tldrBackdrop");
-
     const renderCmd = (q = "") => {
       const f = q.trim().toLowerCase();
       cmdList.innerHTML = "";
       ACTIONS.filter((a) => !f || a.label.toLowerCase().includes(f) || a.hint.toLowerCase().includes(f)).forEach((a) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "cmd-item";
-        b.innerHTML = `<span>${a.label}</span><span class="hint">${a.hint}</span>`;
+        b.innerHTML = `<span>${esc(a.label)}</span><span class="hint">${esc(a.hint)}</span>`;
         b.addEventListener("click", () => {
           cmdBackdrop.classList.remove("open");
           if (a.href) document.querySelector(a.href)?.scrollIntoView({ behavior: "smooth" });

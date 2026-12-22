@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design Lab — Rihad Variawa</title>
-  <meta name="description" content="Interactive step-by-step distributed systems, event streaming, and agent swarm playground by Rihad Variawa." />
+  <title>Production Systems Lab — Rihad Variawa</title>
+  <meta name="description" content="Five real-world production systems built by Rihad Variawa: interactive walkthroughs of failures, trade-offs, and fixes." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='32' fill='%2322c55e'%3ESD%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
       --line-strong: rgba(255, 255, 255, 0.16);
       --ink: #f3f4f6;
       --text: #b7c0cd;
-      --muted: #6f7a8a;
+      --muted: #707c8e;
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.13);
       --purple: #a78bfa;
@@ -58,17 +58,16 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
 
-    /* Top App Bar */
     .topbar {
       height: 54px; padding: 0 18px;
       border-bottom: 1px solid var(--line); background: var(--panel);
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       position: sticky; top: 0; z-index: 50;
     }
-    .tb-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .tb-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .logo {
       display: flex; align-items: center; gap: 8px;
-      font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 13.5px; font-weight: 700; color: var(--ink);
       white-space: nowrap;
     }
     .logo span { color: var(--green); }
@@ -77,11 +76,12 @@
       background: var(--green-soft); border: 1px solid var(--green);
       display: grid; place-items: center; font-size: 12px; color: var(--green);
     }
-    .tb-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .tb-tabs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .tb-tabs::-webkit-scrollbar { display: none; }
     .tb-tab {
       border: 1px solid transparent; background: transparent; color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 500;
-      padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500;
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
     }
     .tb-tab.active { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
     .tb-tab:hover { color: var(--ink); }
@@ -99,17 +99,12 @@
       display: grid; place-items: center; font-size: 14px;
     }
 
-    /* 3-Panel Shell */
-    .shell {
-      display: grid;
-      grid-template-columns: 245px 1fr 330px;
-      min-height: calc(100vh - 54px);
-    }
+    .shell { display: grid; grid-template-columns: 260px 1fr 345px; min-height: calc(100vh - 54px); }
 
     /* Left Sidebar */
     .side {
       border-right: 1px solid var(--line); background: var(--panel);
-      padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 12px;
     }
     .side-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -117,13 +112,13 @@
     }
     .side-head strong { color: var(--ink); font-size: 12px; }
     .folder-title {
-      padding: 6px 8px; font-family: "JetBrains Mono", monospace; font-size: 11px;
+      padding: 6px 8px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
       color: var(--muted); display: flex; justify-content: space-between;
     }
-    .lesson-list { display: grid; gap: 4px; }
+    .lesson-list { display: grid; gap: 5px; }
     .lesson-btn {
       width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
-      color: var(--text); font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+      color: var(--text); font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.35;
       padding: 9px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
       transition: all 0.15s ease;
     }
@@ -146,12 +141,10 @@
     .sp-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.3s ease; }
 
     /* Center Stage */
-    .center {
-      padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
-    }
+    .center { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
     .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-    .title-row h1 { font-family: "JetBrains Mono", monospace; font-size: clamp(1.35rem, 2.3vw, 1.85rem); color: var(--ink); letter-spacing: -0.02em; }
+    .title-row h1 { font-family: "JetBrains Mono", monospace; font-size: clamp(1.25rem, 2.1vw, 1.75rem); color: var(--ink); letter-spacing: -0.02em; }
     .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .m-pill {
       font-family: "JetBrains Mono", monospace; font-size: 10.5px;
@@ -184,7 +177,7 @@
       font-family: "JetBrains Mono", monospace;
     }
     .st-tile .sl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .st-tile .sv { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .st-tile .sv { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
     .st-tile .sv.bad { color: var(--red); }
     .st-tile .sv.good { color: var(--green); }
     .st-tile .sv.warn { color: var(--amber); }
@@ -192,8 +185,7 @@
     .play-btns { display: flex; gap: 6px; }
     .p-btn {
       border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 11px;
-      padding: 6px 11px; border-radius: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 11px; border-radius: 8px;
     }
     .p-btn:hover { border-color: var(--green); color: var(--green); }
 
@@ -201,25 +193,20 @@
     #stageSvg { width: 100%; height: 320px; max-width: 760px; overflow: visible; }
 
     .legend {
-      padding: 8px 14px 10px; border-top: 1px solid var(--line);
-      background: var(--panel);
+      padding: 8px 14px 10px; border-top: 1px solid var(--line); background: var(--panel);
       display: flex; gap: 14px; flex-wrap: wrap;
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
     }
     .lg { display: inline-flex; align-items: center; gap: 6px; }
     .lg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 
-    /* Bottom Stepper */
-    .stepper {
-      border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
-      padding: 12px 16px;
-    }
+    .stepper { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 16px; }
     .step-top {
       display: flex; justify-content: space-between; margin-bottom: 10px;
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
     }
     .step-top strong { color: var(--ink); }
-    .step-nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; position: relative; }
+    .step-nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
     .step-node {
       border: 1px solid transparent; background: transparent; padding: 6px 4px; border-radius: 8px;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -236,7 +223,7 @@
     /* Right Narrative Panel */
     .right {
       border-left: 1px solid var(--line); background: var(--panel);
-      padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;
+      padding: 18px 16px; display: flex; flex-direction: column; gap: 13px;
     }
     .r-top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
     .kind-pill {
@@ -246,13 +233,13 @@
     .kind-pill.problem { border-color: var(--red); color: var(--red); background: var(--red-soft); }
     .kind-pill.solution { border-color: var(--green); color: var(--green); background: var(--green-soft); }
 
-    .right h2 { font-family: "JetBrains Mono", monospace; font-size: 1.08rem; line-height: 1.3; color: var(--ink); }
-    .r-body { font-size: 0.89rem; line-height: 1.62; color: var(--text); }
+    .right h2 { font-family: "JetBrains Mono", monospace; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
+    .r-body { font-size: 0.88rem; line-height: 1.62; color: var(--text); }
     .r-body strong { color: var(--ink); }
 
     .callout {
       border-radius: 10px; padding: 11px 13px; font-family: "JetBrains Mono", monospace;
-      font-size: 11px; line-height: 1.55;
+      font-size: 10.8px; line-height: 1.55;
     }
     .callout .ct { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
     .callout.idea { border: 1px solid rgba(167, 139, 250, 0.45); background: var(--purple-soft); color: var(--ink); }
@@ -260,17 +247,14 @@
     .callout.warn { border: 1px solid rgba(239, 68, 68, 0.45); background: var(--red-soft); color: var(--ink); }
     .callout.warn .ct { color: var(--red); }
 
-    .changes { font-family: "JetBrains Mono", monospace; font-size: 11px; display: grid; gap: 5px; }
+    .changes { font-family: "JetBrains Mono", monospace; font-size: 10.8px; display: grid; gap: 5px; }
     .ch-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
     .ch-plus { color: var(--green); }
     .ch-minus { color: var(--red); }
     .ch-tilde { color: var(--amber); }
 
     .nav-btns { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
-    .nb {
-      padding: 10px 12px; border-radius: 9px; font-family: "JetBrains Mono", monospace;
-      font-size: 11.5px; font-weight: 600;
-    }
+    .nb { padding: 10px 12px; border-radius: 9px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600; }
     .nb.back { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
     .nb.back:disabled { opacity: 0.35; cursor: not-allowed; }
     .nb.next { border: 1px solid var(--green); background: var(--green-soft); color: var(--green); }
@@ -279,14 +263,14 @@
 
     .learn-box {
       border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; display: grid; gap: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 10.2px; display: grid; gap: 6px;
     }
     .learn-box .lt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
     .lk { display: flex; gap: 7px; color: var(--muted); }
     .lk.checked { color: var(--ink); }
     .lk.checked b { color: var(--green); }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1140px) {
       .shell { grid-template-columns: 1fr; }
       .side { border-right: none; border-bottom: 1px solid var(--line); }
       .right { border-left: none; border-top: 1px solid var(--line); }
@@ -297,7 +281,7 @@
 <body>
   <header class="topbar">
     <div class="tb-left">
-      <a class="logo" href="index.html"><span class="logo-ico">⚡</span>System <span>Design Lab</span></a>
+      <a class="logo" href="index.html"><span class="logo-ico">⚡</span>Production <span>Systems Lab</span></a>
       <div class="tb-tabs" id="topTabs"></div>
     </div>
     <div class="tb-right">
@@ -307,20 +291,18 @@
   </header>
 
   <div class="shell">
-    <!-- Left Course Sidebar -->
     <aside class="side">
-      <div class="side-head"><strong>Playgrounds</strong><span>3 live labs</span></div>
+      <div class="side-head"><strong>5 Real Systems</strong><span>30 steps</span></div>
       <div>
-        <div class="folder-title"><span>01. Distributed Systems</span><span id="doneLabel">0/3</span></div>
+        <div class="folder-title"><span>My Actual Builds</span><span id="doneLabel">0/5</span></div>
         <div class="lesson-list" id="lessonList"></div>
       </div>
       <div class="side-progress">
-        <div class="sp-top"><span>PROGRESS</span><b id="progText">1 / 18 steps</b></div>
+        <div class="sp-top"><span>PROGRESS</span><b id="progText">1 / 30 steps</b></div>
         <div class="sp-track"><div class="sp-fill" id="progFill"></div></div>
       </div>
     </aside>
 
-    <!-- Center Interactive Canvas -->
     <main class="center">
       <div class="crumb" id="crumb"></div>
       <div class="title-row">
@@ -344,21 +326,20 @@
         <div class="svg-wrap">
           <svg id="stageSvg" viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
-        <div class="legend" id="legend">
-          <span class="lg"><i style="background:#c4b5fd"></i>write / data flow</span>
-          <span class="lg"><i style="background:#f59e0b"></i>queue / vote</span>
-          <span class="lg"><i style="background:#22c55e"></i>heartbeat / pass</span>
-          <span class="lg"><i style="background:#ef4444"></i>error / cut link</span>
+        <div class="legend">
+          <span class="lg"><i style="background:#c4b5fd"></i>data / payload</span>
+          <span class="lg"><i style="background:#f59e0b"></i>queue / trade-off</span>
+          <span class="lg"><i style="background:#22c55e"></i>verified / live</span>
+          <span class="lg"><i style="background:#ef4444"></i>broken / blocked</span>
         </div>
       </div>
 
       <div class="stepper">
-        <div class="step-top"><strong>IN THIS LAB</strong><span id="stepCount">Step 1 of 6</span></div>
+        <div class="step-top"><strong>WALKTHROUGH</strong><span id="stepCount">Step 1 of 6</span></div>
         <div class="step-nodes" id="stepNodes"></div>
       </div>
     </main>
 
-    <!-- Right Story Panel -->
     <aside class="right">
       <div class="r-top"><span id="rStepNum">STEP 1 / 6</span><span class="kind-pill" id="kindPill">SETUP</span></div>
       <h2 id="rTitle"></h2>
@@ -371,7 +352,7 @@
       </div>
       <div class="kb-hint">← → step · R replay · Space pause</div>
       <div class="learn-box">
-        <div class="lt">YOU'LL LEARN</div>
+        <div class="lt">INTERVIEW TAKEAWAYS</div>
         <div id="learnList"></div>
       </div>
     </aside>
@@ -387,384 +368,581 @@
         <ellipse cx="0" cy="-16" rx="34" ry="11" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
         <line x1="-18" y1="2" x2="18" y2="2" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
         <line x1="-18" y1="11" x2="18" y2="11" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
-        <rect x="40" y="-4" width="${Math.max(66, label.length * 7.8 + 16)}" height="22" rx="11" fill="#101318" stroke="rgba(255,255,255,0.2)"/>
-        <text x="${48 + Math.max(50, label.length * 7.8) / 2}" y="11" fill="#f3f4f6" font-family="JetBrains Mono" font-size="11" text-anchor="middle">${label}</text>
-        ${badge ? `<rect x="-56" y="-46" width="${Math.max(92, badge.length * 6.9 + 18)}" height="22" rx="11" fill="#101318" stroke="${bCol}" stroke-width="1.3"/><text x="${-56 + Math.max(92, badge.length * 6.9 + 18)/2}" y="-31" fill="${bCol}" font-family="JetBrains Mono" font-size="10.5" font-weight="600" text-anchor="middle">${badge}</text>` : ""}
+        <rect x="40" y="-4" width="${Math.max(66, label.length * 7.5 + 16)}" height="22" rx="11" fill="#101318" stroke="rgba(255,255,255,0.2)"/>
+        <text x="${48 + Math.max(50, label.length * 7.5) / 2}" y="11" fill="#f3f4f6" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">${label}</text>
+        ${badge ? `<rect x="-56" y="-46" width="${Math.max(92, badge.length * 6.8 + 18)}" height="22" rx="11" fill="#101318" stroke="${bCol}" stroke-width="1.3"/><text x="${-56 + Math.max(92, badge.length * 6.8 + 18)/2}" y="-31" fill="${bCol}" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle">${badge}</text>` : ""}
       </g>`;
 
     const appHex = (x, y, line1, line2 = "", col = "#60a5fa") => `
       <g transform="translate(${x},${y})">
         <polygon points="0,-34 36,-17 36,19 0,36 -36,19 -36,-17" fill="#3b5e8c" stroke="${col}" stroke-width="1.6"/>
         <polygon points="0,-34 36,-17 0,0 -36,-17" fill="#60a5fa" opacity="0.35"/>
-        <text x="0" y="${line2 ? -2 : 4}" fill="#f8fafc" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">${line1}</text>
-        ${line2 ? `<text x="0" y="13" fill="#dbeafe" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">${line2}</text>` : ""}
+        <text x="0" y="${line2 ? -2 : 4}" fill="#f8fafc" font-family="JetBrains Mono" font-size="10.8" font-weight="700" text-anchor="middle">${line1}</text>
+        ${line2 ? `<text x="0" y="13" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" text-anchor="middle">${line2}</text>` : ""}
       </g>`;
 
-    const pkt = (pathId, color, dur = "2.2s", begin = "0s", r = 4.5) =>
+    const pkt = (pathId, color, dur = "2.0s", begin = "0s", r = 4.5) =>
       `<circle r="${r}" fill="${color}"><animateMotion dur="${dur}" begin="${begin}" repeatCount="indefinite"><mpath href="#${pathId}"/></animateMotion></circle>`;
 
     const tagBox = (x, y, text, col) => `
       <g transform="translate(${x},${y})">
-        <rect x="0" y="0" width="${Math.max(82, text.length * 6.8 + 18)}" height="22" rx="11" fill="#101318" stroke="${col}" stroke-width="1.2"/>
-        <text x="${Math.max(82, text.length * 6.8 + 18)/2}" y="14.5" fill="${col}" font-family="JetBrains Mono" font-size="10.2" font-weight="600" text-anchor="middle">${text}</text>
+        <rect x="0" y="0" width="${Math.max(84, text.length * 6.7 + 18)}" height="22" rx="11" fill="#101318" stroke="${col}" stroke-width="1.2"/>
+        <text x="${Math.max(84, text.length * 6.7 + 18)/2}" y="14.5" fill="${col}" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle">${text}</text>
       </g>`;
 
     const LESSONS = [
+      // SYSTEM 1: SUB-5MS TRADING ENGINE
       {
-        id: "consensus",
-        tab: "1. Consensus & Split Brain",
-        crumb: "01. Data & Storage / Lesson 1 of 3",
-        title: "Consensus & Leader Election",
-        sub: "How a cluster agrees on one leader — even when cables break.",
-        time: "6 min",
-        level: "Principal",
+        id: "trading",
+        tab: "1. Sub-5ms Trading Engine",
+        crumb: "System 01 / APAC Prop Trading (Shanghai & Seoul)",
+        title: "Sub-5ms Algorithmic Pricing Engine",
+        sub: "Why standard HTTP loses money in $50M+/day trading—and how we tuned Linux sockets down below 5ms.",
+        time: "5 min",
+        level: "Systems / Low-Latency",
         learns: [
-          "Why naive failover causes split brain",
-          "Why majority quorums always overlap",
-          "How zombie leaders overwrite live files",
-          "How fencing tokens stop stale writes"
+          "Why REST polling misses fast order-book moves",
+          "How TCP_NODELAY & epoll eliminate kernel buffering lag",
+          "Normalizing FIX & binary exchange feeds without GC pauses",
+          "Why deterministic circuit breakers stop runaway quote loops"
         ],
         steps: [
           {
-            label: "One leader", kind: "SETUP", kCls: "",
-            title: "One leader, two followers",
-            body: "One <strong>leader (node A)</strong> accepts writes and copies them to followers B and C. Looks calm—until a network cable drops.",
-            callout: { t: "idea", h: "KEY IDEA", p: "From the outside, a crashed server and a healthy server behind a broken cable look identical: silence." },
-            changes: [],
-            stats: [["LEADERS", "1", "good"], ["TERM", "1", ""], ["WRITES", "ok", "good"], ["CAN LOSE", "?", "warn"]],
+            label: "Slow REST", kind: "PROBLEM", kCls: "problem",
+            title: "What broke: standard HTTP polling took 180ms",
+            body: "At open, exchange prices shift every millisecond. Polling a REST endpoint means waiting on TLS handshakes, TCP slow-start, and kernel buffering—by the time our engine priced a quote, the market had already moved.",
+            callout: { t: "warn", h: "INTERVIEW QUESTION", p: "Why did standard HTTP fail here? Request/response headers + Nagle's algorithm batch small packets and add 40–180ms of dead air." },
+            changes: [["-", "180ms round-trip latency"], ["-", "Stale quotes rejected by exchanges"]],
+            stats: [["LATENCY", "180ms", "bad"], ["DROPPED", "14%", "bad"], ["VOLUME", "$50M+", ""], ["UPTIME", "88%", "bad"]],
             svg: `
-              <path id="p1" d="M 172 225 L 270 175" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
-              <path id="p2" d="M 290 155 L 330 85" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-              <path id="p3" d="M 305 182 L 510 175" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-              ${pkt("p1","#c4b5fd","1.8s")}${pkt("p2","#c4b5fd","2.1s","0.3s")}${pkt("p3","#c4b5fd","2.4s","0.5s")}
-              ${appHex(145,232,"App","Server 1")}
-              ${dbCyl(290,168,"node A","leader","#22c55e")}
-              ${dbCyl(340,70,"node B","follower","#94a3b8")}
-              ${dbCyl(535,165,"node C","follower","#94a3b8")}
-              ${tagBox(155,162,"replication","#e2e8f0")}`
+              <path id="t1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
+              ${pkt("t1","#ef4444","2.8s")}
+              ${appHex(125,165,"Exchange","FIX Feed","#f59e0b")}
+              ${appHex(300,165,"HTTP","TLS+Wait","#ef4444")}
+              ${appHex(475,165,"Pricing","STALE!","#ef4444")}
+              ${tagBox(220,104,"× 180ms handshake overhead","#ef4444")}`
           },
           {
-            label: "Split brain", kind: "PROBLEM", kCls: "problem",
-            title: "Two leaders at once",
-            body: "A network cut isolates <strong>node A</strong> from B and C. B assumes A is dead and promotes itself. Now Seat 7 gets sold to <strong>Ana on A</strong> and <strong>Ben on B</strong>.",
-            callout: { t: "warn", h: "WATCH OUT", p: "A timeout proves a server is unreachable — never that it is dead." },
-            changes: [["-", "Network cut between A and B/C"], ["+", "B promotes itself as leader"], ["-", "Two diverging histories"]],
-            stats: [["LEADERS", "2", "bad"], ["TERM", "—", ""], ["WRITES", "diverging", "bad"], ["RISK", "data loss", "bad"]],
+            label: "Kernel Tune", kind: "SOLUTION", kCls: "solution",
+            title: "How we fixed it: TCP_NODELAY + epoll loops",
+            body: "We switched to persistent raw sockets, disabled Nagle’s packet-batching delay with <strong>TCP_NODELAY</strong>, resized socket receive buffers, and drove the engine with non-blocking <strong>epoll</strong> event loops.",
+            callout: { t: "idea", h: "TRADE-OFF WE CHOSE", p: "Turning off Nagle increases packet count slightly in exchange for zero artificial wait—a clear win on low-latency co-located links." },
+            changes: [["+", "TCP_NODELAY disables batch wait"], ["+", "epoll handles live streams cleanly"]],
+            stats: [["LATENCY", "4.1ms", "good"], ["DROPPED", "0.01%", "good"], ["SOCKETS", "epoll", "good"], ["FEED", "99.99%", "good"]],
             svg: `
-              <path id="s1" d="M 175 235 L 265 188" stroke="#ef4444" stroke-width="1.8" fill="none"/>
-              <path id="s2" d="M 175 78 L 285 108" stroke="#ef4444" stroke-width="1.8" fill="none"/>
-              <path d="M 215 162 L 265 118" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
-              <path d="M 325 190 L 515 190" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
-              <path id="s3" d="M 340 120 L 505 165" stroke="#22c55e" stroke-width="1.6" fill="none"/>
-              ${pkt("s1","#ef4444","1.5s")}${pkt("s2","#ef4444","1.5s","0.4s")}${pkt("s3","#22c55e","2s")}
-              ${appHex(145,76,"App","Server 2")}${appHex(145,236,"App","Server 1")}
-              ${dbCyl(315,102,"node B","leader · seat 7 → Ben","#ef4444")}
-              ${dbCyl(292,184,"node A","leader · seat 7 → Ana","#ef4444")}
-              ${dbCyl(535,168,"node C","follower","#22c55e")}
-              ${tagBox(152,148,"× cut off","#ef4444")}`
+              <path id="t2" d="M 155 165 L 475 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("t2","#22c55e","0.9s")}${pkt("t2","#22c55e","0.9s","0.3s")}${pkt("t2","#22c55e","0.9s","0.6s")}
+              ${appHex(125,165,"Exchange","Live","#22c55e")}
+              ${appHex(315,165,"epoll","NODELAY","#22c55e")}
+              ${appHex(500,165,"Engine","<5ms","#22c55e")}
+              ${tagBox(235,104,"persistent non-blocking socket","#22c55e")}`
           },
           {
-            label: "Quorum", kind: "SOLUTION", kCls: "solution",
-            title: "Nothing counts without a majority",
-            body: "Every decision needs <strong>more than half</strong> of all nodes (2 of 3). Isolated node A only sees itself (1 of 3) so it refuses writes. B + C form a valid majority.",
-            callout: { t: "idea", h: "KEY IDEA", p: "Two majorities always share at least one node — so two leaders can never win at once." },
-            changes: [["+", "Rule: 2 of 3 required"], ["~", "A alone stops committing"], ["~", "B + C stay consistent"]],
-            stats: [["LEADERS", "1", "good"], ["TERM", "2", ""], ["WRITES", "ok", "good"], ["CAN LOSE", "1 of 3", "good"]],
+            label: "Normalize", kind: "SETUP", kCls: "",
+            title: "Taming multiple exchange protocols",
+            body: "One Asian venue spoke ASCII <strong>FIX</strong>, another sent packed <strong>proprietary binary</strong> frames. Creating heavy objects per tick triggered Python garbage-collection spikes—so we parsed into flat pre-allocated structs.",
+            callout: { t: "idea", h: "WHY IT MATTERED", p: "Avoided unpredictable GC pauses during morning bell spikes when message volume jumps 10×." },
+            changes: [["+", "Unified internal tick struct"], ["+", "Minimal heap allocation per tick"]],
+            stats: [["FEEDS", "FIX + Bin", ""], ["GC PAUSE", "~0ms", "good"], ["LATENCY", "4.2ms", "good"], ["NORM", "unified", "good"]],
             svg: `
-              <path d="M 215 162 L 265 118" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
-              <path d="M 325 190 L 515 190" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
-              <path id="q1" d="M 175 78 L 285 108" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
-              <path id="q2" d="M 340 120 L 505 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              ${pkt("q1","#c4b5fd","1.8s")}${pkt("q2","#22c55e","2s")}
-              ${appHex(145,76,"App","Server 2")}${appHex(145,236,"App","Server 1")}
-              ${dbCyl(315,102,"node B","leader · term 2","#22c55e")}
-              ${dbCyl(292,184,"node A","1 of 3 · can't commit","#f59e0b")}
-              ${dbCyl(535,168,"node C","follower","#22c55e")}
-              ${tagBox(480,48,"3 nodes → 2 agree","#22c55e")}`
+              <path id="n1" d="M 150 110 L 315 160" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
+              <path id="n2" d="M 150 220 L 315 170" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              <path id="n3" d="M 355 165 L 515 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("n1","#c4b5fd","1.4s")}${pkt("n2","#f59e0b","1.4s","0.3s")}${pkt("n3","#22c55e","1.1s")}
+              ${appHex(120,108,"Venue A","FIX","#c4b5fd")}
+              ${appHex(120,222,"Venue B","Binary","#f59e0b")}
+              ${appHex(335,165,"Parser","Flat","#22c55e")}
+              ${appHex(535,165,"Strategy","Unified","#22c55e")}`
           },
           {
-            label: "Zombie", kind: "PROBLEM", kCls: "problem",
-            title: "The leader that paused",
-            body: "Suppose B freezes for 20 seconds (GC pause). A and C elect C for <strong>term 3</strong>. When B wakes up, it still thinks it leads—and overwrites shared storage!",
-            callout: { t: "warn", h: "WATCH OUT", p: "“I checked I was leader a second ago” is never proof you still are." },
-            changes: [["-", "B freezes for 20s"], ["+", "A + C elect C · term 3"], ["-", "B wakes up & writes stale file"]],
-            stats: [["LEADERS", "1 + zombie", "bad"], ["TERM", "3", ""], ["WRITES", "overwritten", "bad"], ["CAN LOSE", "1 of 3", "warn"]],
+            label: "Spike Crash", kind: "PROBLEM", kCls: "problem",
+            title: "What broke next: cascading quote loops",
+            body: "During sudden geopolitical news spikes, noisy tick bursts caused our pricing engine to emit rapid overlapping cancel/replace orders—threatening to blow risk limits in seconds.",
+            callout: { t: "warn", h: "NEVER IGNORE THIS", p: "Speed without brakes just lets you lose money faster when bad data arrives." },
+            changes: [["-", "Runaway quote burst on volatility"], ["-", "Risk threshold approached in <2s"]],
+            stats: [["RATE", "12,000/s", "bad"], ["LIMIT", "BREACH!", "bad"], ["BRAKES", "OFF", "bad"], ["STATE", "CRITICAL", "bad"]],
             svg: `
-              <path id="z1" d="M 325 100 L 495 100" stroke="#ef4444" stroke-width="1.8" fill="none"/>
-              <path id="z2" d="M 480 205 L 520 125" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
-              <path id="z3" d="M 180 230 L 420 220" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
-              ${pkt("z1","#ef4444","1.3s")}${pkt("z2","#c4b5fd","1.8s")}${pkt("z3","#c4b5fd","2s")}
-              ${appHex(145,230,"App","Server 1")}
-              ${dbCyl(290,98,"node B","awake · thinks term 2","#ef4444")}
-              ${dbCyl(285,190,"node A","follower","#94a3b8")}
-              ${dbCyl(455,215,"node C","leader · term 3","#22c55e")}
-              ${dbCyl(525,95,"storage","OVERWRITTEN","#ef4444")}`
+              <path id="c1" d="M 150 165 L 495 165" stroke="#ef4444" stroke-width="2.4" fill="none"/>
+              ${pkt("c1","#ef4444","0.6s")}${pkt("c1","#ef4444","0.6s","0.2s")}${pkt("c1","#ef4444","0.6s","0.4s")}
+              ${appHex(120,165,"Spike","News!","#ef4444")}
+              ${appHex(310,165,"Engine","LOOP!","#ef4444")}
+              ${appHex(515,165,"Market","EXPOSED","#ef4444")}
+              ${tagBox(245,98,"× runaway quote loop","#ef4444")}`
           },
           {
-            label: "Fencing", kind: "SOLUTION", kCls: "solution",
-            title: "Fencing tokens reject stale writes",
-            body: "Storage remembers the highest term number seen (<strong>token 3</strong>). When zombie B arrives carrying old <strong>token 2</strong>, storage rejects it on the spot.",
-            callout: { t: "idea", h: "REAL-WORLD FIX", p: "This exact pattern protects distributed locks, banking ledgers, and Kafka consumer epochs." },
-            changes: [["+", "Monotonic token per leader"], ["+", "Storage rejects token 2 < 3"], ["~", "Data corruption impossible"]],
-            stats: [["LEADERS", "1", "good"], ["TERM", "3", "good"], ["STALE", "rejected", "good"], ["SAFETY", "guaranteed", "good"]],
+            label: "Safety Gate", kind: "SOLUTION", kCls: "solution",
+            title: "Deterministic boundary switches saved the desk",
+            body: "We placed an inline <strong>circuit breaker + rate limiter</strong> right before socket write: zero external DB calls, pure in-memory counters that trip instantaneously if quote velocity or spread jumps outside safe bounds.",
+            callout: { t: "idea", h: "DESIGN TRADE-OFF", p: "In-memory safety checks cost microseconds instead of milliseconds—keeping the <5ms budget intact." },
+            changes: [["+", "Inline rate-limit boundary switch"], ["+", "Halts runaway loops in <0.1ms"]],
+            stats: [["CHECK", "0.05ms", "good"], ["LOOP", "BLOCKED", "good"], ["LATENCY", "4.4ms", "good"], ["SAFETY", "LOCKED", "good"]],
             svg: `
-              <path d="M 325 100 L 480 100" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
-              <path id="f2" d="M 480 205 L 520 125" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              ${pkt("f2","#22c55e","1.8s")}
-              ${dbCyl(290,98,"node B","sends token 2","#f59e0b")}
-              ${dbCyl(285,190,"node A","follower","#94a3b8")}
-              ${dbCyl(455,215,"node C","sends token 3","#22c55e")}
-              ${dbCyl(525,95,"storage","max=3 · REJECTS 2","#22c55e")}
-              ${tagBox(375,68,"× blocked: 2 < 3","#ef4444")}`
+              <path id="g1" d="M 150 165 L 300 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              <path d="M 355 165 L 495 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
+              ${pkt("g1","#f59e0b","1.1s")}
+              ${appHex(120,165,"Engine","Burst","#f59e0b")}
+              ${appHex(325,165,"Breaker","TRIPPED","#22c55e")}
+              ${appHex(520,165,"Market","SAFE","#22c55e")}
+              ${tagBox(370,114,"halted before exposure","#22c55e")}`
           },
           {
-            label: "Recap", kind: "RECAP", kCls: "solution",
-            title: "Three rules that keep clusters sane",
-            body: "1) Never trust a timeout alone.<br/>2) Require a <strong>majority quorum</strong> for every leader and commit.<br/>3) Enforce <strong>fencing tokens</strong> at the storage layer so paused nodes can never corrupt history.",
-            callout: { t: "idea", h: "IN PRODUCTION", p: "You get this battle-tested inside Raft, etcd, PostgreSQL Patroni, and Kafka KRaft." },
-            changes: [["+", "Quorum prevents split brain"], ["+", "Fencing stops zombie writes"]],
-            stats: [["STATUS", "HEALTHY", "good"], ["TERM", "3", "good"], ["WRITES", "atomic", "good"], ["TOLERANCE", "1 of 3", "good"]],
+            label: "Outcome", kind: "RECAP", kCls: "solution",
+            title: "Production result: $50M+/day under 5ms",
+            body: "Tuned kernel sockets + flat protocol parsing + inline deterministic circuit breakers delivered <strong>sub-5ms response times</strong> and <strong>99.99% feed availability</strong> across institutional APAC desks.",
+            callout: { t: "idea", h: "WHAT THIS TAUGHT ME", p: "Every millisecond matters—and safety rules must run at the speed of the system they protect." },
+            changes: [["+", "$50M+/day quoting volume"], ["+", "99.99% live feed availability"]],
+            stats: [["SPEED", "<5ms", "good"], ["VOLUME", "$50M+/d", "good"], ["UPTIME", "99.99%", "good"], ["LESSON", "PROVEN", "good"]],
             svg: `
-              <path id="r1" d="M 180 225 L 420 212" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="r2" d="M 455 190 L 320 120" stroke="#22c55e" stroke-width="1.6" fill="none"/>
-              <path id="r3" d="M 430 205 L 320 190" stroke="#22c55e" stroke-width="1.6" fill="none"/>
-              ${pkt("r1","#22c55e","1.8s")}${pkt("r2","#22c55e","2s","0.4s")}${pkt("r3","#22c55e","2s","0.7s")}
-              ${appHex(145,225,"App","Server 1")}
-              ${dbCyl(290,98,"node B","synced","#22c55e")}
-              ${dbCyl(285,186,"node A","synced","#22c55e")}
-              ${dbCyl(455,212,"node C","leader · term 3","#22c55e")}`
+              <path id="ok1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("ok1","#22c55e","1.5s")}${pkt("ok1","#c4b5fd","1.5s","0.5s")}${pkt("ok1","#f59e0b","1.5s","1.0s")}
+              ${appHex(115,165,"Feeds","99.99%","#22c55e")}
+              ${appHex(265,165,"epoll","<5ms","#22c55e")}
+              ${appHex(415,165,"Breaker","Armed","#22c55e")}
+              ${appHex(565,165,"Desk","$50M+/d","#22c55e")}`
           }
         ]
       },
+
+      // SYSTEM 2: 1B-ROW ZERO-DOWNTIME BANK MIGRATION
       {
-        id: "events",
-        tab: "2. Zero-Loss Event Pipes",
-        crumb: "02. Streaming / Lesson 2 of 3",
-        title: "Zero-Loss Event Routing",
-        sub: "How to handle 18k/sec bursts without dropping payments or freezing APIs.",
+        id: "bankdb",
+        tab: "2. 1B-Row Bank Migration",
+        crumb: "System 02 / Tier-1 Banking (Systemiclogic)",
+        title: "Zero-Downtime 1B-Row Database Rescue",
+        sub: "How we migrated a deadlock-prone 1B+ row banking monolith to TimescaleDB with zero downtime.",
         time: "5 min",
-        level: "Senior+",
+        level: "Database / Reliability",
         learns: [
-          "Why synchronous calls collapse under bursts",
-          "How HTTP 202 + Redis decouples slow work",
-          "Why idempotency keys stop duplicate charges",
-          "How DLQ replay eliminates 3 AM data loss"
+          "Why monolithic tables lock up past 1B rows",
+          "Why weekend downtime ('Big Bang') wasn't allowed",
+          "How Dual-Write + Shadow Reads verify 100% parity",
+          "How time-chunk partitioning speeds queries 3×"
         ],
         steps: [
           {
-            label: "Sync spike", kind: "PROBLEM", kCls: "problem",
-            title: "Direct calls choke under load",
-            body: "Every user holds an open server thread waiting for the database. When traffic jumps 5×, threads run dry and users hit <strong>503 errors</strong>.",
-            callout: { t: "warn", h: "WATCH OUT", p: "Scaling API servers won’t save a database that’s already locked up." },
-            changes: [["-", "Threads blocked on DB"], ["-", "Dropped payments on burst"]],
-            stats: [["SPEED", "2,400ms", "bad"], ["ERRORS", "42%", "bad"], ["BUFFER", "none", "bad"], ["STATE", "choking", "bad"]],
+            label: "Deadlocks", kind: "PROBLEM", kCls: "problem",
+            title: "What broke: 1B+ rows in one locked monolith",
+            body: "Every banking audit query had to scan a single massive PostgreSQL table holding over <strong>1 billion transactions</strong>. Heavy reads collided with live payments, causing row locks and deadlocks.",
+            callout: { t: "warn", h: "INTERVIEW QUESTION", p: "Why didn't adding read replicas fix everything? Write contention, bloated B-tree indexes, and vacuum lag still choked primary throughput." },
+            changes: [["-", "Bloated 1B+ row single table"], ["-", "Payment APIs hitting deadlock timeouts"]],
+            stats: [["ROWS", "1B+", ""], ["LOCKS", "SEVERE", "bad"], ["QUERY", "4,800ms", "bad"], ["MTTR", "Slow", "bad"]],
             svg: `
-              <path id="e1" d="M 150 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
-              ${pkt("e1","#ef4444","1.1s")}${pkt("e1","#ef4444","1.1s","0.25s")}${pkt("e1","#ef4444","1.1s","0.5s")}
-              ${appHex(120,165,"Users","18k/sec","#ef4444")}
-              ${appHex(295,165,"API","BLOCKED","#ef4444")}
-              ${dbCyl(470,160,"Postgres","100% CPU","#ef4444")}
-              ${tagBox(245,98,"× thread pool full","#ef4444")}`
+              <path id="b1" d="M 155 135 L 365 160" stroke="#ef4444" stroke-width="2" fill="none"/>
+              <path id="b2" d="M 155 205 L 365 172" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              ${pkt("b1","#ef4444","2s")}${pkt("b2","#f59e0b","2.5s")}
+              ${appHex(125,130,"Payments","Writes","#ef4444")}
+              ${appHex(125,210,"Audits","Heavy","#f59e0b")}
+              ${dbCyl(410,164,"Monolith DB","DEADLOCKED!","#ef4444")}`
           },
           {
-            label: "Async 202", kind: "SOLUTION", kCls: "solution",
-            title: "Decouple with HTTP 202 + Queue",
-            body: "The gateway validates the request, drops it into <strong>Kafka / Redis</strong>, and hands back a tracking ticket in <strong>under 5ms</strong>.",
-            callout: { t: "idea", h: "KEY IDEA", p: "Absorb bursts in memory/logs. Drain to the database at a calm, predictable pace." },
-            changes: [["+", "HTTP 202 ticket in <5ms"], ["+", "Queue buffers burst traffic"]],
-            stats: [["SPEED", "3.8ms", "good"], ["ERRORS", "0%", "good"], ["BUFFER", "active", "good"], ["STATE", "calm", "good"]],
+            label: "No Downtime", kind: "PROBLEM", kCls: "problem",
+            title: "Why we rejected 'Big Bang' migration",
+            body: "Stopping a Tier-1 bank for 6 hours on Sunday night to dump-and-restore 1 billion rows was off the table—and if anything broke at hour 5, rolling back would lose live money.",
+            callout: { t: "idea", h: "CORE CONSTRAINT", p: "We had to change the engine while the plane stayed in mid-air—with an instant kill-switch back to old Postgres." },
+            changes: [["-", "Offline maintenance window rejected"], ["+", "Requirement: incremental zero-downtime"]],
+            stats: [["DOWNTIME", "0s allowed", "warn"], ["RISK", "Tier-1 Bank", "warn"], ["ROLLBACK", "Instant req", ""], ["STRATEGY", "Dual-Write", "good"]],
             svg: `
-              <path id="e2" d="M 145 165 L 250 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="e3" d="M 290 165 L 395 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              <path id="e4" d="M 435 165 L 540 165" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
-              ${pkt("e2","#22c55e","1.2s")}${pkt("e3","#f59e0b","1.5s","0.2s")}${pkt("e4","#c4b5fd","2.6s","0.4s")}
-              ${appHex(115,165,"Users","18k/sec","#22c55e")}
-              ${appHex(270,165,"Gateway","HTTP 202","#22c55e")}
-              ${dbCyl(415,160,"Redis/Kafka","buffer","#f59e0b")}
-              ${dbCyl(565,160,"Postgres","steady","#22c55e")}`
+              <path d="M 165 165 L 430 165" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+              ${appHex(135,165,"Traffic","Live 24/7","#22c55e")}
+              ${dbCyl(460,160,"Maintenance","NOT ALLOWED","#ef4444")}
+              ${tagBox(235,112,"× cannot shut down bank","#ef4444")}`
           },
           {
-            label: "Duplicate", kind: "PROBLEM", kCls: "problem",
-            title: "Retries cause double charges",
-            body: "Networks drop responses. Clients retry. Without protection, the exact same <strong>$500 charge</strong> gets written twice.",
-            callout: { t: "warn", h: "WATCH OUT", p: "In distributed systems, assume every message can arrive at least twice." },
-            changes: [["-", "Same request processed 2×"], ["-", "Double debit risk"]],
-            stats: [["SPEED", "3.8ms", "good"], ["RETRY", "2× hit", "bad"], ["SAFETY", "missing", "bad"], ["LOSS", "$500 dup", "bad"]],
+            label: "Dual-Write", kind: "SETUP", kCls: "",
+            title: "Step 1: Dual-write + background backfill",
+            body: "Every new payment wrote synchronously to old Postgres and asynchronously to partitioned <strong>TimescaleDB hypertables</strong>, while a throttled worker backfilled historical rows from 2018–2021 safely.",
+            callout: { t: "idea", h: "WHY THROTTLE BACKFILL?", p: "Uncapped backfill jobs starve production I/O. We throttled chunk copies during off-peak seconds." },
+            changes: [["+", "Live writes mirrored to TimescaleDB"], ["+", "Historical 1B rows copied in slices"]],
+            stats: [["OLD DB", "Primary", ""], ["NEW DB", "Syncing", "warn"], ["DOWNTIME", "0s", "good"], ["I/O LOAD", "Throttled", "good"]],
             svg: `
-              <path id="d1" d="M 145 150 L 395 150" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              <path id="d2" d="M 145 182 L 395 182" stroke="#ef4444" stroke-width="1.8" fill="none"/>
-              ${pkt("d1","#f59e0b","1.6s")}${pkt("d2","#ef4444","1.6s","0.5s")}
-              ${appHex(115,165,"Client","retry!","#f59e0b")}
-              ${dbCyl(430,160,"Ledger","charged 2×!","#ef4444")}
-              ${tagBox(220,104,"same order sent twice","#ef4444")}`
+              <path id="dw1" d="M 160 165 L 395 105" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="dw2" d="M 160 170 L 395 225" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+              ${pkt("dw1","#22c55e","1.4s")}${pkt("dw2","#f59e0b","1.8s","0.3s")}
+              ${appHex(130,165,"API","Dual-Write","#22c55e")}
+              ${dbCyl(425,100,"Old Postgres","live reads","#22c55e")}
+              ${dbCyl(425,225,"TimescaleDB","catching up","#f59e0b")}`
           },
           {
-            label: "Idempotent", kind: "SOLUTION", kCls: "solution",
-            title: "Idempotency keys lock it to once",
-            body: "Every request carries a unique <strong>idempotency_key</strong>. Duplicate hits return the cached receipt instead of charging again.",
-            callout: { t: "idea", h: "MY PRODUCTION WIN", p: "Cut API timeout duplicates by 45% in live FinTech transaction routing." },
-            changes: [["+", "Unique key checked in DynamoDB/Redis"], ["~", "Retry returns original receipt"]],
-            stats: [["SPEED", "3.9ms", "good"], ["DUPES", "0", "good"], ["KEY", "checked", "good"], ["STATE", "safe", "good"]],
+            label: "Hypertables", kind: "SOLUTION", kCls: "solution",
+            title: "Why TimescaleDB became 3× faster",
+            body: "TimescaleDB automatically splits data into small <strong>time chunks</strong>. Asking for <em>“last week's transactions”</em> skips 98% of dead history straight to one tiny hot index that stays in RAM.",
+            callout: { t: "idea", h: "RESULT", p: "Index sizes dropped dramatically—tripling query throughput across 1B+ records without bigger servers." },
+            changes: [["+", "Time-chunk pruning skips dead years"], ["+", "3× query throughput achieved"]],
+            stats: [["THROUGHPUT", "3× FASTER", "good"], ["SCAN", "1 chunk", "good"], ["RAM FIT", "HOT", "good"], ["LOCKS", "GONE", "good"]],
             svg: `
-              <path id="i1" d="M 145 165 L 285 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="i2" d="M 325 165 L 470 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              ${pkt("i1","#22c55e","1.6s")}${pkt("i2","#22c55e","2.1s","0.4s")}
-              ${appHex(115,165,"Client","key=9f3c","#22c55e")}
-              ${appHex(305,165,"Dedup","1× ONLY","#22c55e")}
-              ${dbCyl(505,160,"Ledger","committed 1×","#22c55e")}`
+              <path id="ht1" d="M 160 165 L 415 225" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("ht1","#22c55e","1.1s")}
+              ${appHex(130,165,"Query","Last 7d","#22c55e")}
+              ${dbCyl(445,88,"2018–2020","SKIPPED","#64748b")}
+              ${dbCyl(445,225,"This Week","3× FASTER!","#22c55e")}
+              ${tagBox(215,100,"× ignores 98% cold chunks","#64748b")}`
           },
           {
-            label: "DLQ", kind: "SOLUTION", kCls: "solution",
-            title: "Dead-letter queue saves poison jobs",
-            body: "If a single malformed event fails 3 times, move it aside to a <strong>DLQ</strong> instead of blocking the whole queue behind it.",
-            callout: { t: "idea", h: "ZERO DATA LOSS", p: "Fix the bug tomorrow, replay the DLQ cleanly—no lost customer orders." },
-            changes: [["+", "Bad event isolated after 3 retries"], ["+", "Good traffic keeps flowing"]],
-            stats: [["FLOW", "unblocked", "good"], ["DLQ", "1 saved", "warn"], ["DROPPED", "0", "good"], ["MTTR", "-55%", "good"]],
+            label: "Shadow Read", kind: "SOLUTION", kCls: "solution",
+            title: "Shadow reads proved parity before cutover",
+            body: "Before trusting the new database, the API queried old Postgres for the user while asynchronously firing the same read to TimescaleDB and asserting exact row-by-row parity.",
+            callout: { t: "idea", h: "SAFETY NET", p: "Zero guesswork at cutover: when shadow parity hit 100.000% over 7 days, we flipped traffic cleanly." },
+            changes: [["+", "Automated shadow parity verification"], ["+", "Zero-downtime traffic flip"]],
+            stats: [["PARITY", "100.0%", "good"], ["CUTOVER", "0s drop", "good"], ["ROLLBACK", "1 flag", "good"], ["AUDIT", "PASSED", "good"]],
             svg: `
-              <path id="qok" d="M 145 150 L 500 150" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="qdl" d="M 305 170 L 420 245" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
-              ${pkt("qok","#22c55e","1.8s")}${pkt("qdl","#f59e0b","2.1s","0.3s")}
-              ${appHex(120,150,"Queue","active","#22c55e")}
-              ${appHex(305,150,"Worker","3 retries","#22c55e")}
-              ${dbCyl(535,145,"Prod DB","healthy","#22c55e")}
-              ${dbCyl(445,245,"DLQ","saved for replay","#f59e0b")}`
+              <path id="sr1" d="M 160 165 L 385 110" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="sr2" d="M 160 170 L 385 225" stroke="#60a5fa" stroke-width="1.8" fill="none"/>
+              ${pkt("sr1","#22c55e","1.3s")}${pkt("sr2","#60a5fa","1.3s","0.2s")}
+              ${appHex(130,165,"Compare","100% Match","#22c55e")}
+              ${dbCyl(415,105,"Old DB","verified","#94a3b8")}
+              ${dbCyl(415,225,"TimescaleDB","PRIMARY ✓","#22c55e")}`
           },
           {
-            label: "Recap", kind: "RECAP", kCls: "solution",
-            title: "The calm streaming blueprint",
-            body: "Accept fast (<code>HTTP 202</code>), buffer bursts (Kafka/Redis), enforce idempotency once, and isolate failures in a DLQ.",
-            callout: { t: "idea", h: "RESULT", p: "2,000+ RPS zero-loss routing and 99.95% uptime during real regional outages." },
-            changes: [["+", "Fast, repeatable, recoverable"]],
-            stats: [["ACK", "<5ms", "good"], ["LOSS", "0%", "good"], ["UPTIME", "99.95%", "good"], ["READY", "YES", "good"]],
+            label: "Resilience", kind: "RECAP", kCls: "solution",
+            title: "Cut MTTR by 55% with circuit breakers + DLQ",
+            body: "Beyond the migration, we added connection pooling, circuit breakers, DLQ replay workers, and statutory RBAC/PII masking—standardizing APIs across <strong>4 engineering squads</strong> via ADRs.",
+            callout: { t: "idea", h: "LONG-TERM IMPACT", p: "Not just a faster database—a resilient platform any squad could operate safely under audit rules." },
+            changes: [["+", "3× throughput across 1B+ rows"], ["+", "55% lower Mean Time to Recovery"]],
+            stats: [["SPEED", "3×", "good"], ["MTTR", "-55%", "good"], ["SQUADS", "4 aligned", "good"], ["AUDIT", "RBAC/PII", "good"]],
             svg: `
-              <path id="rc1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("rc1","#22c55e","2.4s")}${pkt("rc1","#f59e0b","2.4s","0.8s")}${pkt("rc1","#c4b5fd","2.4s","1.6s")}
-              ${appHex(110,165,"Users","burst","#22c55e")}
-              ${appHex(250,165,"202 API","<5ms","#22c55e")}
-              ${dbCyl(395,160,"Queue","safe","#f59e0b")}
-              ${dbCyl(565,160,"DB","calm","#22c55e")}`
+              <path id="br1" d="M 140 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("br1","#22c55e","1.8s")}${pkt("br1","#c4b5fd","1.8s","0.6s")}
+              ${appHex(115,165,"4 Squads","ADRs","#22c55e")}
+              ${appHex(280,165,"Breaker","Pool+DLQ","#22c55e")}
+              ${dbCyl(445,160,"TimescaleDB","1B+ rows","#22c55e")}`
           }
         ]
       },
+
+      // SYSTEM 3: ZERO-LOSS FINTECH EVENT ROUTER
       {
-        id: "swarm",
-        tab: "3. Human-Gated Agent Swarm",
-        crumb: "03. Agentic AI / Lesson 3 of 3",
-        title: "Human-Gated Agent Swarm",
-        sub: "How 1 human orchestrates 5 specialized squads without letting AI wreck production.",
+        id: "fintech",
+        tab: "3. FinTech Event Router",
+        crumb: "System 03 / Digital Asset Brokerage (Malastare / Sino HK)",
+        title: "Zero-Loss Multi-Region Event Router",
+        sub: "Handling 2,000+ RPS spikes across AWS with strict idempotency and double-entry ledger reconciliation.",
         time: "5 min",
-        level: "2027 Pattern",
+        level: "Distributed / FinTech",
         learns: [
-          "Why 1 ask must split into owned tasks",
-          "Why agents must never push to main",
-          "Why a fresh session must review every diff",
-          "Why the human YES gate stays non-negotiable"
+          "Decoupling brittle sync APIs with Kinesis + Redis",
+          "Enforcing strict DynamoDB idempotency on retries",
+          "Surviving regional AWS degradation at 99.95% SLA",
+          "Cutting nightly ledger settlement windows by 60%"
         ],
         steps: [
           {
-            label: "Plan", kind: "SETUP", kCls: "",
-            title: "1 ask becomes owned tasks",
-            body: "Instead of throwing 40 blind agents at a vague prompt, the <strong>PLAN squad</strong> breaks 1 goal into small, non-overlapping tasks with one owner each.",
-            callout: { t: "idea", h: "COST CONTROL", p: "Scoped tasks cut wasted retries and slash token spend dramatically." },
-            changes: [["+", "1 goal → 6 clear tasks"], ["+", "No overlapping file edits"]],
-            stats: [["SQUAD", "PLAN", ""], ["TASKS", "6 owned", "good"], ["MAIN", "locked", "good"], ["GATE", "active", "good"]],
+            label: "Dropped Req", kind: "PROBLEM", kCls: "problem",
+            title: "What broke: market surges dropped live orders",
+            body: "Synchronous pipelines failed whenever market volatility spiked past 2,000 orders/second—timeouts left customers unsure whether orders executed or vanished.",
+            callout: { t: "warn", h: "THE WORST BUG IN FINTECH", p: "Timeout ambiguity: a customer thinks an order failed, retries, and accidentally executes twice." },
+            changes: [["-", "Timeout spikes under surge"], ["-", "Dropped events & uncertainty"]],
+            stats: [["SURGE", "2,000+ RPS", "bad"], ["LOSS", "dropped", "bad"], ["TIMEOUT", "45% high", "bad"], ["STATE", "FRAGILE", "bad"]],
             svg: `
-              <path id="a1" d="M 160 165 L 330 165" stroke="#a78bfa" stroke-width="2" fill="none"/>
-              <path id="a2" d="M 370 165 L 520 95" stroke="#a78bfa" stroke-width="1.6" fill="none"/>
-              <path id="a3" d="M 370 165 L 520 225" stroke="#a78bfa" stroke-width="1.6" fill="none"/>
-              ${pkt("a1","#a78bfa","1.5s")}${pkt("a2","#a78bfa","1.8s","0.3s")}${pkt("a3","#a78bfa","1.8s","0.6s")}
-              ${appHex(130,165,"Human","1 Ask","#e8c170")}
-              ${appHex(350,165,"PLAN","Squad 1","#a78bfa")}
-              ${tagBox(515,82,"task #1 · api","#a78bfa")}${tagBox(515,212,"task #2 · db","#a78bfa")}`
+              <path id="ft1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
+              ${pkt("ft1","#ef4444","1.5s")}
+              ${appHex(125,165,"Orders","2k+ RPS","#ef4444")}
+              ${appHex(305,165,"Sync API","TIMED OUT","#ef4444")}
+              ${dbCyl(470,160,"Broker","DROPPED!","#ef4444")}`
           },
           {
-            label: "Build", kind: "SETUP", kCls: "",
-            title: "Isolated branches only",
-            body: "The <strong>BUILD squad</strong> works strictly on feature branches. <strong>Main stays untouched</strong> while agents code in parallel.",
-            callout: { t: "idea", h: "SAFETY RULE", p: "An agent should never have merge permissions on production." },
-            changes: [["+", "feat/branch created"], ["~", "main branch read-only"]],
-            stats: [["SQUAD", "BUILD", "warn"], ["BRANCH", "isolated", "good"], ["MAIN", "untouched", "good"], ["RISK", "zero", "good"]],
+            label: "Kinesis Tier", kind: "SOLUTION", kCls: "solution",
+            title: "Decoupled ingestion: AWS Kinesis + Redis",
+            body: "We replaced synchronous chains with an <strong>AWS Kinesis stream + Redis buffering tier</strong>. Orders land durably in partitioned shards first—eliminating message loss at 2,000+ RPS.",
+            callout: { t: "idea", h: "WHY KINESIS SHARDS?", p: "Partitioning by account ID keeps every user's order sequence strictly ordered while scaling horizontally." },
+            changes: [["+", "Durable Kinesis + Redis buffering"], ["+", "Zero dropped messages at 2,000+ RPS"]],
+            stats: [["RPS", "2,000+", "good"], ["LOSS", "0%", "good"], ["ORDER", "per-acct", "good"], ["QUEUE", "buffered", "good"]],
             svg: `
-              <path d="M 120 120 L 590 120" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="b1" d="M 220 120 C 260 220, 440 220, 480 120" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              ${pkt("b1","#f59e0b","2.2s")}
-              ${tagBox(130,78,"main · protected","#22c55e")}
-              ${tagBox(295,222,"agent branch · PR #84","#f59e0b")}`
+              <path id="kn1" d="M 145 165 L 540 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("kn1","#22c55e","1.6s")}${pkt("kn1","#f59e0b","1.6s","0.5s")}
+              ${appHex(115,165,"Orders","2k+ RPS","#22c55e")}
+              ${dbCyl(290,160,"Kinesis","partitioned","#f59e0b")}
+              ${dbCyl(465,160,"Redis","fast cache","#22c55e")}`
           },
           {
-            label: "Test", kind: "PROBLEM", kCls: "problem",
-            title: "Break it before the human sees it",
-            body: "The <strong>TEST squad</strong> hammers the branch with unit, integration, and bad-payload tests. Failures bounce straight back to BUILD automatically.",
-            callout: { t: "warn", h: "STOP SILENT BUGS", p: "Never waste human eyes reviewing code that doesn't even pass its own tests." },
-            changes: [["+", "142 checks executed"], ["~", "Failed edge case auto-fixed"]],
-            stats: [["SQUAD", "TEST", "good"], ["CHECKS", "142/142", "good"], ["FAILS", "0 left", "good"], ["GATE", "pending", "warn"]],
+            label: "Idempotency", kind: "SOLUTION", kCls: "solution",
+            title: "Stopping duplicate orders with DynamoDB",
+            body: "Mobile & client retries hit the API constantly. Using <strong>conditional writes in DynamoDB + Redis locking</strong>, any duplicate transaction key returns the original receipt—cutting timeouts by <strong>45%</strong>.",
+            callout: { t: "idea", h: "ATOMIC CONDITIONAL PUT", p: "AttributeNotExists(tx_id) turns duplicate race conditions into a deterministic single execution." },
+            changes: [["+", "Strict DynamoDB idempotency keys"], ["+", "45% fewer API timeout errors"]],
+            stats: [["DUPES", "0", "good"], ["TIMEOUTS", "-45%", "good"], ["WRITE", "atomic", "good"], ["LOCK", "Redis", "good"]],
             svg: `
-              <path id="t1" d="M 170 165 L 340 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="t2" d="M 380 165 L 540 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("t1","#22c55e","1.5s")}${pkt("t2","#22c55e","1.5s","0.4s")}
-              ${appHex(135,165,"PR #84","branch","#f59e0b")}
-              ${appHex(360,165,"TEST","Squad 3","#22c55e")}
-              ${tagBox(515,152,"142 / 142 pass","#22c55e")}`
+              <path id="id1" d="M 145 150 L 300 158" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              <path id="id2" d="M 145 182 L 300 172" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="id3" d="M 340 165 L 495 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("id1","#f59e0b","1.4s")}${pkt("id2","#22c55e","1.4s","0.4s")}${pkt("id3","#22c55e","1.6s")}
+              ${appHex(115,165,"Retry","2× hit","#f59e0b")}
+              ${appHex(320,165,"Idemp","Once!","#22c55e")}
+              ${dbCyl(520,160,"DynamoDB","1× state","#22c55e")}`
           },
           {
-            label: "Review", kind: "SETUP", kCls: "",
-            title: "Fresh eyes read every diff",
-            body: "A brand-new <strong>REVIEW session</strong> with zero memory of writing the code inspects the diff like a skeptical stranger checking security and speed.",
-            callout: { t: "idea", h: "WHY FRESH CONTEXT?", p: "The same agent that wrote a bug is blind to it. A fresh session spots drift instantly." },
-            changes: [["+", "Zero bias diff check"], ["+", "Schema & security scan clean"]],
-            stats: [["SQUAD", "REVIEW", ""], ["CONTEXT", "fresh", "good"], ["SECRETS", "clean", "good"], ["NEXT", "human", "warn"]],
+            label: "Failover", kind: "SOLUTION", kCls: "solution",
+            title: "Surviving AWS regional degradation (99.95%)",
+            body: "When cross-regional network jitter hit one AWS zone, <strong>Redis Sentinel clusters</strong> and automated multi-region failover shifted live routing without breaking open sessions.",
+            callout: { t: "idea", h: "AUTOMATIC NOT MANUAL", p: "Health checks trigger failover automatically—no waiting for an engineer to SSH in during a spike." },
+            changes: [["+", "Multi-region automated failover"], ["+", "Redis Sentinel high availability"]],
+            stats: [["UPTIME", "99.95%", "good"], ["FAILOVER", "Auto", "good"], ["SENTINEL", "Armed", "good"], ["REGIONS", "Multi-AZ", "good"]],
             svg: `
-              <path id="v1" d="M 170 165 L 520 165" stroke="#60a5fa" stroke-width="2" fill="none"/>
-              ${pkt("v1","#60a5fa","1.9s")}
-              ${appHex(135,165,"Diff","+128 / -44","#22c55e")}
-              ${appHex(350,165,"REVIEW","Fresh AI","#60a5fa")}
-              ${tagBox(505,152,"clean · ready","#60a5fa")}`
+              <path d="M 145 155 L 360 102" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+              <path id="fl1" d="M 145 170 L 360 220" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("fl1","#22c55e","1.3s")}
+              ${appHex(115,165,"Router","Auto","#22c55e")}
+              ${dbCyl(395,98,"Zone A","DEGRADED","#ef4444")}
+              ${dbCyl(395,222,"Zone B","ACTIVE ✓","#22c55e")}`
           },
           {
-            label: "Human gate", kind: "SOLUTION", kCls: "solution",
-            title: "Everything stops for your YES",
-            body: "The <strong>SHIP squad</strong> pauses at the final door. One human checks the summary, latency impact, and diff—then clicks <strong>Approve &amp; Ship</strong>.",
-            callout: { t: "idea", h: "CORE RULE", p: "100% speed from the swarm. 100% accountability from the human." },
-            changes: [["+", "Paused awaiting human sign-off"], ["+", "Zero unapproved deploys"]],
-            stats: [["SQUAD", "SHIP", "warn"], ["GATE", "WAITING YES", "warn"], ["MAIN", "clean", "good"], ["OWNER", "Rihad", "good"]],
+            label: "Reconcile", kind: "SOLUTION", kCls: "solution",
+            title: "Double-entry ledger cut settlement by 60%",
+            body: "End-of-day reconciliation used to take hours in giant batches. Moving to <strong>async double-entry verification workers</strong> kept accounts continuously balanced—shrinking settlement windows by <strong>60%</strong>.",
+            callout: { t: "idea", h: "ACCOUNTING + ENGINEERING", p: "Every debit matches a credit continuously—discrepancies surface in seconds instead of midnight." },
+            changes: [["+", "Async double-entry verification"], ["+", "60% shorter settlement batch"]],
+            stats: [["BATCH", "-60% time", "good"], ["LEDGER", "Balanced", "good"], ["MODE", "Async", "good"], ["UI", "React+TS", "good"]],
             svg: `
-              <path id="h1" d="M 165 165 L 320 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              <path d="M 380 165 L 535 165" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-              ${pkt("h1","#f59e0b","1.7s")}
-              ${appHex(130,165,"SHIP","Squad 5","#f59e0b")}
-              ${appHex(350,165,"YOU","YES / NO","#e8c170")}
-              ${dbCyl(565,158,"Prod","gated","#22c55e")}
-              ${tagBox(405,122,"stops until YES","#f59e0b")}`
+              <path id="rg1" d="M 155 165 L 495 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("rg1","#c4b5fd","1.6s")}${pkt("rg1","#22c55e","1.6s","0.5s")}
+              ${appHex(125,165,"Workers","Verify","#22c55e")}
+              ${dbCyl(315,160,"Double-Entry","D=C ✓","#22c55e")}
+              ${appHex(520,165,"Ops UI","Sub-sec","#60a5fa")}`
           },
           {
-            label: "Recap", kind: "RECAP", kCls: "solution",
-            title: "The complete chain",
-            body: "<strong>Plan → Build → Test → Review → Ship → Human YES.</strong> That’s how you get real leverage from AI agents without burning cash or breaking live systems.",
-            callout: { t: "idea", h: "TRY IT LIVE", p: "Go back to the Portfolio page to launch the live 120-agent swarm visualization yourself." },
-            changes: [["+", "Fast shipping, zero surprises"]],
-            stats: [["CHAIN", "5 squads", "good"], ["GATE", "human", "good"], ["SPEED", "10×", "good"], ["PROD", "safe", "good"]],
+            label: "Outcome", kind: "RECAP", kCls: "solution",
+            title: "Result: Zero lost orders, 99.95% uptime",
+            body: "Combining Kinesis streaming, Redis caching, DynamoDB idempotency, multi-region failover, and React/TypeScript live ops visibility scaled transaction routing cleanly for 6 years.",
+            callout: { t: "idea", h: "KEY PRINCIPLE", p: "Never trust synchronous paths with money—buffer, verify idempotently, reconcile asynchronously." },
+            changes: [["+", "Zero message loss at 2,000+ RPS"], ["+", "60% faster settlement · 99.95% SLA"]],
+            stats: [["RPS", "2,000+", "good"], ["LOSS", "0%", "good"], ["TIMEOUT", "-45%", "good"], ["SLA", "99.95%", "good"]],
             svg: `
-              <path id="fn" d="M 100 165 L 620 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("fn","#a78bfa","2.8s","0s")}${pkt("fn","#f59e0b","2.8s","0.6s")}${pkt("fn","#22c55e","2.8s","1.2s")}${pkt("fn","#60a5fa","2.8s","1.8s")}
-              ${tagBox(65,154,"PLAN","#a78bfa")}
-              ${tagBox(182,154,"BUILD","#f59e0b")}
-              ${tagBox(300,154,"TEST","#22c55e")}
-              ${tagBox(418,154,"REVIEW","#60a5fa")}
-              ${tagBox(542,154,"YES → SHIP","#e8c170")}`
+              <path id="fok" d="M 125 165 L 575 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("fok","#22c55e","2s")}${pkt("fok","#f59e0b","2s","0.7s")}${pkt("fok","#c4b5fd","2s","1.3s")}
+              ${appHex(105,165,"Ingest","Kinesis","#22c55e")}
+              ${appHex(255,165,"State","DynamoDB","#22c55e")}
+              ${appHex(405,165,"Failover","99.95%","#22c55e")}
+              ${appHex(560,165,"Ledger","-60%","#22c55e")}`
+          }
+        ]
+      },
+
+      // SYSTEM 4: SUB-5MS ASYNC ML INFERENCE & DEVSECOPS
+      {
+        id: "mlops",
+        tab: "4. Async ML & Zero-Trust CI",
+        crumb: "System 04 / Open Source Flagships (2series)",
+        title: "Sub-5ms ML Gateway & Zero-Trust Pipeline",
+        sub: "Keeping heavy ML models from freezing web APIs while blocking leaked secrets & schema drift in CI.",
+        time: "5 min",
+        level: "MLOps / Security",
+        learns: [
+          "Why synchronous ML endpoints fail under concurrency",
+          "HTTP 202 UUID tokenization + Redis TTL auto-cleanup",
+          "Why static .env secrets in Git are a ticking bomb",
+          "Blocking pull requests on schema drift via Great Expectations"
+        ],
+        steps: [
+          {
+            label: "API Freeze", kind: "PROBLEM", kCls: "problem",
+            title: "What broke: ML predictions froze the API",
+            body: "Running heavy model inference inside a web request ties up Python workers for 500–2,000ms. Just 30 concurrent users exhaust the worker pool and freeze the whole website.",
+            callout: { t: "warn", h: "WORKER STARVATION", p: "Web servers are built for millisecond routing—never CPU/GPU-heavy matrix math." },
+            changes: [["-", "Web workers blocked on model math"], ["-", "Cascading 504 timeouts"]],
+            stats: [["API", "1,400ms", "bad"], ["WORKERS", "STARVED", "bad"], ["RAM", "LEAKING", "bad"], ["STATE", "FROZEN", "bad"]],
+            svg: `
+              <path id="ml1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
+              ${pkt("ml1","#ef4444","2.4s")}
+              ${appHex(125,165,"Clients","30+ reqs","#ef4444")}
+              ${appHex(305,165,"FastAPI","BLOCKED","#ef4444")}
+              ${dbCyl(470,160,"Model","1.4s/req","#ef4444")}`
+          },
+          {
+            label: "HTTP 202", kind: "SOLUTION", kCls: "solution",
+            title: "Instant ticket pattern (<5ms gateway)",
+            body: "The gateway validates inputs, mints a <strong>UUID task_id</strong>, pushes the job to background workers, and immediately returns <strong>HTTP 202 Accepted</strong> in <strong>under 5ms</strong>.",
+            callout: { t: "idea", h: "CLEAN SEPARATION", p: "The client gets an instant receipt; heavy GPU/CPU inference scales independently in workers." },
+            changes: [["+", "API returns UUID in <5ms"], ["+", "Zero web worker starvation"]],
+            stats: [["API ACK", "<5ms", "good"], ["STATUS", "HTTP 202", "good"], ["WORKERS", "Decoupled", "good"], ["CONCUR", "HIGH", "good"]],
+            svg: `
+              <path id="ml2" d="M 145 155 L 300 155" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="ml3" d="M 335 165 L 515 215" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              ${pkt("ml2","#22c55e","0.9s")}${pkt("ml3","#f59e0b","1.7s","0.2s")}
+              ${appHex(115,160,"Client","<5ms!","#22c55e")}
+              ${appHex(315,160,"202 API","UUID","#22c55e")}
+              ${appHex(535,215,"Worker","Compute","#f59e0b")}`
+          },
+          {
+            label: "Redis TTL", kind: "SOLUTION", kCls: "solution",
+            title: "Stateless polling + automatic RAM cleanup",
+            body: "Workers write predictions to <code>result:&lt;task_id&gt;</code> in Redis with an automatic 10-minute expiration (<code>ex=600</code>). Any web server node can answer <code>GET /result/&lt;task_id&gt;</code> without leaking RAM.",
+            callout: { t: "idea", h: "TRADE-OFF: POLLING VS SOCKETS", p: "Stateless Redis polling eliminates sticky-session complexity across load-balanced nodes—with built-in TTL cleanup." },
+            changes: [["+", "Redis TTL (ex=600) stops RAM leaks"], ["+", "Any node serves GET /result/<id>"]],
+            stats: [["TTL", "600s auto", "good"], ["RAM LEAK", "0", "good"], ["STATE", "Stateless", "good"], ["POLL", "2ms", "good"]],
+            svg: `
+              <path id="rd1" d="M 150 140 L 325 160" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="rd2" d="M 505 210 L 360 170" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              ${pkt("rd1","#22c55e","1.3s")}${pkt("rd2","#f59e0b","1.5s")}
+              ${appHex(120,135,"GET","/result/id","#22c55e")}
+              ${dbCyl(340,164,"Redis","ex=600 TTL","#22c55e")}
+              ${appHex(530,210,"Worker","Writes","#f59e0b")}`
+          },
+          {
+            label: "Vault Secrets", kind: "SOLUTION", kCls: "solution",
+            title: "Killing .env files with HashiCorp Vault",
+            body: "Hardcoded keys in Git repos get scraped in minutes. In our DevSecOps pipeline, secrets never live on disk—CI pulls ephemeral credentials live at runtime from <strong>HashiCorp Vault (KV v2)</strong>.",
+            callout: { t: "warn", h: "SECURITY FIRST", p: "No plaintext API keys in repo history, Docker layers, or build logs." },
+            changes: [["+", "Zero static .env credentials"], ["+", "Runtime Vault KV v2 injection"]],
+            stats: [["SECRETS", "Runtime", "good"], ["GIT LEAKS", "0", "good"], ["VAULT", "KV v2", "good"], ["STAGE", "1 of 3", "good"]],
+            svg: `
+              <path id="vt1" d="M 155 165 L 330 165" stroke="#e8c170" stroke-width="2" fill="none"/>
+              <path id="vt2" d="M 370 165 L 525 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("vt1","#e8c170","1.4s")}${pkt("vt2","#22c55e","1.4s","0.3s")}
+              ${dbCyl(125,160,"Vault KV v2","Encrypted","#e8c170")}
+              ${appHex(350,165,"CI Runner","Injected","#22c55e")}
+              ${tagBox(505,152,"0 .env files","#22c55e")}`
+          },
+          {
+            label: "Data Gate", kind: "SOLUTION", kCls: "solution",
+            title: "Blocking bad data before models break prod",
+            body: "Silent schema drift ruins models quietly. Our CI pipeline runs a non-swallowing <strong>Great Expectations gate</strong> that automatically blocks Pull Requests if types, nulls, or column ranges drift.",
+            callout: { t: "idea", h: "FAIL LOUD IN CI", p: "A broken PR blocked in 30 seconds is 100× cheaper than debugging poisoned predictions next week." },
+            changes: [["+", "Non-swallowing PR schema gate"], ["+", "Bad data halted pre-merge"]],
+            stats: [["GATE", "BLOCKING", "good"], ["DRIFT", "CAUGHT", "good"], ["STAGE", "2 of 3", "good"], ["CI", "STRICT", "good"]],
+            svg: `
+              <path id="ge1" d="M 150 165 L 320 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              <path d="M 370 165 L 520 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
+              ${pkt("ge1","#f59e0b","1.5s")}
+              ${appHex(120,165,"PR","Bad Data","#f59e0b")}
+              ${appHex(345,165,"GE Gate","BLOCKED!","#ef4444")}
+              ${dbCyl(545,160,"Prod","PROTECTED","#22c55e")}`
+          },
+          {
+            label: "Promote S3", kind: "RECAP", kCls: "solution",
+            title: "Stage 3: Auditable MLflow + SeaweedFS (S3)",
+            body: "Only builds passing Vault + Great Expectations promote to <strong>MLflow</strong> (backed by PostgreSQL + SeaweedFS S3), automatically tagging the winning artifact with <code>@production</code>.",
+            callout: { t: "idea", h: "OPEN SOURCE RECEIPTS", p: "Both repos are live on github.com/2series so engineers can inspect the exact implementation." },
+            changes: [["+", "Full lineage: Git → Data → @production"], ["+", "<5ms async gateway ready"]],
+            stats: [["GATEWAY", "<5ms", "good"], ["SECRETS", "Vault", "good"], ["REGISTRY", "MLflow+S3", "good"], ["ALIAS", "@prod", "good"]],
+            svg: `
+              <path id="mp1" d="M 135 165 L 545 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("mp1","#e8c170","2.2s")}${pkt("mp1","#22c55e","2.2s","0.7s")}${pkt("mp1","#60a5fa","2.2s","1.4s")}
+              ${dbCyl(115,160,"Vault","Stage 1","#e8c170")}
+              ${appHex(280,165,"GE Gate","Stage 2","#22c55e")}
+              ${dbCyl(445,160,"MLflow+S3","@prod","#22c55e")}`
+          }
+        ]
+      },
+
+      // SYSTEM 5: SAFE ENTERPRISE AI AGENT SWARM & TELEMETRY
+      {
+        id: "agentops",
+        tab: "5. Safe AI Agents & OTel",
+        crumb: "System 05 / Applied Systems Lab (2023 — Present)",
+        title: "Deterministic Agent Runtimes & Telemetry",
+        sub: "Stopping LLM hallucinations, token burn, and blind failures with LangGraph, MCP, Pydantic, and OpenTelemetry.",
+        time: "5 min",
+        level: "Principal / AI Infra",
+        learns: [
+          "Why unvalidated AI tool calls fail silently",
+          "Enforcing Pydantic I/O contracts across MCP servers",
+          "Cutting inference spend 28% with hybrid retrieval",
+          "Full-stack observability: Logs, Metrics & Traces"
+        ],
+        steps: [
+          {
+            label: "Blind Agents", kind: "PROBLEM", kCls: "problem",
+            title: "What broke: rogue agents & exploding token bills",
+            body: "Giving an LLM direct tools without strict checks leads to hallucinated parameters, infinite retry loops, silent failures, and runaway token bills—while nobody can trace what went wrong.",
+            callout: { t: "warn", h: "REALITY CHECK", p: "Prompting 'please return valid JSON' is a wish, not an engineering guarantee." },
+            changes: [["-", "Unhandled tool-call crashes"], ["-", "Unmonitored token spend"]],
+            stats: [["DRIFT", "HIGH", "bad"], ["COST", "SPIKING", "bad"], ["TRACES", "NONE", "bad"], ["STATE", "UNSAFE", "bad"]],
+            svg: `
+              <path id="ag1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
+              ${pkt("ag1","#ef4444","1.3s")}${pkt("ag1","#f59e0b","1.3s","0.5s")}
+              ${appHex(125,165,"LLM","Hallucinating","#ef4444")}
+              ${appHex(305,165,"No Gate","Blind!","#ef4444")}
+              ${dbCyl(470,160,"Prod API","CRASHED","#ef4444")}`
+          },
+          {
+            label: "Pydantic Gate", kind: "SOLUTION", kCls: "solution",
+            title: "Strict Pydantic contracts on every MCP tool",
+            body: "Every custom <strong>Model Context Protocol (MCP)</strong> tool call passes a strict <strong>Pydantic schema</strong>. Wrong types, missing idempotency keys, or sneaky inputs are stopped cleanly (`422`) before execution.",
+            callout: { t: "idea", h: "DETERMINISTIC BOUNDARY", p: "The LLM is probabilistic; the tool boundary around it must be 100% deterministic." },
+            changes: [["+", "Zero unhandled tool-call crashes"], ["+", "Bad payloads caught at boundary"]],
+            stats: [["SCHEMA", "STRICT", "good"], ["CRASHES", "0", "good"], ["LATENCY", "0.4ms", "good"], ["MCP", "VALIDATED", "good"]],
+            svg: `
+              <path id="pg1" d="M 150 155 L 300 162" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              <path d="M 355 165 L 505 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
+              ${pkt("pg1","#f59e0b","1.3s")}
+              ${appHex(120,155,"LLM","Bad JSON","#f59e0b")}
+              ${appHex(325,165,"Pydantic","422 STOP","#ef4444")}
+              ${dbCyl(535,160,"MCP Tool","UNTOUCHED","#22c55e")}`
+          },
+          {
+            label: "Hybrid RAG", kind: "SOLUTION", kCls: "solution",
+            title: "Cutting compute burn 28% with hybrid search",
+            body: "Stuffing huge unranked context into prompts wastes money and hurts accuracy. Combining <strong>pgvector + Pinecone hybrid retrieval</strong> fetched only exact relevant chunks—cutting inference compute overhead by <strong>28%</strong>.",
+            callout: { t: "idea", h: "WHY HYBRID RETRIEVAL?", p: "Dense vectors capture meaning; keyword/BM25 catches exact IDs, codes, and error strings." },
+            changes: [["+", "pgvector + Pinecone hybrid layer"], ["+", "28% lower inference compute cost"]],
+            stats: [["COST", "-28%", "good"], ["CONTEXT", "Targeted", "good"], ["VECTORS", "pgvector", "good"], ["LATENCY", "Low", "good"]],
+            svg: `
+              <path id="hr1" d="M 155 165 L 315 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="hr2" d="M 355 165 L 515 165" stroke="#c4b5fd" stroke-width="2" fill="none"/>
+              ${pkt("hr1","#22c55e","1.4s")}${pkt("hr2","#c4b5fd","1.4s","0.4s")}
+              ${appHex(125,165,"Query","Context","#22c55e")}
+              ${dbCyl(335,160,"Hybrid RAG","Top-K","#22c55e")}
+              ${appHex(535,165,"LLM","-28% burn","#22c55e")}`
+          },
+          {
+            label: "5-Squad Flow", kind: "SETUP", kCls: "",
+            title: "Human-in-the-loop checkpoints",
+            body: "Using <strong>LangGraph state machines</strong>, agents run in scoped squads (Plan → Build on branch → Test → Fresh Review) and pause cleanly at human-in-the-loop checkpoints before mutating production.",
+            callout: { t: "idea", h: "GOVERNANCE AT SCALE", p: "Fast autonomous execution with human sign-off right before anything touches customers." },
+            changes: [["+", "LangGraph stateful checkpoints"], ["+", "Human approval gate on prod writes"]],
+            stats: [["ENGINE", "LangGraph", "good"], ["BRANCH", "Isolated", "good"], ["CHECKPT", "Stateful", "good"], ["GATE", "Human YES", "warn"]],
+            svg: `
+              <path id="lg1" d="M 110 165 L 560 165" stroke="#60a5fa" stroke-width="2" fill="none"/>
+              ${pkt("lg1","#a78bfa","2.5s")}${pkt("lg1","#22c55e","2.5s","0.8s")}${pkt("lg1","#f59e0b","2.5s","1.6s")}
+              ${tagBox(75,154,"PLAN","#a78bfa")}
+              ${tagBox(185,154,"BUILD","#f59e0b")}
+              ${tagBox(295,154,"TEST","#22c55e")}
+              ${tagBox(405,154,"REVIEW","#60a5fa")}
+              ${tagBox(515,154,"HUMAN YES","#e8c170")}`
+          },
+          {
+            label: "Observability", kind: "SOLUTION", kCls: "solution",
+            title: "Logs, metrics & traces across every span",
+            body: "We instrumented <strong>OpenTelemetry + Datadog</strong> end-to-end—capturing span latencies, token spend per user, retrieval precision, and safety flags across live <strong>2 TB/hr</strong> telemetry pipelines.",
+            callout: { t: "idea", h: "THREE PILLARS", p: "Metrics tell you *something* slowed down; Traces show *which span*; Logs explain *why*." },
+            changes: [["+", "End-to-end OTel distributed traces"], ["+", "Real-time token & latency budgets"]],
+            stats: [["TELEMETRY", "2 TB/hr", "good"], ["TRACING", "OTel+DD", "good"], ["TOKENS", "Metered", "good"], ["TEST COV", "90%", "good"]],
+            svg: `
+              <path id="ot1" d="M 150 165 L 320 110" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="ot2" d="M 150 165 L 320 165" stroke="#60a5fa" stroke-width="1.8" fill="none"/>
+              <path id="ot3" d="M 150 165 L 320 220" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              ${pkt("ot1","#22c55e","1.5s")}${pkt("ot2","#60a5fa","1.5s","0.3s")}${pkt("ot3","#f59e0b","1.5s","0.6s")}
+              ${appHex(120,165,"Runtime","OTel","#22c55e")}
+              ${tagBox(325,98,"Metrics · p99 / tokens","#22c55e")}
+              ${tagBox(325,154,"Traces · span waterfall","#60a5fa")}
+              ${tagBox(325,210,"Logs · structured events","#f59e0b")}`
+          },
+          {
+            label: "Outcome", kind: "RECAP", kCls: "solution",
+            title: "Production result: fast, bounded, observable",
+            body: "2M+ daily requests, 2 TB/hr telemetry at sub-15ms DB writes, 28% lower AI compute cost, and hardened Docker containers 45% smaller on Kubernetes (EKS/AKS).",
+            callout: { t: "idea", h: "THE FULL PICTURE", p: "AI gets to move fast because deterministic contracts, queues, and telemetry guard every edge." },
+            changes: [["+", "2M+ daily requests · 90% coverage"], ["+", "-28% compute burn · -45% image size"]],
+            stats: [["REQS", "2M+/day", "good"], ["DB p99", "<15ms", "good"], ["COMPUTE", "-28%", "good"], ["PROD", "SAFE", "good"]],
+            svg: `
+              <path id="ao1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("ao1","#22c55e","1.8s")}${pkt("ao1","#c4b5fd","1.8s","0.6s")}${pkt("ao1","#60a5fa","1.8s","1.2s")}
+              ${appHex(115,165,"FastAPI","2M+/d","#22c55e")}
+              ${appHex(265,165,"Pydantic","Strict","#22c55e")}
+              ${dbCyl(415,160,"Hybrid RAG","-28%","#22c55e")}
+              ${appHex(560,165,"OTel+K8s","90% cov","#22c55e")}`
           }
         ]
       }
     ];
 
     let lessonIdx = 0, stepIdx = 0, paused = false;
-    const seen = new Set(["consensus:0"]);
+    const seen = new Set(["trading:0"]);
 
     const renderAll = () => {
       const L = LESSONS[lessonIdx];
       const S = L.steps[stepIdx];
       seen.add(`${L.id}:${stepIdx}`);
 
-      // Top tabs & Sidebar
       document.getElementById("topTabs").innerHTML = LESSONS.map((x, i) =>
         `<button class="tb-tab ${i === lessonIdx ? "active" : ""}" onclick="goLesson(${i})">${x.tab}</button>`
       ).join("");
@@ -780,7 +958,6 @@
       document.getElementById("progText").textContent = `${seen.size} / ${totalSteps} steps`;
       document.getElementById("progFill").style.width = `${Math.round((seen.size / totalSteps) * 100)}%`;
 
-      // Header & Stats
       document.getElementById("crumb").textContent = L.crumb;
       document.getElementById("lessonTitle").textContent = L.title;
       document.getElementById("lessonSub").textContent = L.sub;
@@ -792,18 +969,15 @@
         `<div class="st-tile"><div class="sl">${k}</div><div class="sv ${cls}">${v}</div></div>`
       ).join("");
 
-      // SVG Stage
       const svg = document.getElementById("stageSvg");
       svg.innerHTML = S.svg;
       if (paused && svg.pauseAnimations) svg.pauseAnimations();
 
-      // Stepper
       document.getElementById("stepCount").textContent = `Step ${stepIdx + 1} of ${L.steps.length}`;
       document.getElementById("stepNodes").innerHTML = L.steps.map((st, i) =>
         `<button class="step-node ${i === stepIdx ? "active" : ""} ${seen.has(`${L.id}:${i}`) ? "seen" : ""}" onclick="goStep(${i})"><span class="circ">${i + 1}</span><span>${st.label}</span></button>`
       ).join("");
 
-      // Right Panel
       document.getElementById("rStepNum").textContent = `STEP ${stepIdx + 1} / ${L.steps.length}`;
       const kp = document.getElementById("kindPill");
       kp.textContent = S.kind; kp.className = "kind-pill" + (S.kCls ? " " + S.kCls : "");
@@ -822,7 +996,7 @@
       const next = document.getElementById("btnNext");
       back.disabled = stepIdx === 0 && lessonIdx === 0;
       if (stepIdx < L.steps.length - 1) next.textContent = `Next: ${L.steps[stepIdx + 1].label} →`;
-      else if (lessonIdx < LESSONS.length - 1) next.textContent = `Next Lab →`;
+      else if (lessonIdx < LESSONS.length - 1) next.textContent = `Next System →`;
       else next.textContent = "Back to Portfolio ↗";
 
       document.getElementById("learnList").innerHTML = L.learns.map((txt, i) => {

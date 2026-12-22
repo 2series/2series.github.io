@@ -4,95 +4,93 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rihad Variawa — Principal Software Engineer</title>
-  <meta name="description" content="Principal Software Engineer · 12+ years shipping high-throughput distributed systems across London, South Africa, Shanghai, and Seoul." />
+  <meta name="description" content="Principal Software Engineer · Live 3D planetary telemetry (USGS, ISS, Weather, News) &amp; interactive 5-squad agent swarm orchestrator." />
   <meta property="og:title" content="Rihad Variawa — Principal Software Engineer" />
-  <meta property="og:description" content="Interactive 3D globe, live weather &amp; news wire, backpressure load simulator, MCP guardrail demo, and 12 years of distributed systems receipts." />
+  <meta property="og:description" content="12+ years building fast, resilient backend systems and human-gated AI agent platforms." />
   <meta property="og:image" content="https://github.com/2series.png?size=400" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23dfba74'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23040810'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23e8c170'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
   <style>
     :root, [data-theme="night"] {
-      --bg: #070b14;
-      --surface: rgba(13, 19, 32, 0.8);
-      --surface-solid: #0d1320;
-      --surface-deep: rgba(5, 9, 17, 0.78);
-      --header-bg: rgba(7, 11, 20, 0.78);
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
-      --ink: #f4f1ea;
-      --text: #b8c2d1;
-      --muted: #7c8798;
+      --bg: #050911;
+      --surface: rgba(11, 17, 30, 0.84);
+      --surface-solid: #0b111e;
+      --surface-deep: rgba(4, 8, 16, 0.9);
+      --header-bg: rgba(5, 9, 17, 0.82);
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f5f2eb;
+      --text: #bcc6d6;
+      --muted: #7c899c;
       --gold: #dfba74;
       --cyan: #5eead4;
-      --terra: #e07a5f;
-      --btn-pri-bg: #f4f1ea;
-      --btn-pri-ink: #070b14;
+      --terra: #f07167;
+      --btn-pri-bg: #f5f2eb;
+      --btn-pri-ink: #050911;
       --code-bg: rgba(94, 234, 212, 0.09);
-      --code-line: rgba(94, 234, 212, 0.22);
+      --code-line: rgba(94, 234, 212, 0.24);
       --glow-a: rgba(94, 234, 212, 0.1);
       --glow-b: rgba(223, 186, 116, 0.08);
-      --grid-dot: rgba(255, 255, 255, 0.06);
+      --grid-dot: rgba(255, 255, 255, 0.05);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
-      --bg: #f6f4ef;
-      --surface: rgba(255, 255, 255, 0.9);
+      --bg: #f6f3ed;
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-solid: #ffffff;
-      --surface-deep: rgba(241, 245, 249, 0.92);
-      --header-bg: rgba(246, 244, 239, 0.86);
+      --surface-deep: rgba(241, 245, 249, 0.95);
+      --header-bg: rgba(246, 243, 237, 0.9);
       --line: rgba(15, 23, 42, 0.1);
-      --line-strong: rgba(15, 23, 42, 0.2);
+      --line-strong: rgba(15, 23, 42, 0.19);
       --ink: #0f172a;
       --text: #334155;
       --muted: #64748b;
-      --gold: #a6761f;
+      --gold: #9a6b19;
       --cyan: #0f766e;
       --terra: #c2410c;
       --btn-pri-bg: #0f172a;
-      --btn-pri-ink: #f6f4ef;
+      --btn-pri-ink: #f6f3ed;
       --code-bg: rgba(15, 118, 110, 0.08);
       --code-line: rgba(15, 118, 110, 0.22);
-      --glow-a: rgba(15, 118, 110, 0.07);
-      --glow-b: rgba(166, 118, 31, 0.07);
-      --grid-dot: rgba(15, 23, 42, 0.08);
+      --glow-a: rgba(15, 118, 110, 0.06);
+      --glow-b: rgba(154, 107, 25, 0.06);
+      --grid-dot: rgba(15, 23, 42, 0.065);
     }
 
     [data-theme="satellite"] {
-      --bg: #03070e;
-      --surface: rgba(8, 20, 34, 0.8);
-      --surface-solid: #081422;
-      --surface-deep: rgba(3, 10, 19, 0.82);
-      --header-bg: rgba(3, 7, 14, 0.8);
+      --bg: #02060c;
+      --surface: rgba(6, 17, 30, 0.84);
+      --surface-solid: #06111e;
+      --surface-deep: rgba(2, 8, 16, 0.9);
+      --header-bg: rgba(2, 6, 12, 0.84);
       --line: rgba(125, 211, 252, 0.12);
       --line-strong: rgba(125, 211, 252, 0.24);
       --ink: #f0f9ff;
-      --text: #b6c8da;
-      --muted: #7693ab;
+      --text: #b7cadc;
+      --muted: #7694ae;
       --gold: #e8c170;
       --cyan: #38bdf8;
       --terra: #fb923c;
       --btn-pri-bg: #38bdf8;
-      --btn-pri-ink: #03070e;
+      --btn-pri-ink: #02060c;
       --code-bg: rgba(56, 189, 248, 0.1);
       --code-line: rgba(56, 189, 248, 0.28);
       --glow-a: rgba(56, 189, 248, 0.13);
       --glow-b: rgba(232, 193, 112, 0.06);
-      --grid-dot: rgba(56, 189, 248, 0.08);
+      --grid-dot: rgba(56, 189, 248, 0.075);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--bg); color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.65; overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background 0.35s ease, color 0.35s ease;
     }
@@ -100,53 +98,41 @@
     .bg-atmosphere {
       position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 50% at 15% -5%, var(--glow-a), transparent 60%),
-        radial-gradient(ellipse 60% 45% at 88% 12%, var(--glow-b), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 18% -5%, var(--glow-a), transparent 62%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, var(--glow-b), transparent 62%),
         var(--bg);
     }
-
     .bg-grid {
       position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 10%, transparent 82%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 10%, transparent 82%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 10%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 10%, transparent 85%);
     }
-
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 120;
       background: linear-gradient(90deg, var(--gold), var(--cyan), var(--terra));
     }
 
     a { color: inherit; text-decoration: none; }
-
     code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.83em;
-      color: var(--cyan);
-      background: var(--code-bg);
-      border: 1px solid var(--code-line);
-      padding: 1px 6px;
-      border-radius: 5px;
-      white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 0.83em;
+      color: var(--cyan); background: var(--code-bg);
+      border: 1px solid var(--code-line); padding: 1px 6px; border-radius: 5px;
     }
 
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
 
-    /* Header */
+    /* Sticky Header */
     header {
       position: sticky; top: 0; z-index: 90;
-      background: var(--header-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--header-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-
     .nav-inner {
-      max-width: 1140px; margin: 0 auto; padding: 13px 28px;
+      max-width: 1220px; margin: 0 auto; padding: 12px 28px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink); font-weight: 500;
@@ -156,15 +142,12 @@
       border: 1px solid var(--gold); color: var(--gold);
       font-family: "Instrument Serif", serif; font-style: italic; font-size: 17px;
     }
-
     .nav-links {
       display: flex; align-items: center; gap: 20px;
       font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
     }
     .nav-links a:hover { color: var(--ink); }
-
     .nav-right { display: flex; align-items: center; gap: 8px; }
-
     .mode-switch {
       display: inline-flex; padding: 3px; border-radius: 9px;
       border: 1px solid var(--line-strong); background: var(--surface);
@@ -173,59 +156,52 @@
       border: none; background: transparent; color: var(--muted);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px;
       padding: 5px 10px; border-radius: 6px; cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
     .mode-btn.active { background: var(--btn-pri-bg); color: var(--btn-pri-ink); font-weight: 600; }
-
     .pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 10px; border-radius: 8px;
       border: 1px solid var(--line-strong); background: var(--surface);
       color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .pill-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .pill-btn.tldr { border-color: rgba(223, 186, 116, 0.45); color: var(--gold); }
+    .pill-btn.tldr { border-color: rgba(223, 186, 116, 0.5); color: var(--gold); }
+    .pill-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    /* Live Pulse Bar */
-    .live-pulse-bar {
-      border-bottom: 1px solid var(--line);
-      background: var(--surface-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      overflow: hidden;
+    /* Live Operating-Theater Monitor Strip */
+    .monitor-bar { border-bottom: 1px solid var(--line); background: var(--surface-deep); }
+    .monitor-inner {
+      max-width: 1220px; margin: 0 auto; padding: 7px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
+      overflow-x: auto; scrollbar-width: none; white-space: nowrap;
     }
-    .live-pulse-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 7px 28px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      white-space: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .monitor-inner::-webkit-scrollbar { display: none; }
+    .ecg-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .ecg-group strong { color: var(--cyan); letter-spacing: 0.08em; }
+    .ecg-line { width: 106px; height: 20px; }
+    .ecg-path {
+      fill: none; stroke: var(--cyan); stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 220; stroke-dashoffset: 220;
+      animation: ecgSweep 2.4s linear infinite;
+      filter: drop-shadow(0 0 4px var(--cyan));
     }
-    .live-pulse-inner::-webkit-scrollbar { display: none; }
-    .pulse-tag { color: var(--cyan); font-weight: 600; flex-shrink: 0; }
-    .pulse-sep { color: var(--line-strong); flex-shrink: 0; }
-    .live-pulse-inner a { flex-shrink: 0; transition: color 0.15s ease; }
-    .live-pulse-inner a:hover { color: var(--gold); }
-    .live-pulse-inner strong { color: var(--ink); font-weight: 600; }
+    @keyframes ecgSweep {
+      0% { stroke-dashoffset: 220; opacity: 0.35; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -220; opacity: 0.2; }
+    }
+    .mon-meta { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+    .mon-meta b { color: var(--ink); font-weight: 500; }
 
-    /* Hero */
-    .hero {
-      padding: 50px 0 46px;
-      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; align-items: center;
-    }
-
-    .live-badge {
+    /* Hero Intro */
+    .hero-intro { padding: 48px 0 32px; text-align: center; }
+    .chapter-tag {
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 6px 13px; border-radius: 999px;
+      padding: 6px 14px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: var(--surface);
       font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
     .pulse-dot::after {
@@ -236,27 +212,25 @@
       0% { transform: scale(0.7); opacity: 0.9; }
       100% { transform: scale(2.1); opacity: 0; }
     }
-
-    .hero h1 {
+    .hero-intro h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
       font-weight: 600; line-height: 1.03; letter-spacing: -0.035em; color: var(--ink);
+      max-width: 900px; margin: 0 auto;
     }
-    .hero h1 em {
+    .hero-intro h1 em {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic; font-weight: 400; font-size: 1.12em; color: var(--gold);
     }
-
-    .hero-sub { margin-top: 22px; max-width: 520px; font-size: 1.05rem; }
+    .hero-sub {
+      max-width: 650px; margin: 18px auto 26px; font-size: 1.06rem; color: var(--text);
+    }
     .hero-sub strong { color: var(--ink); font-weight: 500; }
-
-    .hero-actions { margin-top: 28px; display: flex; gap: 11px; flex-wrap: wrap; }
-
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 10px;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500;
-      cursor: pointer;
+      padding: 12px 22px; border-radius: 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; cursor: pointer;
       transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
     }
     .btn-primary { background: var(--btn-pri-bg); color: var(--btn-pri-ink); border: 1px solid var(--btn-pri-bg); }
@@ -264,251 +238,275 @@
     .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
-    .hero-meta {
-      margin-top: 26px; display: flex; gap: 22px; flex-wrap: wrap;
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted);
+    /* GOD'S EYE 3-Column Live Earth Console */
+    .godseye {
+      border-radius: 24px; border: 1px solid var(--line-strong);
+      background: var(--surface); backdrop-filter: blur(18px);
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
+      display: grid; grid-template-columns: 235px 1fr 310px;
+      min-height: 495px;
     }
-    .hero-meta strong { color: var(--gold); font-weight: 500; }
+    .ge-left {
+      border-right: 1px solid var(--line); padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+      background: var(--surface-deep);
+    }
+    .ge-title {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    }
+    .layer-item {
+      border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .layer-item.on { border-color: var(--cyan); }
+    .layer-info strong { display: block; font-size: 12px; color: var(--ink); font-family: "Space Grotesk", sans-serif; }
+    .layer-info span { display: block; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .layer-sw {
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 600;
+      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted);
+    }
+    .layer-item.on .layer-sw { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
 
-    /* Globe Card */
-    .globe-card {
-      border-radius: 18px; border: 1px solid var(--line-strong);
-      background: var(--surface); backdrop-filter: blur(14px);
-      overflow: hidden; padding: 16px;
+    .ge-telemetry {
+      margin-top: auto; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2); padding: 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.7; color: var(--muted);
     }
-    .globe-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
-      padding-bottom: 10px; border-bottom: 1px solid var(--line);
-    }
-    .globe-topbar strong { color: var(--ink); }
+    [data-theme="light"] .ge-telemetry { background: rgba(15, 23, 42, 0.04); }
+    .ge-telemetry b { color: var(--cyan); font-weight: 500; }
 
-    .globe-stage {
-      position: relative; width: 100%; height: 370px; cursor: grab;
-      overflow: hidden; border-radius: 12px; margin-top: 8px;
-      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 72%);
+    .ge-center {
+      position: relative; min-height: 455px; overflow: hidden; cursor: grab;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1), transparent 72%);
     }
-    [data-theme="light"] .globe-stage {
-      background: radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.07), rgba(226, 232, 240, 0.48) 75%);
+    [data-theme="light"] .ge-center {
+      background: radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.08), rgba(226, 232, 240, 0.5) 75%);
     }
-    .globe-stage:active { cursor: grabbing; }
+    .ge-center:active { cursor: grabbing; }
     #globeMount { width: 100%; height: 100%; }
 
     .globe-controls {
-      position: absolute; right: 10px; top: 10px; z-index: 10;
+      position: absolute; right: 14px; top: 14px; z-index: 10;
       display: flex; flex-direction: column; gap: 6px;
     }
     .g-ctrl {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 9px;
       border: 1px solid var(--line-strong); background: var(--surface-solid);
       color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 14px;
       cursor: pointer; display: grid; place-items: center;
     }
     .g-ctrl:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .globe-hint {
-      position: absolute; left: 10px; top: 10px; z-index: 10;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
-      pointer-events: none; background: var(--surface); padding: 4px 8px;
-      border-radius: 6px; border: 1px solid var(--line);
+    .ge-city-dock {
+      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+      z-index: 10; display: flex; gap: 6px; flex-wrap: nowrap;
+      padding: 5px; border-radius: 999px;
+      background: var(--surface-solid); border: 1px solid var(--line-strong);
+      backdrop-filter: blur(12px); max-width: calc(100% - 20px); overflow-x: auto;
     }
-
-    .city-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .city-pill {
-      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      border: none; background: transparent; color: var(--muted);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      padding: 7px 6px; border-radius: 8px; cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
-    .city-pill.active, .city-pill:hover { border-color: var(--cyan); color: var(--ink); background: var(--code-bg); }
+    .city-pill.active, .city-pill:hover { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
 
-    .city-readout {
-      margin-top: 10px; padding: 13px 15px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--surface-deep);
-      font-family: "JetBrains Mono", monospace;
-    }
-    .city-meta-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      font-size: 11px; margin-bottom: 6px;
-    }
-    .city-meta-top strong { color: var(--gold); font-size: 11.5px; }
-    .city-meta-top .telemetry { color: var(--cyan); font-size: 10.5px; }
-    .city-story {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic; font-size: 1.18rem; line-height: 1.3; color: var(--ink);
-    }
-
-    .city-wx-news {
-      margin-top: 8px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
+    .ge-right {
+      border-left: 1px solid var(--line); padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
       background: var(--surface-deep);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px;
-      display: grid;
-      gap: 8px;
     }
-    .wx-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px dashed var(--line-strong);
+    .city-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
     }
-    .wx-row strong { color: var(--cyan); }
-    .wx-row span { color: var(--muted); }
-    .news-list { display: grid; gap: 5px; min-height: 48px; }
-    .news-list a {
-      color: var(--text);
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.15s ease;
+    .city-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; color: var(--ink); }
+    #cityLocalClock { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
+    .city-rtt { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--gold); margin-top: -6px; }
+    .city-story {
+      font-family: "Instrument Serif", Georgia, serif; font-style: italic;
+      font-size: 1.24rem; line-height: 1.3; color: var(--ink);
     }
-    .news-list a:hover { color: var(--gold); }
-    .news-list a::before { content: "↗ "; color: var(--gold); }
+    .wx-card {
+      border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+      padding: 11px 13px; display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+    }
+    .wx-card strong { color: var(--cyan); }
+    .wx-card span { color: var(--muted); }
 
-    /* Metric Band */
-    .metric-band {
-      margin: 8px 0 20px;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    .news-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2px;
     }
-    .metric { padding: 26px 22px; border-right: 1px solid var(--line); }
-    .metric:last-child { border-right: none; }
-    .metric-val {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 3vw, 2.2rem);
-      font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
+    .feed-toggle {
+      display: inline-flex; padding: 2px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--surface);
     }
-    .metric-val span { color: var(--gold); }
-    .metric-lbl {
-      margin-top: 6px; font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+    .ft-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px;
+      padding: 4px 8px; border-radius: 5px; cursor: pointer;
     }
+    .ft-btn.active { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
+
+    .news-list { display: grid; gap: 8px; }
+    .news-item {
+      border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+      padding: 10px 12px; font-size: 12px; line-height: 1.4; color: var(--text);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .news-item:hover { border-color: var(--gold); color: var(--ink); }
+    .news-item span { display: block; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--gold); margin-top: 4px; }
+
+    /* Rounded Floating Telemetry Metric Cards (replaces ugly square blocks!) */
+    .metric-cards {
+      margin: 28px 0 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .m-card {
+      position: relative; border-radius: 18px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface); backdrop-filter: blur(12px);
+      padding: 24px 22px; overflow: hidden;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+    .m-card::before {
+      content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.7;
+    }
+    .m-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .m-val {
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1;
+    }
+    .m-val span { color: var(--gold); }
+    .m-lbl {
+      margin-top: 8px; font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan);
+    }
+    .m-sub { margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
 
     /* Sections */
-    section.block { padding: 78px 0; border-top: 1px solid var(--line); }
+    section.block { padding: 80px 0; border-top: 1px solid var(--line); }
     .sec-grid { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
     .sec-label {
       font-family: "JetBrains Mono", monospace; font-size: 11px;
       letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
     }
     .sec-heading {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.65rem, 2.8vw, 2.2rem);
-      font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink);
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 2.9vw, 2.35rem);
+      font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; color: var(--ink);
     }
     .sec-heading em {
       font-family: "Instrument Serif", Georgia, serif; font-style: italic;
       font-weight: 400; font-size: 1.14em; color: var(--cyan);
     }
-    .sec-intro { max-width: 620px; margin-top: 12px; font-size: 0.98rem; color: var(--muted); }
+    .sec-intro { max-width: 680px; margin-top: 12px; font-size: 1rem; color: var(--muted); }
 
-    /* Interactive Lab */
-    .lab-grid {
-      margin-top: 32px;
-      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 18px;
+    /* LAUREN TAN–STYLE 5-SQUAD AGENT SWARM CONSOLE */
+    .swarm-console {
+      margin-top: 32px; border-radius: 24px; border: 1px solid var(--line-strong);
+      background: var(--surface); backdrop-filter: blur(16px);
+      overflow: hidden; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
     }
-    .lab-card {
-      position: relative; border-radius: 16px; border: 1px solid var(--line-strong);
-      background: var(--surface); backdrop-filter: blur(14px);
-      padding: 24px; overflow: hidden;
-      display: flex; flex-direction: column; gap: 16px;
+    .sw-topbar {
+      padding: 16px 22px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: var(--surface-deep);
     }
-    .lab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .lab-head h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.16rem; color: var(--ink); }
-    .lab-head p { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
-
-    .state-pill {
+    .sw-stats { display: flex; gap: 18px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .sw-stats b { color: var(--ink); font-size: 13px; margin-left: 5px; }
+    .sw-rule {
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
-      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-      border: 1px solid var(--cyan); color: var(--cyan); background: var(--code-bg);
-    }
-    .state-pill.gold { border-color: var(--gold); color: var(--gold); background: rgba(223, 186, 116, 0.1); }
-    .state-pill.terra { border-color: var(--terra); color: var(--terra); background: rgba(224, 122, 95, 0.14); }
-
-    .sim-controls { display: grid; gap: 12px; }
-    .slider-row {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px;
-    }
-    .slider-row label { color: var(--muted); }
-    .slider-row strong { color: var(--ink); min-width: 82px; }
-    input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--cyan); cursor: pointer; }
-
-    .toggle-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .sim-toggle {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
-      background: var(--surface-deep); color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-    }
-    .sim-toggle.on { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
-    .sim-toggle.spike { border-color: var(--terra); color: var(--terra); }
-    .sim-toggle.spike:hover { background: rgba(224, 122, 95, 0.14); }
-
-    .scope-wrap {
-      border-radius: 12px; border: 1px solid var(--line);
-      background: var(--surface-deep); padding: 12px; height: 155px; position: relative;
-    }
-    #scopeCanvas { width: 100%; height: 100%; display: block; }
-
-    .sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .kpi {
-      border-radius: 10px; border: 1px solid var(--line); background: var(--surface-deep);
-      padding: 10px 12px; font-family: "JetBrains Mono", monospace;
-    }
-    .kpi .kl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-    .kpi .kv { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
-    .kpi .kv.cyan { color: var(--cyan); }
-    .kpi .kv.gold { color: var(--gold); }
-    .kpi .kv.terra { color: var(--terra); }
-
-    .sim-verdict {
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--text);
-      padding-top: 8px; border-top: 1px dashed var(--line-strong);
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--gold); color: var(--gold); background: rgba(223, 186, 116, 0.1);
     }
 
-    /* Guardrail Demo */
-    .guard-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .g-btn {
-      flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 9px;
-      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; cursor: pointer;
-      border: 1px solid var(--line-strong); background: var(--surface-deep); color: var(--ink);
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    .sw-controls {
+      padding: 14px 22px; border-bottom: 1px solid var(--line);
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
     }
-    .g-btn:hover { transform: translateY(-1px); }
-    .g-btn.ok { border-color: rgba(94, 234, 212, 0.5); color: var(--cyan); }
-    .g-btn.bad { border-color: rgba(224, 122, 95, 0.55); color: var(--terra); }
-
-    .pipe-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .pipe-node {
-      border-radius: 8px; border: 1px solid var(--line); background: var(--surface-deep);
-      padding: 8px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 10px;
-      color: var(--muted); transition: all 0.25s ease;
+    .sw-input {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--surface-deep);
+      color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 12px; outline: none;
     }
-    .pipe-node.pass { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
-    .pipe-node.fail { border-color: var(--terra); color: var(--terra); background: rgba(224, 122, 95, 0.14); }
-
-    .guard-term {
-      border-radius: 10px; border: 1px solid var(--line); background: var(--surface-deep);
-      padding: 13px; font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.55;
-      min-height: 158px; white-space: pre-wrap; word-break: break-word; color: var(--text);
+    .sw-input:focus { border-color: var(--cyan); }
+    .sw-preset {
+      border: 1px solid var(--line); background: var(--surface-deep); color: var(--text);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      padding: 8px 11px; border-radius: 9px; cursor: pointer;
     }
-    .guard-term .err { color: var(--terra); }
-    .guard-term .ok { color: var(--cyan); }
-    .guard-term .gd { color: var(--gold); }
+    .sw-preset:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .guard-foot {
-      margin-top: auto; display: flex; justify-content: space-between;
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
+    .sw-stage { position: relative; width: 100%; height: 420px; background: var(--surface-deep); }
+    #swarmCanvas { width: 100%; height: 100%; display: block; }
+    .sw-avatar {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 78px; height: 78px; border-radius: 50%;
+      padding: 3px; background: linear-gradient(135deg, var(--gold), var(--cyan));
+      box-shadow: 0 0 36px rgba(94, 234, 212, 0.3);
+      pointer-events: none;
     }
-    .guard-foot strong { color: var(--gold); }
+    .sw-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .sw-center-lbl {
+      position: absolute; left: 50%; top: calc(50% + 48px); transform: translateX(-50%);
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.1em; color: var(--ink); background: var(--surface-solid);
+      border: 1px solid var(--line-strong); padding: 3px 9px; border-radius: 999px;
+      white-space: nowrap; pointer-events: none;
+    }
 
-    /* Philosophy */
+    /* Human Approval Gate Bar */
+    .gate-bar {
+      padding: 14px 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="light"] .gate-bar { background: rgba(15, 23, 42, 0.04); }
+    .gate-msg { font-size: 0.92rem; color: var(--ink); }
+    .gate-msg b { color: var(--gold); }
+    .gate-btns { display: flex; gap: 8px; }
+    .g-approve {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--cyan);
+      background: var(--cyan); color: #041117; font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .g-approve:disabled, .g-reject:disabled { opacity: 0.35; cursor: not-allowed; }
+    .g-reject {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--terra);
+      background: transparent; color: var(--terra); font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+
+    .sw-bottom {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 0;
+    }
+    .sw-log {
+      padding: 14px 22px; font-family: "JetBrains Mono", monospace; font-size: 11px;
+      line-height: 1.65; max-height: 150px; overflow-y: auto;
+      border-right: 1px solid var(--line); background: var(--surface-deep);
+    }
+    .sw-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sw-log .t { color: var(--muted); }
+    .sw-log .s-plan { color: #818cf8; }
+    .sw-log .s-build { color: #fb923c; }
+    .sw-log .s-test { color: #34d399; }
+    .sw-log .s-rev { color: #38bdf8; }
+    .sw-log .s-ship { color: #f43f5e; }
+    .sw-explain {
+      padding: 16px 22px; font-size: 0.86rem; color: var(--muted);
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .sw-explain strong { color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 0.95rem; }
+
+    /* Philosophy, Experience & Projects */
     .prose p { font-size: 1.05rem; margin-bottom: 18px; max-width: 68ch; }
     .prose strong { color: var(--ink); font-weight: 500; }
     .rule-list { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -523,10 +521,9 @@
     .stack-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
       font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text);
-      border: 1px solid var(--line); background: var(--surface); padding: 5px 10px; border-radius: 6px;
+      border: 1px solid var(--line); background: var(--surface); padding: 6px 11px; border-radius: 8px;
     }
 
-    /* Ledger */
     .ledger { border-top: 1px solid var(--line); }
     .ledger-row {
       display: grid; grid-template-columns: 165px 1fr; gap: 28px;
@@ -541,65 +538,65 @@
     .ledger-body li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
     .ledger-body strong { color: var(--ink); font-weight: 500; }
 
-    /* Bento Projects */
     .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .spotlight {
-      position: relative; background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; overflow: hidden; padding: 26px;
+      position: relative; background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 20px; overflow: hidden; padding: 28px;
       display: flex; flex-direction: column; gap: 14px;
       transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
-    .spotlight::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glow-a), transparent 65%);
-      opacity: 0; transition: opacity 0.3s ease;
-    }
-    .spotlight:hover::before { opacity: 1; }
-    .spotlight:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-
+    .spotlight:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .proj-idx { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.08em; }
-    .spotlight h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.22rem; color: var(--ink); margin-top: 4px; }
+    .spotlight h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; color: var(--ink); margin-top: 4px; }
     .proj-sub { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--cyan); }
-    .spotlight p { font-size: 0.93rem; }
-    .spotlight strong { color: var(--ink); font-weight: 500; }
-
+    .spotlight p { font-size: 0.94rem; }
     .mini-arch {
-      padding: 12px; border-radius: 10px; background: var(--surface-deep); border: 1px solid var(--line);
+      padding: 13px; border-radius: 12px; background: var(--surface-deep); border: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--ink);
     }
-    .arch-node { padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line-strong); white-space: nowrap; }
+    .arch-node { padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line-strong); white-space: nowrap; }
     .arch-node.cyan { border-color: var(--cyan); color: var(--cyan); }
     .arch-node.gold { border-color: var(--gold); color: var(--gold); }
-
     .proj-foot {
-      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; align-items: center;
       font-family: "JetBrains Mono", monospace; font-size: 12px;
     }
     .proj-link { color: var(--gold); }
     .proj-link:hover { color: var(--cyan); }
-    .proj-status { font-size: 11px; color: var(--muted); }
 
-    /* Contact */
-    .contact-section { padding: 90px 0 60px; border-top: 1px solid var(--line); text-align: center; }
+    /* Elevated Contact Command Card */
+    .contact-wrap { padding: 80px 0 56px; border-top: 1px solid var(--line); }
+    .contact-card {
+      border-radius: 26px; border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(ellipse 65% 80% at 15% 0%, var(--glow-a), transparent 65%),
+        radial-gradient(ellipse 55% 75% at 88% 100%, var(--glow-b), transparent 65%),
+        var(--surface);
+      padding: 58px 42px; text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+    }
     .contact-title {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 5vw, 3.5rem);
-      font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; color: var(--ink);
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 600; letter-spacing: -0.035em; line-height: 1.07; color: var(--ink);
     }
     .contact-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); }
-    .contact-sub { max-width: 560px; margin: 18px auto 30px; font-size: 1rem; }
+    .contact-sub { max-width: 560px; margin: 18px auto 30px; font-size: 1.02rem; }
     .contact-sub strong { color: var(--ink); }
     .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-meta {
+      margin-top: 26px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted);
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    }
 
     footer { border-top: 1px solid var(--line); padding: 26px 0 42px; }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .foot-left { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); }
     .socials { display: flex; gap: 10px; }
     .socials a {
-      width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line-strong);
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong);
       display: grid; place-items: center; color: var(--text);
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
     .socials a:hover { border-color: var(--gold); color: var(--gold); }
     .socials svg { width: 16px; height: 16px; fill: currentColor; }
@@ -607,12 +604,12 @@
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 200;
-      background: rgba(4, 7, 13, 0.74); backdrop-filter: blur(8px);
+      background: rgba(4, 7, 13, 0.76); backdrop-filter: blur(8px);
       display: none; align-items: flex-start; justify-content: center; padding: 12vh 20px 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 540px; border-radius: 16px;
+      width: 100%; max-width: 540px; border-radius: 18px;
       border: 1px solid var(--line-strong); background: var(--surface-solid);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden;
     }
@@ -621,16 +618,10 @@
       display: flex; justify-content: space-between; align-items: center;
       font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
     }
-    .modal-close {
-      border: none; background: transparent; color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer;
-    }
-    .modal-close:hover { color: var(--ink); }
-
+    .modal-close { border: none; background: transparent; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; }
     .cmd-input {
       width: 100%; padding: 14px 18px; border: none; border-bottom: 1px solid var(--line);
-      background: transparent; color: var(--ink); outline: none;
-      font-family: "JetBrains Mono", monospace; font-size: 13px;
+      background: transparent; color: var(--ink); outline: none; font-family: "JetBrains Mono", monospace; font-size: 13px;
     }
     .cmd-list { padding: 8px; display: grid; gap: 2px; max-height: 330px; overflow-y: auto; }
     .cmd-item {
@@ -640,7 +631,6 @@
     }
     .cmd-item:hover { background: var(--code-bg); color: var(--cyan); }
     .cmd-item span.hint { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
-
     .tldr-body { padding: 22px; display: grid; gap: 14px; font-size: 0.94rem; }
     .tldr-body h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; color: var(--ink); }
     .tldr-body ul { list-style: none; display: grid; gap: 8px; }
@@ -660,19 +650,25 @@
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 960px) {
-      .hero, .lab-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1040px) {
+      .godseye { grid-template-columns: 1fr; }
+      .ge-left { border-right: none; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
+      .ge-left .ge-title, .ge-telemetry { grid-column: 1 / -1; }
+      .ge-right { border-left: none; border-top: 1px solid var(--line); }
+      .metric-cards { grid-template-columns: repeat(2, 1fr); }
+      .sw-bottom { grid-template-columns: 1fr; }
+      .sw-log { border-right: none; border-bottom: 1px solid var(--line); }
       .sec-grid { grid-template-columns: 1fr; gap: 22px; }
-      .metric-band { grid-template-columns: repeat(2, 1fr); }
       .bento { grid-template-columns: 1fr; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; }
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
-      .globe-stage { height: 310px; }
-      .city-pills { grid-template-columns: repeat(2, 1fr); }
-      .kpi .kv { font-size: 0.92rem; }
-      .wrap, .live-pulse-inner { padding-left: 18px; padding-right: 18px; }
+      .ge-left { grid-template-columns: 1fr; }
+      .ge-center { min-height: 360px; }
+      .sw-stage { height: 340px; }
+      .contact-card { padding: 38px 22px; }
+      .wrap, .monitor-inner { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -683,15 +679,12 @@
 
   <header>
     <div class="nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">R</span>
-        <span>rihad.variawa</span>
-      </a>
+      <a class="brand" href="#top"><span class="brand-mark">R</span><span>rihad.variawa</span></a>
       <nav class="nav-links">
-        <a href="#lab">Live Lab</a>
-        <a href="#about">Philosophy</a>
+        <a href="#earth">Live Earth</a>
+        <a href="#swarm">Agent Swarm</a>
         <a href="#experience">Track Record</a>
-        <a href="#projects">Work</a>
+        <a href="#projects">Docs &amp; Work</a>
       </nav>
       <div class="nav-right">
         <div class="mode-switch" role="group" aria-label="Theme mode">
@@ -700,192 +693,206 @@
           <button class="mode-btn active" data-mode="satellite" type="button">Satellite</button>
         </div>
         <button class="pill-btn tldr" id="openTldr" type="button">TL;DR</button>
-        <button class="pill-btn" id="openCmd" type="button" aria-label="Search commands">⌘K</button>
+        <button class="pill-btn" id="openCmd" type="button">⌘K</button>
       </div>
     </div>
   </header>
 
-  <div class="live-pulse-bar">
-    <div class="live-pulse-inner" id="livePulse">
-      <span class="pulse-tag">● LIVE</span>
-      <span>Syncing GitHub &amp; engineering wire…</span>
+  <!-- Live Operating-Theater Heartbeat Strip -->
+  <div class="monitor-bar">
+    <div class="monitor-inner">
+      <div class="ecg-group">
+        <strong>● LIVE</strong>
+        <svg class="ecg-line" viewBox="0 0 120 24" aria-hidden="true">
+          <path class="ecg-path" d="M0 13 L20 13 L26 13 L31 4 L37 21 L42 13 L56 13 L64 9 L70 13 L92 13 L97 5 L103 20 L108 13 L120 13" />
+        </svg>
+        <span>CHAPTER 2027 · REAL-TIME TELEMETRY</span>
+      </div>
+      <div class="mon-meta">
+        <span>ISS <b id="monIss">tracking…</b></span>
+        <span>QUAKES (24H) <b id="monQuakes">…</b></span>
+        <span>PAGE LOAD <b id="loadTime">…</b></span>
+      </div>
     </div>
   </div>
 
   <main id="top" class="wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="live-badge">
-          <span class="pulse-dot"></span>
-          <span>PRINCIPAL ENGINEER · <strong id="sastClock">--:--</strong> SAST</span>
-        </div>
-
-        <h1>
-          Anyone can spawn 40 agents.<br />
-          I make them <em>survive production.</em>
-        </h1>
-
-        <p class="hero-sub">
-          <strong>Rihad Variawa</strong> — 12 years building systems across <strong>London, South Africa, Shanghai &amp; Seoul</strong> where a bug actually costs real money.
-          <strong>Python / FastAPI</strong> backends, <strong>Kafka &amp; Kinesis</strong> streaming, and deterministic <strong>LangGraph / MCP</strong> runtimes.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
-          <a class="btn btn-ghost" href="#lab">Try Live Lab ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/2series" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-
-        <div class="hero-meta">
-          <span><strong>4</strong> Countries Shipped</span>
-          <span><strong>470</strong> Public Repos</span>
-          <span><strong>Arctic Vault</strong> Contributor</span>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE 3D GLOBE + LIVE WEATHER & HEADLINES -->
-      <div class="globe-card">
-        <div class="globe-topbar">
-          <span><strong>GLOBAL FOOTPRINT</strong> · 2010–2026</span>
-          <span id="cityLocalClock">--:--</span>
-        </div>
-
-        <div class="globe-stage" id="globeStage">
-          <div id="globeMount"></div>
-          <div class="globe-hint">Drag to spin · Click nodes</div>
-          <div class="globe-controls">
-            <button class="g-ctrl" id="zoomIn" type="button" aria-label="Zoom in">+</button>
-            <button class="g-ctrl" id="zoomOut" type="button" aria-label="Zoom out">−</button>
-            <button class="g-ctrl" id="resetGlobe" type="button" aria-label="Reset view">↻</button>
-          </div>
-        </div>
-
-        <div class="city-pills" id="cityPills"></div>
-
-        <div class="city-readout">
-          <div class="city-meta-top">
-            <strong id="cityTitle">Johannesburg, South Africa</strong>
-            <span class="telemetry" id="cityTelemetry">Base · UTC+2</span>
-          </div>
-          <div class="city-story" id="cityStory">“Home base. Rebuilt Tier-1 bank Postgres with zero downtime.”</div>
-        </div>
-
-        <div class="city-wx-news">
-          <div class="wx-row">
-            <strong id="wxMain">Weather loading…</strong>
-            <span id="wxSub"></span>
-          </div>
-          <div class="news-list" id="cityNews">
-            <span>Fetching live headlines…</span>
-          </div>
-        </div>
+    <!-- CINEMATIC HERO INTRO -->
+    <section class="hero-intro">
+      <div class="chapter-tag"><span class="pulse-dot"></span><span>PRINCIPAL SOFTWARE ENGINEER · 4 COUNTRIES · REMOTE</span></div>
+      <h1>Anyone can spawn 40 agents.<br />I make them <em>survive production.</em></h1>
+      <p class="hero-sub">
+        <strong>Rihad Variawa</strong> — 12 years building software behind real money, real banks, and real traffic. Below is a live planetary console and an interactive 5-squad agent swarm.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
+        <a class="btn btn-ghost" href="#swarm">Launch Agent Swarm ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/2series" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </section>
 
-    <!-- METRICS -->
-    <div class="metric-band reveal">
-      <div class="metric"><div class="metric-val"><span>2</span> TB/hr</div><div class="metric-lbl">Telemetry Ingestion</div></div>
-      <div class="metric"><div class="metric-val">$<span>50</span>M+</div><div class="metric-lbl">Daily Trading Volume</div></div>
-      <div class="metric"><div class="metric-val">&lt; <span>5</span>ms</div><div class="metric-lbl">Gateway &amp; Exec Latency</div></div>
-      <div class="metric"><div class="metric-val">-<span>55</span>%</div><div class="metric-lbl">Tier-1 Bank MTTR Cut</div></div>
+    <!-- GOD'S EYE 3-COLUMN LIVE EARTH CONSOLE -->
+    <section id="earth" class="godseye">
+      <!-- Left Data Layers Dock -->
+      <aside class="ge-left">
+        <div class="ge-title">Data Layers</div>
+
+        <button class="layer-item on" id="layerCities" type="button">
+          <div class="layer-info"><strong>My Cities (5)</strong><span>JHB · CPT · LDN · SHA · SEL</span></div>
+          <span class="layer-sw">ON</span>
+        </button>
+
+        <button class="layer-item on" id="layerQuakes" type="button">
+          <div class="layer-info"><strong>Earthquakes (24h)</strong><span>USGS live feed · M2.5+</span></div>
+          <span class="layer-sw">ON</span>
+        </button>
+
+        <button class="layer-item on" id="layerIss" type="button">
+          <div class="layer-info"><strong>ISS Orbital Live</strong><span>Space Station · 6s poll</span></div>
+          <span class="layer-sw">ON</span>
+        </button>
+
+        <div class="ge-telemetry" id="geTelemetry">
+          <div>ISS ALT: <b id="issAlt">—</b></div>
+          <div>ISS SPEED: <b id="issSpd">—</b></div>
+          <div>ISS POS: <b id="issPos">—</b></div>
+          <div>QUAKES: <b id="quakeCount">loading…</b></div>
+        </div>
+      </aside>
+
+      <!-- Center Rotating 3D Globe -->
+      <div class="ge-center" id="globeStage">
+        <div id="globeMount"></div>
+        <div class="globe-controls">
+          <button class="g-ctrl" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+          <button class="g-ctrl" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+          <button class="g-ctrl" id="resetGlobe" type="button" aria-label="Reset view">↻</button>
+        </div>
+        <div class="ge-city-dock" id="cityPills"></div>
+      </div>
+
+      <!-- Right Live City Panel -->
+      <aside class="ge-right">
+        <div class="city-head">
+          <strong id="cityTitle">Johannesburg, SA</strong>
+          <span id="cityLocalClock">--:--:--</span>
+        </div>
+        <div class="city-rtt" id="cityTelemetry">Home Base · UTC+2</div>
+        <div class="city-story" id="cityStory">“Home base. Rebuilt Tier-1 bank databases with zero downtime.”</div>
+
+        <div class="wx-card">
+          <strong id="wxMain">Weather loading…</strong>
+          <span id="wxSub"></span>
+        </div>
+
+        <div class="news-head">
+          <span class="ge-title" style="margin:0;">Live Headlines</span>
+          <div class="feed-toggle">
+            <button class="ft-btn active" data-feed="top" type="button">All News</button>
+            <button class="ft-btn" data-feed="tech" type="button">Tech &amp; AI</button>
+          </div>
+        </div>
+        <div class="news-list" id="cityNews"><div class="news-item">Fetching live stories…</div></div>
+      </aside>
+    </section>
+
+    <!-- SLEEK ROUNDED GLASS METRIC CARDS -->
+    <div class="metric-cards reveal">
+      <div class="m-card">
+        <div class="m-val"><span>2</span> TB/hr</div>
+        <div class="m-lbl">Live Data Flow</div>
+        <div class="m-sub">Real-time streaming telemetry</div>
+      </div>
+      <div class="m-card">
+        <div class="m-val">$<span>50</span>M+</div>
+        <div class="m-lbl">Daily Trading Volume</div>
+        <div class="m-sub">APAC institutional engines</div>
+      </div>
+      <div class="m-card">
+        <div class="m-val">&lt; <span>5</span>ms</div>
+        <div class="m-lbl">Response Speed</div>
+        <div class="m-sub">Async APIs &amp; tuned sockets</div>
+      </div>
+      <div class="m-card">
+        <div class="m-val">-<span>55</span>%</div>
+        <div class="m-lbl">Faster Recovery</div>
+        <div class="m-sub">Tier-1 banking MTTR cut</div>
+      </div>
     </div>
 
-    <!-- INTERACTIVE LIVE LAB -->
-    <section id="lab" class="block">
+    <!-- LAUREN TAN–STYLE 5-SQUAD AGENT SWARM -->
+    <section id="swarm" class="block">
       <div class="reveal">
-        <div class="sec-label">01 / Live Systems Lab</div>
-        <h2 class="sec-heading">Don’t take my word for it. <em>Break it.</em></h2>
-        <p class="sec-intro">Two interactive simulations of the exact failure modes I eliminate in production—run them right here in your browser.</p>
+        <div class="sec-label">01 / Agent Swarm Orchestrator</div>
+        <h2 class="sec-heading">1 human. 120 agents. 5 squads. <em>1 door.</em></h2>
+        <p class="sec-intro">Inspired by modern human-in-the-loop swarm architecture: every task moves through <b>Plan → Build → Test → Review → Ship</b> and physically stops until <b>you</b> approve it.</p>
       </div>
 
-      <div class="lab-grid reveal">
-        <div class="lab-card">
-          <div class="lab-head">
-            <div>
-              <h3>Break My System · Load Simulator</h3>
-              <p>Crank traffic up and flip the switches to watch backpressure &amp; circuit breakers save prod.</p>
-            </div>
-            <span class="state-pill" id="simState">NOMINAL</span>
+      <div class="swarm-console reveal">
+        <div class="sw-topbar">
+          <div class="sw-stats">
+            <span>AGENTS<b>120</b></span>
+            <span>SQUADS<b>5</b></span>
+            <span>RUNS COMPLETED<b id="swDone">0</b></span>
+            <span>GATE<b id="swGateState" style="color:var(--gold);">IDLE</b></span>
           </div>
-
-          <div class="sim-controls">
-            <div class="slider-row">
-              <label for="rpsSlider">Traffic</label>
-              <input id="rpsSlider" type="range" min="500" max="20000" step="500" value="3500" />
-              <strong id="rpsLabel">3,500 RPS</strong>
-            </div>
-            <div class="toggle-row">
-              <button type="button" class="sim-toggle on" id="toggleAsync">● Async Queue (HTTP 202): ON</button>
-              <button type="button" class="sim-toggle on" id="toggleBreaker">● Circuit Breaker: ON</button>
-              <button type="button" class="sim-toggle spike" id="btnSpike">⚡ Spike 18k RPS</button>
-            </div>
-          </div>
-
-          <div class="scope-wrap">
-            <canvas id="scopeCanvas"></canvas>
-          </div>
-
-          <div class="sim-kpis">
-            <div class="kpi"><div class="kl">Gateway p99</div><div class="kv cyan" id="kpiP99">3.1ms</div></div>
-            <div class="kpi"><div class="kl">Error Rate</div><div class="kv" id="kpiErr">0.0%</div></div>
-            <div class="kpi"><div class="kl">Redis Queue</div><div class="kv gold" id="kpiQueue">0 msgs</div></div>
-          </div>
-
-          <div class="sim-verdict" id="simVerdict">Gateway returns HTTP 202 + UUID immediately; workers drain safely at steady pace.</div>
+          <span class="sw-rule">RULE: NOTHING SHIPS WITHOUT YOUR YES</span>
         </div>
 
-        <div class="lab-card">
-          <div class="lab-head">
-            <div>
-              <h3>MCP / Pydantic Guardrail</h3>
-              <p>Watch how strict runtime contracts stop hallucinated LLM tool calls cold.</p>
-            </div>
-            <span class="state-pill" id="guardBadge">READY</span>
+        <div class="sw-controls">
+          <input class="sw-input" id="swTask" type="text" value="Add circuit breaker to payment webhook" aria-label="Task for swarm" />
+          <button class="btn btn-primary" id="swLaunch" type="button" style="padding:10px 18px;">Launch Swarm →</button>
+          <button class="sw-preset" data-task="Fix Postgres connection pool deadlock" type="button">DB deadlock</button>
+          <button class="sw-preset" data-task="Block prompt injection on MCP tool" type="button">AI firewall</button>
+        </div>
+
+        <div class="sw-stage">
+          <canvas id="swarmCanvas"></canvas>
+          <div class="sw-avatar"><img src="https://github.com/2series.png?size=200" alt="Rihad Variawa" /></div>
+          <div class="sw-center-lbl">RIHAD · HUMAN GATE</div>
+        </div>
+
+        <div class="gate-bar">
+          <div class="gate-msg" id="gateMsg">Click <b>Launch Swarm →</b> to watch 5 squads break, build, test, and review the task on an isolated branch.</div>
+          <div class="gate-btns">
+            <button class="g-approve" id="btnApprove" type="button" disabled>✓ Approve &amp; Ship</button>
+            <button class="g-reject" id="btnReject" type="button" disabled>✕ Reject &amp; Rebuild</button>
           </div>
+        </div>
 
-          <div class="guard-btns">
-            <button type="button" class="g-btn ok" id="btnValid">▶ Send Valid Call</button>
-            <button type="button" class="g-btn bad" id="btnBad">✕ Send Hallucinated Payload</button>
+        <div class="sw-bottom">
+          <div class="sw-log" id="swLog">
+            <div><span class="t">[ready]</span> Waiting for task. Main branch is locked and clean.</div>
           </div>
-
-          <div class="pipe-steps">
-            <div class="pipe-node" id="pStep1">1. LLM Output</div>
-            <div class="pipe-node" id="pStep2">2. Pydantic Gate</div>
-            <div class="pipe-node" id="pStep3">3. Tool / DB Exec</div>
-          </div>
-
-          <div class="guard-term" id="guardTerm">Click a button above to test the contract boundary against a live tool call payload.</div>
-
-          <div class="guard-foot">
-            <span>Bad calls blocked: <strong id="blockedCount">0</strong></span>
-            <span>Tokens saved: <strong id="savedCost">$0.000</strong></span>
+          <div class="sw-explain">
+            <strong>Why this beats firing agents blind</strong>
+            <span>1) <b>Plan</b> splits the task. 2) <b>Build</b> works on branches only. 3) <b>Test</b> breaks it first. 4) <b>Review</b> reads every change fresh. 5) <b>Ship</b> waits for your human approval.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PHILOSOPHY -->
+    <!-- HOW I THINK -->
     <section id="about" class="block">
       <div class="sec-grid reveal">
         <div>
-          <div class="sec-label">02 / Philosophy</div>
-          <h2 class="sec-heading">Boring reliability <em>beats</em> loud hype.</h2>
+          <div class="sec-label">02 / How I Think</div>
+          <h2 class="sec-heading">Simple and reliable <em>beats</em> loud and fragile.</h2>
         </div>
         <div class="prose">
-          <p>Twelve years across APAC prop trading desks, Tier-1 banking, and FinTech taught me one rule: <strong>complexity is easy — keeping things calm at 2 TB/hr is hard.</strong></p>
-          <p>Most AI demos fall apart the second real users, flaky APIs, and burst load show up. I build the <strong>distributed systems, backpressure queues, and deterministic agent cages</strong> that let teams ship fast without getting paged at 3 AM.</p>
+          <p>Twelve years across trading desks, Tier-1 banks, and FinTech taught me one thing: <strong>anybody can build something complicated. Keeping it calm under heavy load is the real job.</strong></p>
+          <p>Demos look shiny until real users, slow networks, and surprise spikes show up. I build the quiet machinery underneath so teams move fast without waking up at 3 AM.</p>
           <div class="rule-list">
-            <div class="rule-row"><div class="rule-num">01</div><div><h3>Kill runaway swarms before they kill your bill</h3><p>Small orchestrators, hard spend caps, strict checkpoints, ruthless pruning. Velocity isn’t 40 blind agents chasing one bug.</p></div></div>
-            <div class="rule-row"><div class="rule-num">02</div><div><h3>Models don’t get the benefit of the doubt</h3><p>Every LangGraph node and MCP tool call sits behind strict Pydantic schemas. Garbage output stops at the boundary.</p></div></div>
-            <div class="rule-row"><div class="rule-num">03</div><div><h3>Observable and zero-trust from commit one</h3><p>Runtime Vault secrets, blocking Great Expectations CI gates, and OpenTelemetry + Datadog traces carrying latency and token spend.</p></div></div>
+            <div class="rule-row"><div class="rule-num">01</div><div><h3>Control AI spending before it controls you</h3><p>Focused squads, hard spend caps, clear checkpoints. Chaos with an API key isn’t velocity.</p></div></div>
+            <div class="rule-row"><div class="rule-num">02</div><div><h3>Never trust raw AI output blindly</h3><p>Every action passes strict checks first. Bad types, missing tracking keys, or unsafe commands stop at the door.</p></div></div>
+            <div class="rule-row"><div class="rule-num">03</div><div><h3>If you can’t measure it, you’re guessing</h3><p>Speed, failures, costs, and secrets are tracked from day one—so bugs show up early instead of in a customer’s inbox.</p></div></div>
           </div>
           <div class="stack-row">
-            <span class="tag">Python 3.11+</span><span class="tag">FastAPI</span><span class="tag">AsyncIO</span>
-            <span class="tag">TypeScript</span><span class="tag">LangGraph</span><span class="tag">MCP</span>
-            <span class="tag">Kafka</span><span class="tag">AWS Kinesis</span><span class="tag">PostgreSQL</span>
-            <span class="tag">TimescaleDB</span><span class="tag">pgvector</span><span class="tag">Redis</span>
-            <span class="tag">AWS / EKS</span><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">OpenTelemetry</span>
+            <span class="tag">Python 3.11+</span><span class="tag">FastAPI</span><span class="tag">TypeScript</span>
+            <span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Kafka</span>
+            <span class="tag">AWS Kinesis</span><span class="tag">PostgreSQL</span><span class="tag">TimescaleDB</span>
+            <span class="tag">pgvector</span><span class="tag">Redis</span><span class="tag">AWS / K8s</span>
+            <span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">OpenTelemetry</span>
           </div>
         </div>
       </div>
@@ -896,7 +903,7 @@
       <div class="sec-grid reveal">
         <div>
           <div class="sec-label">03 / Track Record</div>
-          <h2 class="sec-heading">Receipts over <em>buzzwords.</em></h2>
+          <h2 class="sec-heading">Real work. <em>Real numbers.</em></h2>
         </div>
         <div class="ledger">
           <div class="ledger-row">
@@ -905,10 +912,10 @@
               <h3>Applied Systems Lab</h3>
               <div class="ledger-role">Lead Platform Architect &amp; Backend Engineer</div>
               <ul>
-                <li>Ingested <strong>2 TB/hr</strong> of real-time telemetry into partitioned TimescaleDB at <strong>sub-15ms p99</strong> writes.</li>
-                <li>Architected FastAPI + AsyncIO core services handling <strong>2M+ daily requests</strong> with typed Pydantic contracts.</li>
-                <li>Built LangGraph + custom MCP agent runtimes with hybrid retrieval (<code>pgvector</code> / Pinecone) — <strong>-28%</strong> compute overhead.</li>
-                <li>Hardened multi-stage Docker on EKS/AKS with HPA, OpenTelemetry, Datadog, and 90% pytest coverage.</li>
+                <li>Handled <strong>2 TB/hr</strong> of live data into time-partitioned databases while keeping writes under <strong>15ms</strong>.</li>
+                <li>Built core Python APIs serving <strong>2M+ daily requests</strong> with strict data validation.</li>
+                <li>Engineered safe LangGraph &amp; MCP agent systems that cut AI compute costs by <strong>28%</strong>.</li>
+                <li>Hardened Docker/Kubernetes deployments with live tracing and 90% automated test coverage.</li>
               </ul>
             </div>
           </div>
@@ -918,9 +925,9 @@
               <h3>Systemiclogic</h3>
               <div class="ledger-role">Senior Infrastructure &amp; Backend Engineer</div>
               <ul>
-                <li>Zero-downtime migration of <strong>1B+ rows</strong> from deadlock-prone PostgreSQL to partitioned TimescaleDB (<strong>3x</strong> throughput).</li>
-                <li>Cut MTTR by <strong>55%</strong> via circuit breakers, connection pooling, and dead-letter replay workers.</li>
-                <li>Productionized scikit-learn / XGBoost risk models as async Python microservices under RBAC/PII compliance.</li>
+                <li>Moved <strong>1B+ banking records</strong> to partitioned TimescaleDB with <strong>zero downtime</strong> (<strong>3x faster</strong> queries).</li>
+                <li>Cut outage recovery time by <strong>55%</strong> using circuit breakers and safe message replay.</li>
+                <li>Turned data-science risk models into fast, audited production services.</li>
               </ul>
             </div>
           </div>
@@ -930,9 +937,9 @@
               <h3>Digital Asset Brokerage &amp; FinTech</h3>
               <div class="ledger-role">Senior Backend Engineer · Malastare / Sino HK</div>
               <ul>
-                <li>Replaced fragile sync pipes with AWS Kinesis + Redis buffering (<strong>2,000+ RPS</strong>, zero dropped messages).</li>
-                <li>Enforced strict DynamoDB idempotency (<strong>-45%</strong> API timeouts) and multi-region failover (<strong>99.95%</strong> uptime).</li>
-                <li>Built async double-entry ledger reconciliation cutting settlement windows by <strong>60%</strong>.</li>
+                <li>Rebuilt payment routing with AWS Kinesis + Redis to handle <strong>2,000+ events/sec</strong> with zero dropped orders.</li>
+                <li>Prevented duplicate charges (<strong>45% fewer timeouts</strong>) and stayed online at <strong>99.95%</strong> during cloud outages.</li>
+                <li>Cut end-of-day account reconciliation time by <strong>60%</strong>.</li>
               </ul>
             </div>
           </div>
@@ -940,10 +947,10 @@
             <div class="ledger-date">2010 — 2015<span class="ledger-loc">Shanghai &amp; Seoul</span></div>
             <div class="ledger-body">
               <h3>APAC Proprietary Trading Desks</h3>
-              <div class="ledger-role">Systems Engineer · Low-Latency Quantitative</div>
+              <div class="ledger-role">Systems Engineer · Low-Latency Systems</div>
               <ul>
-                <li>Engineered Python pricing engines handling <strong>$50M+ daily volume</strong> over tuned Linux sockets (<code>TCP_NODELAY</code>, <code>epoll</code>) at <strong>99.99%</strong> feed uptime.</li>
-                <li>Shipped low-overhead circuit breakers halting cascading quotes during extreme volatility.</li>
+                <li>Built Python pricing systems moving <strong>$50M+ per day</strong> in <strong>under 5ms</strong> with <strong>99.99%</strong> live feed uptime.</li>
+                <li>Created automatic safety switches that halted runaway quotes during wild market swings.</li>
               </ul>
             </div>
           </div>
@@ -951,77 +958,70 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- ARCHITECTURE & DOCUMENTATION -->
     <section id="projects" class="block">
       <div class="reveal" style="margin-bottom: 34px;">
-        <div class="sec-label">04 / Selected Work</div>
-        <h2 class="sec-heading">Systems built to <em>take hits.</em></h2>
+        <div class="sec-label">04 / Architecture &amp; Documentation</div>
+        <h2 class="sec-heading">Clear docs. <em>Zero guesswork.</em></h2>
       </div>
       <div class="bento">
         <article class="spotlight reveal">
-          <div><div class="proj-idx">CASE 01 · DEVSECOPS &amp; MLOPS</div><h3>Enterprise MLOps Release Pipeline</h3></div>
+          <div><div class="proj-idx">BLUEPRINT 01 · SECURE RELEASES</div><h3>Enterprise MLOps Release Pipeline</h3></div>
           <div class="proj-sub">HashiCorp Vault · Great Expectations · MLflow</div>
           <div class="mini-arch">
-            <span class="arch-node gold">Vault KV v2</span><span>→</span>
-            <span class="arch-node cyan">GE Gate</span><span>→</span>
-            <span class="arch-node">MLflow S3</span>
+            <span class="arch-node gold">Live Secrets</span><span>→</span>
+            <span class="arch-node cyan">Data Gate</span><span>→</span>
+            <span class="arch-node">Safe Deploy</span>
           </div>
-          <p>Zero <code>.env</code> files lying around. 3-stage blocking release gate with runtime secret injection, PR schema-drift blocking, and automated <code>@production</code> alias promotion on PostgreSQL + SeaweedFS (S3).</p>
+          <p>No static passwords lying around in code. Secrets load securely at runtime, bad data stops pull requests automatically, and approved models promote straight into production.</p>
           <div class="proj-foot">
-            <a class="proj-link" href="https://github.com/2series/enterprise-mlops-devsecops-pipeline" target="_blank" rel="noreferrer">View Repository ↗</a>
+            <a class="proj-link" href="https://github.com/2series/enterprise-mlops-devsecops-pipeline" target="_blank" rel="noreferrer">Read Documentation ↗</a>
             <span class="proj-status">OPEN SOURCE</span>
           </div>
         </article>
 
         <article class="spotlight reveal">
-          <div><div class="proj-idx">CASE 02 · LOW-LATENCY SERVING</div><h3>Async ML Inference Engine</h3></div>
-          <div class="proj-sub">FastAPI · HTTP 202 · Redis TTL Broker</div>
+          <div><div class="proj-idx">BLUEPRINT 02 · FAST APIs</div><h3>Async ML Inference Engine</h3></div>
+          <div class="proj-sub">FastAPI · HTTP 202 · Redis Ticket Broker</div>
           <div class="mini-arch">
-            <span class="arch-node cyan">HTTP 202</span><span>→</span>
-            <span class="arch-node">Worker</span><span>→</span>
-            <span class="arch-node gold">Redis TTL</span>
+            <span class="arch-node cyan">Instant Ticket</span><span>→</span>
+            <span class="arch-node">Background Job</span><span>→</span>
+            <span class="arch-node gold">Auto-Clean</span>
           </div>
-          <p>Blocking HTTP threads kills APIs. Returns a UUID ticket in <strong>under 5ms</strong>, offloads heavy compute to background workers, and serves results statelessly via <code>GET /result/&lt;task_id&gt;</code> with <code>ex=600</code> cleanup.</p>
+          <p>Prevents heavy AI jobs from freezing your website. Hands users a tracking ticket in <strong>under 5ms</strong>, crunches the work behind the scenes, and clears memory automatically after 10 minutes.</p>
           <div class="proj-foot">
-            <a class="proj-link" href="https://github.com/2series/async-ml-inference-redis-engine" target="_blank" rel="noreferrer">View Repository ↗</a>
+            <a class="proj-link" href="https://github.com/2series/async-ml-inference-redis-engine" target="_blank" rel="noreferrer">Read Documentation ↗</a>
             <span class="proj-status">OPEN SOURCE</span>
           </div>
-        </article>
-
-        <article class="spotlight reveal">
-          <div><div class="proj-idx">CASE 03 · FEATURE PLATFORM</div><h3>Feature Store &amp; Promotion Engine</h3></div>
-          <div class="proj-sub">Feast · DVC · Champion/Challenger</div>
-          <p>Point-in-time feature joins eliminating training-serving skew. Combines <strong>Feast</strong> online SQLite materialization, <strong>DVC</strong> dataset versioning, and <strong>MLflow</strong> PyFunc wrappers with automated alias routing.</p>
-          <div class="proj-foot"><span class="proj-status">ARCHITECTURE SPEC</span></div>
-        </article>
-
-        <article class="spotlight reveal">
-          <div><div class="proj-idx">CASE 04 · CLOUD &amp; SRE</div><h3>Cloud-Native K8s Inference Infra</h3></div>
-          <div class="proj-sub">Docker · vLLM/PyTorch · Prometheus &amp; Grafana</div>
-          <p>Hardened multi-stage <strong>Docker</strong> builds tuned for <strong>vLLM/PyTorch</strong> on Kubernetes (HPA, sidecar logging), backed by zero-trust VPC peering, <strong>Terraform</strong> IaC, FinOps cost controls, and Grafana telemetry.</p>
-          <div class="proj-foot"><span class="proj-status">PRODUCTION INFRA</span></div>
         </article>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact-section reveal">
-      <div class="sec-label">05 / Contact</div>
-      <h2 class="contact-title">Got a gnarly problem?<br />Let’s <em>talk shop.</em></h2>
-      <p class="contact-sub">
-        Open to <strong>Principal / Staff Platform &amp; AI Systems</strong> roles (Remote EMEA / UK / US EST &amp; B2B Contract).
-        All calls screened via Cal.com intake questions to keep signal high.
-      </p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
-        <button class="btn btn-ghost" id="copyEmail" type="button">Copy Email</button>
+    <section id="contact" class="contact-wrap reveal">
+      <div class="contact-card">
+        <div class="sec-label">05 / Direct Line</div>
+        <h2 class="contact-title">If your systems matter,<br />let’s <em>build it right.</em></h2>
+        <p class="contact-sub">
+          Open to <strong>Principal / Staff Engineering</strong> roles (Remote UK, EU, US EST &amp; B2B Contract). Every call is briefly screened via Cal.com to skip time-wasters.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
+          <button class="btn btn-ghost" id="copyEmail" type="button">Copy Email</button>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/rihadvariawa/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="contact-meta">
+          <span>● South Africa (SAST / UTC+2)</span>
+          <span>● Full UK &amp; EU Overlap</span>
+          <span>● US EST Overlap</span>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
     <div class="foot-inner">
-      <div class="foot-left">© 2026 Rihad Variawa · Built from scratch · Zero frameworks</div>
+      <div class="foot-left">© 2026 Rihad Variawa · Live USGS · Live ISS · Zero frameworks</div>
       <div class="socials">
         <a href="https://github.com/2series" target="_blank" rel="noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -1036,25 +1036,25 @@
     </div>
   </footer>
 
-  <!-- Searchable Command Palette -->
+  <!-- Searchable ⌘K -->
   <div class="modal-backdrop" id="cmdBackdrop">
     <div class="modal-box" role="dialog" aria-modal="true">
-      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Type a command, city, or theme (e.g. lab, london, light)..." autocomplete="off" />
+      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Search sections, cities, or themes…" autocomplete="off" />
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
-  <!-- 20-Second Executive TL;DR Modal -->
+  <!-- TL;DR Modal -->
   <div class="modal-backdrop" id="tldrBackdrop">
     <div class="modal-box" role="dialog" aria-modal="true">
-      <div class="modal-head"><span>20-SECOND EXECUTIVE BRIEF</span><button class="modal-close" id="closeTldr" type="button">ESC ✕</button></div>
+      <div class="modal-head"><span>20-SECOND SUMMARY</span><button class="modal-close" id="closeTldr" type="button">ESC ✕</button></div>
       <div class="tldr-body">
         <h3>Rihad Variawa · Principal Software Engineer</h3>
-        <p>I fix latency, database deadlocks, runaway AI bills, and fragile event pipelines—12+ years across APAC prop trading, Tier-1 banking, FinTech, and production LangGraph/MCP runtimes.</p>
+        <p>12+ years building fast, stable backend systems across prop trading, banking, FinTech, and production AI.</p>
         <ul>
-          <li><strong>Current focus:</strong> Python/FastAPI distributed backends, Kafka/Kinesis streaming, LangGraph + MCP agent runtimes.</li>
-          <li><strong>Hard receipts:</strong> 2 TB/hr telemetry · sub-15ms DB writes · $50M+/day trading engines · 1B+ row zero-downtime migration · -55% MTTR.</li>
-          <li><strong>Work model:</strong> South Africa (SAST / UTC+2) · Remote UK / EU / US EST · Full-time Principal/Staff or B2B Contract.</li>
+          <li><strong>What I solve:</strong> Slow APIs, database lockups, dropped messages, and runaway AI costs.</li>
+          <li><strong>Proof:</strong> 2 TB/hr live data · sub-5ms response engines · 1B+ row zero-downtime migration · 55% faster recovery.</li>
+          <li><strong>Availability:</strong> South Africa (UTC+2) · Remote UK / EU / US EST · Full-time or B2B Contract.</li>
         </ul>
         <div class="contact-actions" style="justify-content:flex-start;margin-top:4px;">
           <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
@@ -1067,195 +1067,179 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Safe HTML & URL helpers
-    const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u = "") => (/^https?:\/\//i.test(u) ? u : "#");
     const getEmail = () => ["rihadv021", "gmail.com"].join("@");
 
-    const haversineKm = (lat1, lon1, lat2, lon2) => {
-      const toRad = (d) => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    window.addEventListener("load", () => {
+      const nav = performance.getEntriesByType("navigation")[0];
+      const ms = nav ? Math.round(nav.domContentLoadedEventEnd) : Math.round(performance.now());
+      document.getElementById("loadTime").textContent = `${Math.max(12, ms)} ms`;
+    });
+
+    const haversineKm = (a1, o1, a2, o2) => {
+      const r = (d) => (d * Math.PI) / 180;
+      const dA = r(a2 - a1), dO = r(o2 - o1);
+      const x = Math.sin(dA / 2) ** 2 + Math.cos(r(a1)) * Math.cos(r(a2)) * Math.sin(dO / 2) ** 2;
+      return Math.round(6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)));
     };
 
     const TEXTURES = {
       satellite: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#38bdf8", arc: ["#38bdf8", "#e8c170"],
-        ring: (t) => `rgba(56,189,248,${Math.sqrt(1 - t)})`,
-        pin: "#fb923c", label: () => "#f0f9ff", orbit: "rgba(125,211,252,0.45)"
+        atmo: "#38bdf8", arc: ["#38bdf8", "#e8c170"], city: "#e8c170", label: "#f0f9ff"
       },
       night: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#5eead4", arc: ["#dfba74", "#5eead4"],
-        ring: (t) => `rgba(94,234,212,${Math.sqrt(1 - t)})`,
-        pin: "#dfba74", label: () => "#f4f1ea", orbit: "rgba(223,186,116,0.4)"
+        atmo: "#5eead4", arc: ["#dfba74", "#5eead4"], city: "#dfba74", label: "#f5f2eb"
       },
       light: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-day.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#0f766e", arc: ["#a6761f", "#0f766e"],
-        ring: (t) => `rgba(15,118,110,${Math.sqrt(1 - t)})`,
-        pin: "#a6761f", label: () => "#0f172a", orbit: "rgba(15,118,110,0.4)"
+        atmo: "#0f766e", arc: ["#9a6b19", "#0f766e"], city: "#0f766e", label: "#0f172a"
       }
     };
 
     const WMO = {
-      0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-      45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
-      61: "Light rain", 63: "Rain", 65: "Heavy rain", 71: "Light snow",
-      73: "Snow", 80: "Showers", 81: "Showers", 95: "Thunderstorm"
+      0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog",
+      51: "Drizzle", 53: "Drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
+      71: "Light snow", 73: "Snow", 80: "Showers", 95: "Thunderstorm"
     };
 
     const CITIES = [
-      { id: "jhb", label: "Joburg", title: "Johannesburg, South Africa", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", q: "Johannesburg tech OR South Africa", story: "“Home base. Rebuilt Tier-1 bank Postgres with zero downtime.”" },
-      { id: "ldn", label: "London", title: "London, United Kingdom", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", q: "London AI OR fintech", story: "“Making LangGraph & MCP agents safe enough for enterprise prod.”" },
-      { id: "sha", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", q: "Shanghai tech OR AI", story: "“Keeping event pipes calm when markets go vertical.”" },
-      { id: "sel", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", q: "Seoul tech OR semiconductor", story: "“Where I learned sub-5ms still feels slow when order books swing.”" }
+      { id: "jhb", label: "Joburg", title: "Johannesburg, SA", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", qTop: "Johannesburg", qTech: "Johannesburg AI OR fintech OR startup", story: "“Home base. Rebuilt Tier-1 bank databases with zero downtime.”" },
+      { id: "cpt", label: "Cape Town", title: "Cape Town, SA", lat: -33.9249, lng: 18.4241, tz: "Africa/Johannesburg", code: "SAST", qTop: "Cape Town", qTech: "Cape Town tech OR startup OR AI", story: "“Where engineering meets the ocean—and big ideas stay sharp.”" },
+      { id: "ldn", label: "London", title: "London, UK", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", qTop: "London news", qTech: "London AI OR fintech startup", story: "“Making LangGraph & MCP agents safe enough for real companies.”" },
+      { id: "sha", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", qTop: "Shanghai news", qTech: "Shanghai AI OR tech", story: "“Keeping event pipes calm when markets go vertical.”" },
+      { id: "sel", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", qTop: "Seoul news", qTech: "Seoul AI OR semiconductor tech", story: "“Where I learned under 5ms still feels slow when order books swing.”" }
     ];
 
-    const ARCS = [
-      { startLat: CITIES[0].lat, startLng: CITIES[0].lng, endLat: CITIES[1].lat, endLng: CITIES[1].lng },
-      { startLat: CITIES[0].lat, startLng: CITIES[0].lng, endLat: CITIES[2].lat, endLng: CITIES[2].lng },
-      { startLat: CITIES[1].lat, startLng: CITIES[1].lng, endLat: CITIES[2].lat, endLng: CITIES[2].lng },
-      { startLat: CITIES[2].lat, startLng: CITIES[2].lng, endLat: CITIES[3].lat, endLng: CITIES[3].lng }
-    ];
+    let activeCity = CITIES[0], feedKind = "top", currentMode = "satellite";
+    const layerOn = { cities: true, quakes: true, iss: true };
+    let quakePoints = [], issPoint = null;
 
-    const makeOrbit = (inc, offset, alt) => {
-      const pts = [];
-      for (let i = 0; i <= 120; i++) {
-        const lng = -180 + i * 3;
-        const rad = ((lng + offset) * Math.PI) / 180;
-        pts.push([Math.sin(rad) * inc, lng, alt]);
-      }
-      return { coords: pts };
-    };
-    const ORBITS = [makeOrbit(38, 20, 0.16), makeOrbit(52, 130, 0.24)];
-
-    let activeCity = CITIES[0];
     const fmtClock = (tz) => {
-      try {
-        return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
-      } catch { return "--:--"; }
+      try { return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()); }
+      catch { return "--:--"; }
     };
     const tickClocks = () => {
-      document.getElementById("sastClock").textContent = fmtClock("Africa/Johannesburg");
-      document.getElementById("cityLocalClock").textContent = `${activeCity.label.toUpperCase()} · ${fmtClock(activeCity.tz)} ${activeCity.code}`;
+      document.getElementById("cityLocalClock").textContent = `${fmtClock(activeCity.tz)} ${activeCity.code}`;
     };
     tickClocks(); setInterval(tickClocks, 1000);
 
-    // Scroll progress
+    // Scroll progress, Toast, Copy, Reveal
     const progress = document.getElementById("progress");
     window.addEventListener("scroll", () => {
       const h = document.documentElement;
       progress.style.width = `${Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100)}%`;
     }, { passive: true });
-
-    // Toast + Copy Email
     const toast = document.getElementById("toast");
-    const showToast = (msg) => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
-    const copyEmail = async () => {
-      const addr = getEmail();
-      try { await navigator.clipboard.writeText(addr); } catch {}
-      showToast(`Copied ${addr}`);
-    };
+    const showToast = (m) => { toast.textContent = m; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
+    const copyEmail = async () => { const a = getEmail(); try { await navigator.clipboard.writeText(a); } catch {} showToast(`Copied ${a}`); };
     document.getElementById("copyEmail").addEventListener("click", copyEmail);
     document.getElementById("tldrCopy").addEventListener("click", copyEmail);
 
-    // Spotlight + Reveal
-    document.querySelectorAll(".spotlight").forEach((c) => {
-      c.addEventListener("mousemove", (e) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        c.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    // ================= LIVE PULSE BAR =================
-    const loadPulse = async () => {
-      const parts = [];
-      try {
-        const gh = await fetch("https://api.github.com/users/2series/events/public?per_page=8").then((r) => r.json());
-        const push = Array.isArray(gh) && gh.find((e) => e.type === "PushEvent");
-        if (push && push.repo && push.repo.name) {
-          const repoName = esc(push.repo.name.replace("2series/", ""));
-          const repoHref = esc(safeUrl(`https://github.com/${push.repo.name}`));
-          parts.push(`<a href="${repoHref}" target="_blank" rel="noreferrer">Latest push: <strong>${repoName}</strong></a>`);
-        }
-      } catch {}
-      try {
-        const hn = await fetch("https://hn.algolia.com/api/v1/search_by_date?query=langgraph%20OR%20kafka%20OR%20postgres%20OR%20kubernetes&tags=story&hitsPerPage=3").then((r) => r.json());
-        (hn.hits || []).forEach((h) => {
-          if (!h.title) return;
-          const url = esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`));
-          const title = esc(String(h.title).slice(0, 60));
-          parts.push(`<a href="${url}" target="_blank" rel="noreferrer" title="${esc(h.title)}">${title}</a>`);
-        });
-      } catch {}
-      const bar = document.getElementById("livePulse");
-      if (parts.length && bar) {
-        bar.innerHTML = `<span class="pulse-tag">● LIVE</span>` + parts.join(`<span class="pulse-sep">·</span>`);
-      } else if (bar) {
-        bar.innerHTML = `<span class="pulse-tag">● LIVE</span><span>Remote across UK / EU / US EST · SAST (UTC+2)</span>`;
-      }
-    };
-    loadPulse();
+    // ================= GOD'S EYE 3D GLOBE + LIVE USGS + LIVE ISS =================
+    let world = null, currentAlt = 2.05, arcTimer = null;
+    const stage = document.getElementById("globeStage");
+    const mount = document.getElementById("globeMount");
 
-    // ================= LIVE CITY WEATHER & HEADLINES (WITH ABORT GUARD) =================
-    let cityReqToken = 0;
-    let cityCtrl = null;
+    const syncGlobeLayers = () => {
+      if (!world) return;
+      const t = TEXTURES[currentMode] || TEXTURES.satellite;
+      const pts = [];
+      const rings = [];
+      const lbls = [];
+
+      if (layerOn.cities) {
+        CITIES.forEach((c) => {
+          pts.push({ ...c, kind: "city", alt: 0.025, r: 0.58, color: t.city });
+          rings.push({ lat: c.lat, lng: c.lng, kind: "city", maxR: 4.5, spd: 1.8 });
+          lbls.push({ ...c, kind: "city", size: 1.35, color: t.label });
+        });
+      }
+      if (layerOn.quakes) {
+        quakePoints.forEach((q) => {
+          pts.push(q);
+          if (q.mag >= 4.4) rings.push({ lat: q.lat, lng: q.lng, kind: "quake", maxR: q.mag * 1.15, spd: 2.6 });
+        });
+      }
+      if (layerOn.iss && issPoint) {
+        pts.push(issPoint);
+        rings.push({ lat: issPoint.lat, lng: issPoint.lng, kind: "iss", maxR: 6, spd: 3.0 });
+        lbls.push({ lat: issPoint.lat, lng: issPoint.lng, label: "ISS LIVE", kind: "iss", size: 1.1, color: "#38bdf8" });
+      }
+
+      world
+        .pointsData(pts)
+        .pointColor((d) => d.color)
+        .pointAltitude((d) => d.alt)
+        .pointRadius((d) => d.r)
+        .ringsData(rings)
+        .ringColor((d) => (r) => d.kind === "quake" ? `rgba(251,146,60,${Math.sqrt(1 - r)})` : d.kind === "iss" ? `rgba(56,189,248,${Math.sqrt(1 - r)})` : `rgba(232,193,112,${Math.sqrt(1 - r)})`)
+        .ringMaxRadius((d) => d.maxR)
+        .ringPropagationSpeed((d) => d.spd)
+        .labelsData(lbls)
+        .labelText((d) => d.label)
+        .labelSize((d) => d.size)
+        .labelColor((d) => d.color)
+        .labelAltitude((d) => (d.kind === "iss" ? 0.24 : 0.035));
+    };
+
+    const applyGlobeTheme = (mode) => {
+      if (!world) return;
+      const t = TEXTURES[mode] || TEXTURES.satellite;
+      world.globeImageUrl(t.img).bumpImageUrl(t.bump).atmosphereColor(t.atmo).arcColor(() => t.arc);
+      syncGlobeLayers();
+    };
+
+    const fireRouteArc = (from, to) => {
+      if (!world || !from || !to || from.id === to.id) return;
+      world.arcsData([{ startLat: from.lat, startLng: from.lng, endLat: to.lat, endLng: to.lng }]);
+      clearTimeout(arcTimer);
+      arcTimer = setTimeout(() => { if (world) world.arcsData([]); }, 4200);
+    };
+
+    // Live City Weather & News
+    let cityReqToken = 0, cityCtrl = null;
     const loadCityLive = async (city) => {
       const token = ++cityReqToken;
       if (cityCtrl) cityCtrl.abort();
       cityCtrl = new AbortController();
       const { signal } = cityCtrl;
-
       const wxMain = document.getElementById("wxMain");
       const wxSub = document.getElementById("wxSub");
       const newsEl = document.getElementById("cityNews");
+      wxMain.textContent = "Weather…"; wxSub.textContent = "";
+      newsEl.innerHTML = `<div class="news-item">Fetching live stories…</div>`;
 
-      wxMain.textContent = `${city.label}: loading…`;
-      wxSub.textContent = "";
-      newsEl.innerHTML = `<span>Fetching live headlines…</span>`;
-
-      // Weather (Open-Meteo)
       try {
-        const w = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lng}&current=temperature_2m,weather_code,wind_speed_10m,is_day`,
-          { signal }
-        ).then((r) => r.json());
+        const w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lng}&current=temperature_2m,weather_code,wind_speed_10m,is_day`, { signal }).then((r) => r.json());
         if (token !== cityReqToken) return;
-        const cur = w.current;
-        if (cur) {
-          const cond = WMO[cur.weather_code] || "Clear";
-          const icon = cur.is_day ? "☀" : "☾";
-          wxMain.textContent = `${icon} ${city.label} · ${Math.round(cur.temperature_2m)}°C · ${cond}`;
-          wxSub.textContent = `Wind ${Math.round(cur.wind_speed_10m)} km/h`;
+        const c = w.current;
+        if (c) {
+          wxMain.textContent = `${c.is_day ? "☀" : "☾"} ${Math.round(c.temperature_2m)}°C · ${WMO[c.weather_code] || "Clear"}`;
+          wxSub.textContent = `Wind ${Math.round(c.wind_speed_10m)} km/h`;
         }
-      } catch (e) {
-        if (e.name !== "AbortError" && token === cityReqToken) {
-          wxMain.textContent = `${city.label} · Weather offline`;
-        }
-      }
+      } catch (e) { if (e.name !== "AbortError" && token === cityReqToken) wxMain.textContent = "Weather offline"; }
 
-      // Headlines (Google News RSS via rss2json, fallback to HN Algolia)
+      const q = feedKind === "tech" ? city.qTech : city.qTop;
       try {
-        const rss = `https://news.google.com/rss/search?q=${encodeURIComponent(city.q)}&hl=en-US&gl=US&ceid=US:en`;
+        const rss = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
         const data = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`, { signal }).then((r) => r.json());
         if (token !== cityReqToken) return;
         const items = (data.items || []).slice(0, 3);
         if (items.length) {
           newsEl.innerHTML = items.map((it) => {
-            const title = esc((it.title || "").split(" - ")[0]);
-            const href = esc(safeUrl(it.link));
-            return `<a href="${href}" target="_blank" rel="noreferrer" title="${title}">${title}</a>`;
+            const parts = String(it.title || "").split(" - ");
+            const head = esc(parts[0]);
+            const src = esc(parts[1] || "Live");
+            return `<a class="news-item" href="${esc(safeUrl(it.link))}" target="_blank" rel="noreferrer">${head}<span>${src} ↗</span></a>`;
           }).join("");
           return;
         }
@@ -1267,88 +1251,126 @@
           if (token !== cityReqToken) return;
           const hits = hn.hits || [];
           newsEl.innerHTML = hits.length
-            ? hits.map((h) => {
-                const t = esc(h.title || "");
-                const u = esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`));
-                return `<a href="${u}" target="_blank" rel="noreferrer" title="${t}">${t}</a>`;
-              }).join("")
-            : `<span>No live stories available right now.</span>`;
-        } catch (err) {
-          if (err.name !== "AbortError" && token === cityReqToken) {
-            newsEl.innerHTML = `<span>Live headlines temporarily unavailable.</span>`;
-          }
-        }
+            ? hits.map((h) => `<a class="news-item" href="${esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`))}" target="_blank" rel="noreferrer">${esc(h.title || "")}<span>Hacker News ↗</span></a>`).join("")
+            : `<div class="news-item">No stories available right now.</div>`;
+        } catch (err) { if (err.name !== "AbortError" && token === cityReqToken) newsEl.innerHTML = `<div class="news-item">Headlines temporarily unavailable.</div>`; }
       }
     };
 
-    // ================= 3D GLOBE =================
-    let currentMode = "satellite";
-    let world = null;
-    let currentAlt = 2.05;
-    const stage = document.getElementById("globeStage");
-    const mount = document.getElementById("globeMount");
+    // Fetch Real Live USGS Earthquakes (24h, M2.5+)
+    const fetchQuakes = async () => {
+      try {
+        const res = await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then((r) => r.json());
+        const feats = (res.features || []).slice(0, 75);
+        quakePoints = feats.map((f) => {
+          const [lng, lat, depth] = f.geometry.coordinates;
+          const mag = Number(f.properties.mag || 2.5);
+          const mins = Math.max(1, Math.round((Date.now() - f.properties.time) / 60000));
+          return {
+            kind: "quake", lat, lng, mag, depth: Math.round(depth || 0),
+            place: f.properties.place || "Unknown", mins,
+            alt: 0.015, r: Math.max(0.26, mag * 0.11),
+            color: mag >= 4.8 ? "#f43f5e" : "#fb923c"
+          };
+        });
+        document.getElementById("quakeCount").textContent = `${feats.length} M2.5+`;
+        document.getElementById("monQuakes").textContent = `${feats.length} M2.5+`;
+        syncGlobeLayers();
+      } catch {
+        document.getElementById("quakeCount").textContent = "offline";
+      }
+    };
 
-    const applyGlobeTheme = (mode) => {
-      if (!world) return;
-      const t = TEXTURES[mode] || TEXTURES.satellite;
-      world.globeImageUrl(t.img).bumpImageUrl(t.bump).atmosphereColor(t.atmo)
-        .arcColor(() => t.arc).ringColor(() => t.ring).pointColor(() => t.pin)
-        .labelColor(t.label).pathColor(() => t.orbit);
+    // Fetch Real Live ISS Position (WhereTheISS — keyless)
+    const fetchIss = async () => {
+      try {
+        const d = await fetch("https://api.wheretheiss.at/v1/satellites/25544").then((r) => r.json());
+        if (typeof d.latitude !== "number") return;
+        issPoint = {
+          kind: "iss", lat: d.latitude, lng: d.longitude,
+          alt: 0.21, r: 0.9, color: "#38bdf8",
+          altKm: Math.round(d.altitude), spd: Math.round(d.velocity)
+        };
+        document.getElementById("issAlt").textContent = `${issPoint.altKm} km`;
+        document.getElementById("issSpd").textContent = `${issPoint.spd.toLocaleString()} km/h`;
+        document.getElementById("issPos").textContent = `${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°`;
+        document.getElementById("monIss").textContent = `${issPoint.altKm} km · ${issPoint.spd.toLocaleString()} km/h`;
+        syncGlobeLayers();
+      } catch {}
     };
 
     const selectCity = (city, fly = true) => {
+      const prev = activeCity;
       activeCity = city;
       document.getElementById("cityTitle").textContent = city.title;
       document.getElementById("cityStory").textContent = city.story;
-      if (city.id === "jhb") {
-        document.getElementById("cityTelemetry").textContent = "Base · UTC+2";
-      } else {
+      if (city.id === "jhb") document.getElementById("cityTelemetry").textContent = "Home Base · UTC+2";
+      else {
         const km = haversineKm(CITIES[0].lat, CITIES[0].lng, city.lat, city.lng);
-        const rtt = Math.round(km / 100);
-        document.getElementById("cityTelemetry").textContent = `${km.toLocaleString()} km · ~${rtt}ms fiber RTT`;
+        document.getElementById("cityTelemetry").textContent = `${km.toLocaleString()} km from JHB · ~${Math.round(km / 100)}ms fiber`;
       }
       document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.id === city.id));
       tickClocks();
-      loadCityLive(city); // synced for pills, globe pins, globe labels, AND ⌘K!
+      loadCityLive(city);
       if (fly && world) {
-        world.controls().autoRotate = false;
-        currentAlt = 1.65;
-        world.pointOfView({ lat: city.lat, lng: city.lng, altitude: currentAlt }, 900);
+        fireRouteArc(prev, city);
+        currentAlt = 1.78;
+        world.pointOfView({ lat: city.lat, lng: city.lng, altitude: currentAlt }, 1050);
       }
     };
 
+    // Build 5-city dock
     const pillsEl = document.getElementById("cityPills");
     CITIES.forEach((c) => {
       const b = document.createElement("button");
-      b.type = "button";
-      b.className = "city-pill" + (c.id === "jhb" ? " active" : "");
+      b.type = "button"; b.className = "city-pill" + (c.id === "jhb" ? " active" : "");
       b.dataset.id = c.id; b.textContent = c.label;
       b.addEventListener("click", () => selectCity(c, true));
       pillsEl.appendChild(b);
     });
 
+    document.querySelectorAll(".ft-btn").forEach((b) => b.addEventListener("click", () => {
+      feedKind = b.dataset.feed;
+      document.querySelectorAll(".ft-btn").forEach((x) => x.classList.toggle("active", x === b));
+      loadCityLive(activeCity);
+    }));
+
+    const bindLayerBtn = (id, key) => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", () => {
+        layerOn[key] = !layerOn[key];
+        el.classList.toggle("on", layerOn[key]);
+        el.querySelector(".layer-sw").textContent = layerOn[key] ? "ON" : "OFF";
+        syncGlobeLayers();
+      });
+    };
+    bindLayerBtn("layerCities", "cities");
+    bindLayerBtn("layerQuakes", "quakes");
+    bindLayerBtn("layerIss", "iss");
+
     try {
       world = new Globe(mount, { animateIn: true })
-        .width(Math.max(280, stage.clientWidth))
-        .height(Math.max(280, stage.clientHeight))
+        .width(Math.max(300, stage.clientWidth))
+        .height(Math.max(320, stage.clientHeight))
         .backgroundColor("rgba(0,0,0,0)")
         .showAtmosphere(true).atmosphereAltitude(0.22)
-        .arcsData(ARCS).arcStartLat("startLat").arcStartLng("startLng").arcEndLat("endLat").arcEndLng("endLng")
-        .arcDashLength(0.45).arcDashGap(0.55).arcDashAnimateTime(2400).arcStroke(0.65).arcAltitudeAutoScale(0.38)
-        .pathsData(ORBITS).pathPoints("coords").pathPointLat((p) => p[0]).pathPointLng((p) => p[1]).pathPointAlt((p) => p[2])
-        .pathDashLength(0.08).pathDashGap(0.06).pathDashAnimateTime(18000).pathStroke(0.9)
-        .ringsData(CITIES).ringLat("lat").ringLng("lng").ringMaxRadius(6.5).ringPropagationSpeed(2.2).ringRepeatPeriod(1500)
-        .pointsData(CITIES).pointLat("lat").pointLng("lng").pointAltitude(0.03).pointRadius(0.65)
-        .pointLabel((d) => `<b>${esc(d.title)}</b><br/>${fmtClock(d.tz)} ${esc(d.code)}`)
-        .onPointClick((c) => selectCity(c, true))
-        .labelsData(CITIES).labelLat("lat").labelLng("lng").labelText("label")
-        .labelSize(1.55).labelDotRadius(0.42).labelResolution(2).labelAltitude(0.04)
-        .onLabelClick((c) => selectCity(c, true));
+        .arcsData([])
+        .arcStartLat("startLat").arcStartLng("startLng").arcEndLat("endLat").arcEndLng("endLng")
+        .arcDashLength(0.55).arcDashGap(0.4).arcDashAnimateTime(1800).arcStroke(0.95).arcAltitudeAutoScale(0.38)
+        .ringRepeatPeriod(1700)
+        .pointLabel((d) => {
+          if (d.kind === "quake") return `<b>M${d.mag.toFixed(1)} Earthquake</b><br/>${esc(d.place)}<br/>Depth ${d.depth} km · ${d.mins}m ago`;
+          if (d.kind === "iss") return `<b>ISS Live</b><br/>${d.altKm} km · ${d.spd.toLocaleString()} km/h`;
+          return `<b>${esc(d.title)}</b><br/>${fmtClock(d.tz)} ${esc(d.code)}`;
+        })
+        .onPointClick((d) => { if (d.kind === "city") selectCity(d, true); })
+        .labelDotRadius(0.35).labelResolution(2)
+        .onLabelClick((d) => { if (d.kind === "city") selectCity(d, true); });
 
       applyGlobeTheme(currentMode);
       const ctrl = world.controls();
-      ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.45; ctrl.enableZoom = false;
-      world.pointOfView({ lat: 14, lng: 45, altitude: currentAlt }, 0);
+      ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.4; ctrl.enableZoom = false;
+      world.pointOfView({ lat: 10, lng: 22, altitude: currentAlt }, 0);
       mount.addEventListener("pointerdown", () => { ctrl.autoRotate = false; });
 
       const syncSize = () => world && world.width(stage.clientWidth).height(stage.clientHeight);
@@ -1360,18 +1382,23 @@
         const p = world.pointOfView(); world.pointOfView({ lat: p.lat, lng: p.lng, altitude: currentAlt }, 350);
       });
       document.getElementById("zoomOut").addEventListener("click", () => {
-        currentAlt = Math.min(3.2, currentAlt + 0.35);
+        currentAlt = Math.min(3.1, currentAlt + 0.35);
         const p = world.pointOfView(); world.pointOfView({ lat: p.lat, lng: p.lng, altitude: currentAlt }, 350);
       });
       document.getElementById("resetGlobe").addEventListener("click", () => {
-        currentAlt = 2.05; world.pointOfView({ lat: 14, lng: 45, altitude: currentAlt }, 850); ctrl.autoRotate = true;
+        currentAlt = 2.05; world.arcsData([]);
+        world.pointOfView({ lat: 10, lng: 22, altitude: currentAlt }, 850);
+        ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.4;
       });
     } catch {
       mount.innerHTML = '<div style="height:100%;display:grid;place-items:center;font-family:JetBrains Mono,monospace;font-size:12px;color:#94a3b8;text-align:center;padding:24px;">WebGL unavailable in this browser view.</div>';
     }
 
-    // Boot initial city live weather + news
     loadCityLive(CITIES[0]);
+    fetchQuakes();
+    fetchIss();
+    setInterval(fetchIss, 6500);
+    setInterval(fetchQuakes, 300000);
 
     const setMode = (mode) => {
       currentMode = mode;
@@ -1381,165 +1408,189 @@
     };
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-    // ================= LAB 1: LOAD SIMULATOR (NO CANVAS THRASHING) =================
-    let simRps = 3500, asyncOn = true, breakerOn = true;
-    const history = Array(55).fill(3.2);
-    const rpsSlider = document.getElementById("rpsSlider");
-    const rpsLabel = document.getElementById("rpsLabel");
-    const btnAsync = document.getElementById("toggleAsync");
-    const btnBreaker = document.getElementById("toggleBreaker");
-    const scope = document.getElementById("scopeCanvas");
-    const sctx = scope.getContext("2d");
+    // ================= LAUREN TAN–STYLE 5-SQUAD AGENT SWARM =================
+    const swCanvas = document.getElementById("swarmCanvas");
+    const swCtx = swCanvas.getContext("2d");
+    const swLog = document.getElementById("swLog");
+    const btnApprove = document.getElementById("btnApprove");
+    const btnReject = document.getElementById("btnReject");
+    const gateMsg = document.getElementById("gateMsg");
+    const swGateState = document.getElementById("swGateState");
 
-    rpsSlider.addEventListener("input", () => { simRps = Number(rpsSlider.value); rpsLabel.textContent = `${simRps.toLocaleString()} RPS`; });
-    btnAsync.addEventListener("click", () => {
-      asyncOn = !asyncOn; btnAsync.classList.toggle("on", asyncOn);
-      btnAsync.textContent = `● Async Queue (HTTP 202): ${asyncOn ? "ON" : "OFF"}`;
-    });
-    btnBreaker.addEventListener("click", () => {
-      breakerOn = !breakerOn; btnBreaker.classList.toggle("on", breakerOn);
-      btnBreaker.textContent = `● Circuit Breaker: ${breakerOn ? "ON" : "OFF"}`;
-    });
-    document.getElementById("btnSpike").addEventListener("click", () => {
-      simRps = 18000; rpsSlider.value = "18000"; rpsLabel.textContent = "18,000 RPS";
-      showToast("Traffic spiked to 18,000 RPS — try toggling Async Queue!");
-    });
+    const SQUADS = [
+      { id: "plan",   label: "1. PLAN",   color: "#818cf8", angle: -Math.PI / 2, cls: "s-plan" },
+      { id: "build",  label: "2. BUILD",  color: "#fb923c", angle: -Math.PI / 2 + (Math.PI * 2) / 5, cls: "s-build" },
+      { id: "test",   label: "3. TEST",   color: "#34d399", angle: -Math.PI / 2 + (Math.PI * 4) / 5, cls: "s-test" },
+      { id: "review", label: "4. REVIEW", color: "#38bdf8", angle: -Math.PI / 2 + (Math.PI * 6) / 5, cls: "s-rev" },
+      { id: "ship",   label: "5. SHIP",   color: "#f43f5e", angle: -Math.PI / 2 + (Math.PI * 8) / 5, cls: "s-ship" }
+    ];
 
-    const stepSim = () => {
-      const load = simRps / 1000;
-      let p99, err, queue, state, cls, verdict;
-      if (asyncOn) {
-        p99 = 2.4 + load * 0.14 + Math.random() * 0.9;
-        queue = Math.max(0, Math.round((load - 8.5) * 1450));
-        err = breakerOn && load > 17.5 ? (load - 17.5) * 0.6 : 0;
-        if (load > 17.5 && breakerOn) { state = "SHEDDING EDGE"; cls = "gold"; verdict = "Edge rate-limiter trims extreme tail; live gateway stays flat under 6ms."; }
-        else if (queue > 4000) { state = "BUFFERING"; cls = "gold"; verdict = "Redis queue absorbs the burst cleanly—zero dropped HTTP threads, <5ms ACK."; }
-        else { state = "NOMINAL"; cls = "cyan"; verdict = "Gateway returns HTTP 202 + UUID immediately; workers drain safely in real time."; }
-      } else {
-        if (load <= 4.5) {
-          p99 = 18 + Math.pow(load / 4.5, 2.2) * 85 + Math.random() * 9;
-          err = 0; queue = Math.round(load * 35);
-          state = load > 3.5 ? "ELEVATED" : "NOMINAL"; cls = load > 3.5 ? "gold" : "cyan";
-          verdict = "Synchronous workers holding threads open—fine here, fatal past 4.5k RPS.";
-        } else {
-          const over = load - 4.5;
-          if (breakerOn) {
-            p99 = 150 + over * 4 + Math.random() * 14; err = Math.min(64, over * 4.2); queue = Math.round(800 + over * 110);
-            state = "TRIPPED · SAFE"; cls = "gold"; verdict = "Circuit breaker tripped to protect DB connections—failing fast instead of deadlocking.";
-          } else {
-            p99 = Math.min(2800, 210 + Math.pow(over, 1.85) * 52 + Math.random() * 60); err = Math.min(89, 8 + over * 5.6); queue = Math.round(over * 2900);
-            state = "CASCADING FAIL"; cls = "terra"; verdict = "Thread pool exhausted. DB connections wedged. Flip Async Queue or Circuit Breaker ON.";
-          }
-        }
-      }
-      history.push(p99); if (history.length > 55) history.shift();
-
-      const pill = document.getElementById("simState");
-      pill.textContent = state; pill.className = "state-pill" + (cls === "cyan" ? "" : " " + cls);
-      const kp = document.getElementById("kpiP99");
-      kp.textContent = `${p99 >= 100 ? Math.round(p99) : p99.toFixed(1)}ms`;
-      kp.className = "kv " + cls;
-      const ke = document.getElementById("kpiErr");
-      ke.textContent = `${err.toFixed(1)}%`;
-      ke.className = "kv " + (err > 15 ? "terra" : err > 0 ? "gold" : "cyan");
-      document.getElementById("kpiQueue").textContent = `${queue.toLocaleString()} msgs`;
-      document.getElementById("simVerdict").textContent = verdict;
-
-      // Resize canvas bitmap only when dimensions actually change
-      const rect = scope.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetW = Math.round(rect.width * dpr);
-        const targetH = Math.round(rect.height * dpr);
-        if (scope.width !== targetW || scope.height !== targetH) {
-          scope.width = targetW;
-          scope.height = targetH;
-        }
-        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = rect.width, h = rect.height;
-        sctx.clearRect(0, 0, w, h);
-
-        const maxVal = Math.max(40, ...history) * 1.15;
-        const lineCol = cls === "terra" ? "#fb923c" : cls === "gold" ? "#e8c170" : (currentMode === "light" ? "#0f766e" : "#5eead4");
-
-        sctx.strokeStyle = currentMode === "light" ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.07)";
-        sctx.lineWidth = 1;
-        for (let g = 1; g < 4; g++) {
-          const gy = (h / 4) * g;
-          sctx.beginPath(); sctx.moveTo(0, gy); sctx.lineTo(w, gy); sctx.stroke();
-        }
-
-        sctx.beginPath();
-        history.forEach((v, i) => {
-          const x = (i / (history.length - 1)) * w;
-          const y = h - 8 - (v / maxVal) * (h - 18);
-          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+    // 24 animated agent dots per squad (120 total)
+    const agents = [];
+    SQUADS.forEach((sq, si) => {
+      for (let i = 0; i < 24; i++) {
+        agents.push({
+          si, rFrac: 0.25 + (i % 4) * 0.2, theta: (i / 24) * Math.PI * 2,
+          spd: 0.008 + Math.random() * 0.012
         });
-        sctx.strokeStyle = lineCol; sctx.lineWidth = 2.2; sctx.lineJoin = "round"; sctx.stroke();
-        sctx.lineTo(w, h); sctx.lineTo(0, h); sctx.closePath();
-        sctx.fillStyle = cls === "terra" ? "rgba(251,146,60,0.12)" : cls === "gold" ? "rgba(232,193,112,0.11)" : "rgba(94,234,212,0.11)";
-        sctx.fill();
       }
+    });
+
+    let activeStage = -1, awaitingYes = false, doneRuns = 0, swTimers = [], swPulse = 0, currentTask = "";
+
+    const addLog = (cls, tag, msg) => {
+      const now = fmtClock("Africa/Johannesburg");
+      const line = document.createElement("div");
+      line.innerHTML = `<span class="t">[${now}]</span> <span class="${cls}">${esc(tag)}</span> ${esc(msg)}`;
+      swLog.appendChild(line);
+      swLog.scrollTop = swLog.scrollHeight;
     };
-    stepSim(); setInterval(stepSim, 260);
 
-    // ================= LAB 2: PYDANTIC / MCP GUARDRAIL =================
-    let blockedTotal = 0, savedTotal = 0;
-    const gTerm = document.getElementById("guardTerm");
-    const gBadge = document.getElementById("guardBadge");
-    const ps = [document.getElementById("pStep1"), document.getElementById("pStep2"), document.getElementById("pStep3")];
-    const clearPipe = () => ps.forEach((p) => (p.className = "pipe-node"));
+    const clearSwTimers = () => { swTimers.forEach(clearTimeout); swTimers = []; };
 
-    document.getElementById("btnValid").addEventListener("click", () => {
-      clearPipe(); ps[0].classList.add("pass");
-      gBadge.textContent = "CHECKING"; gBadge.className = "state-pill gold";
-      gTerm.innerHTML = `<span class="gd">→ incoming tool call:</span> transfer_ledger\n{\n  "idempotency_key": "9f3c-21ab",\n  "amount_cents": 500000,\n  "currency": "USD"\n}`;
-      setTimeout(() => { ps[1].classList.add("pass"); }, 220);
-      setTimeout(() => {
-        ps[2].classList.add("pass");
-        gBadge.textContent = "200 OK"; gBadge.className = "state-pill";
-        gTerm.innerHTML += `\n\n<span class="ok">✓ Pydantic schema validated (0.4ms)\n✓ Idempotent checkpoint written · DB committed</span>`;
-      }, 480);
+    const startSwarm = (startAt = 0) => {
+      clearSwTimers();
+      currentTask = document.getElementById("swTask").value.trim() || "Ship production change";
+      awaitingYes = false;
+      btnApprove.disabled = true; btnReject.disabled = true;
+      swGateState.textContent = "RUNNING"; swGateState.style.color = "var(--cyan)";
+
+      const seq = [
+        [0, () => { activeStage = 0; addLog("s-plan", "PLAN", `split "${currentTask}" into 6 owned tasks`); gateMsg.innerHTML = `Squad <b>1. PLAN</b> is breaking the task into small owned steps…`; }],
+        [1, () => { activeStage = 1; addLog("s-build", "BUILD", "opened isolated branch (main untouched)"); gateMsg.innerHTML = `Squad <b>2. BUILD</b> is writing code on a clean branch—<code>main</code> stays safe…`; }],
+        [2, () => { activeStage = 2; addLog("s-test", "TEST", "running 142 automated checks & failure simulations"); gateMsg.innerHTML = `Squad <b>3. TEST</b> is trying to break the build before you ever look at it…`; }],
+        [3, () => { activeStage = 3; addLog("s-rev", "REVIEW", "fresh session reading full diff like a stranger"); gateMsg.innerHTML = `Squad <b>4. REVIEW</b> is checking security, speed, and simplicity with fresh eyes…`; }],
+        [4, () => {
+          activeStage = 4; awaitingYes = true;
+          btnApprove.disabled = false; btnReject.disabled = false;
+          swGateState.textContent = "WAITING YES"; swGateState.style.color = "var(--gold)";
+          addLog("s-ship", "SHIP", "PAUSED — waiting for human approval");
+          gateMsg.innerHTML = `<b>Paused at the door.</b> Review is green. Click <b>Approve &amp; Ship</b> or <b>Reject &amp; Rebuild</b>.`;
+        }]
+      ];
+
+      let delay = 0;
+      seq.filter(([i]) => i >= startAt).forEach(([, fn]) => {
+        swTimers.push(setTimeout(fn, delay));
+        delay += 950;
+      });
+    };
+
+    document.getElementById("swLaunch").addEventListener("click", () => startSwarm(0));
+    document.querySelectorAll(".sw-preset").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById("swTask").value = b.dataset.task;
+      startSwarm(0);
+    }));
+    btnApprove.addEventListener("click", () => {
+      if (!awaitingYes) return;
+      awaitingYes = false; btnApprove.disabled = true; btnReject.disabled = true;
+      doneRuns += 1; document.getElementById("swDone").textContent = doneRuns;
+      swGateState.textContent = "SHIPPED ✓"; swGateState.style.color = "var(--cyan)";
+      activeStage = -1;
+      addLog("s-test", "DEPLOY", `APPROVED by Rihad — "${currentTask}" merged cleanly`);
+      gateMsg.innerHTML = `<b>Shipped to production.</b> Main branch updated cleanly after your approval.`;
+      showToast("Approved & shipped!");
+    });
+    btnReject.addEventListener("click", () => {
+      if (!awaitingYes) return;
+      addLog("s-ship", "REJECT", "human rejected diff — returning to BUILD squad");
+      startSwarm(1);
     });
 
-    document.getElementById("btnBad").addEventListener("click", () => {
-      clearPipe(); ps[0].classList.add("pass");
-      gBadge.textContent = "CHECKING"; gBadge.className = "state-pill gold";
-      gTerm.innerHTML = `<span class="gd">→ hallucinated payload:</span> transfer_ledger\n{\n  "amount_cents": "fifty_thousand_lol",\n  "sql_override": "DROP TABLE ledgers;"\n}`;
-      setTimeout(() => {
-        ps[1].classList.add("fail");
-        gBadge.textContent = "422 BLOCKED"; gBadge.className = "state-pill terra";
-        blockedTotal += 1; savedTotal += 0.004;
-        document.getElementById("blockedCount").textContent = blockedTotal;
-        document.getElementById("savedCost").textContent = `$${savedTotal.toFixed(3)}`;
-        gTerm.innerHTML += `\n\n<span class="err">✕ BLOCKED at Pydantic boundary (0 side effects):\n  • amount_cents: int_parsing failed\n  • idempotency_key: field required\n  • sql_override: extra_forbidden\n→ Drift event shipped to OpenTelemetry</span>`;
-      }, 320);
-    });
+    const drawSwarm = () => {
+      const r = swCanvas.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const tw = Math.round(r.width * dpr), th = Math.round(r.height * dpr);
+        if (swCanvas.width !== tw || swCanvas.height !== th) { swCanvas.width = tw; swCanvas.height = th; }
+        swCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const w = r.width, h = r.height, cx = w / 2, cy = h / 2;
+        const orbitRx = Math.min(w * 0.34, 280), orbitRy = Math.min(h * 0.34, 138);
+        swCtx.clearRect(0, 0, w, h);
+        swPulse += 0.03;
 
-    // ================= MODALS: SEARCHABLE ⌘K & TL;DR =================
+        const isLight = currentMode === "light";
+        const positions = SQUADS.map((sq) => ({
+          x: cx + Math.cos(sq.angle) * orbitRx,
+          y: cy + Math.sin(sq.angle) * orbitRy
+        }));
+
+        // Lines: center → squads + ring chain
+        positions.forEach((p, i) => {
+          const isAct = i === activeStage;
+          swCtx.strokeStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.09)");
+          swCtx.lineWidth = isAct ? 2.2 : 1;
+          swCtx.beginPath(); swCtx.moveTo(cx, cy); swCtx.lineTo(p.x, p.y); swCtx.stroke();
+
+          const next = positions[(i + 1) % positions.length];
+          swCtx.strokeStyle = isLight ? "rgba(15,23,42,0.1)" : "rgba(255,255,255,0.07)";
+          swCtx.lineWidth = 1;
+          swCtx.setLineDash([4, 5]);
+          swCtx.beginPath(); swCtx.moveTo(p.x, p.y); swCtx.lineTo(next.x, next.y); swCtx.stroke();
+          swCtx.setLineDash([]);
+        });
+
+        // Squad clusters & 120 moving agent dots
+        positions.forEach((p, i) => {
+          const isAct = i === activeStage;
+          const rad = isAct ? 46 + Math.sin(swPulse * 2) * 3 : 38;
+          swCtx.beginPath(); swCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          swCtx.fillStyle = isAct ? `${SQUADS[i].color}22` : (isLight ? "rgba(15,23,42,0.03)" : "rgba(255,255,255,0.02)");
+          swCtx.fill();
+          swCtx.strokeStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.18)" : "rgba(255,255,255,0.12)");
+          swCtx.lineWidth = isAct ? 1.8 : 1;
+          swCtx.stroke();
+
+          // Label below/above cluster
+          const lblY = p.y + (Math.sin(SQUADS[i].angle) < 0 ? -rad - 12 : rad + 18);
+          swCtx.fillStyle = isAct ? SQUADS[i].color : (isLight ? "#0f172a" : "#f0f9ff");
+          swCtx.font = '600 10.5px "JetBrains Mono", monospace';
+          swCtx.textAlign = "center";
+          swCtx.fillText(SQUADS[i].label, p.x, lblY);
+        });
+
+        agents.forEach((a) => {
+          const isAct = a.si === activeStage;
+          a.theta += isAct ? a.spd * 2.8 : a.spd * 0.7;
+          const p = positions[a.si];
+          const dist = a.rFrac * (isAct ? 40 : 32);
+          const ax = p.x + Math.cos(a.theta) * dist;
+          const ay = p.y + Math.sin(a.theta) * dist;
+          swCtx.fillStyle = SQUADS[a.si].color;
+          swCtx.globalAlpha = isAct ? 0.95 : 0.45;
+          swCtx.beginPath(); swCtx.arc(ax, ay, isAct ? 2.9 : 2.1, 0, Math.PI * 2); swCtx.fill();
+        });
+        swCtx.globalAlpha = 1;
+      }
+      requestAnimationFrame(drawSwarm);
+    };
+    drawSwarm();
+
+    // ================= MODALS: ⌘K & TL;DR =================
     const cmdBackdrop = document.getElementById("cmdBackdrop");
     const cmdSearch = document.getElementById("cmdSearch");
     const cmdList = document.getElementById("cmdList");
     const tldrBackdrop = document.getElementById("tldrBackdrop");
 
     const ACTIONS = [
-      { label: "Open 20-Second Executive Brief (TL;DR)", hint: "Quick read", run: () => tldrBackdrop.classList.add("open") },
-      { label: "Try Live Lab · Load Simulator & Guardrail", hint: "01", href: "#lab" },
-      { label: "Go to Philosophy / Non-Negotiables", hint: "02", href: "#about" },
-      { label: "Go to Experience Ledger", hint: "03", href: "#experience" },
-      { label: "Go to Selected Work", hint: "04", href: "#projects" },
-      { label: "Fly Globe → London", hint: "UK", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[1], true); } },
-      { label: "Fly Globe → Shanghai", hint: "CST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[2], true); } },
-      { label: "Fly Globe → Seoul", hint: "KST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[3], true); } },
-      { label: "Fly Globe → Johannesburg", hint: "SAST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[0], true); } },
-      { label: "Switch Theme → Light (Day Earth)", hint: "Theme", run: () => setMode("light") },
-      { label: "Switch Theme → Night (Black Marble)", hint: "Theme", run: () => setMode("night") },
-      { label: "Switch Theme → Satellite (Blue Marble)", hint: "Theme", run: () => setMode("satellite") },
+      { label: "20-Second Summary (TL;DR)", hint: "Brief", run: () => tldrBackdrop.classList.add("open") },
+      { label: "Launch 5-Squad Agent Swarm", hint: "01", href: "#swarm" },
+      { label: "How I Think", hint: "02", href: "#about" },
+      { label: "Track Record", hint: "03", href: "#experience" },
+      { label: "Architecture & Documentation", hint: "04", href: "#projects" },
+      { label: "Fly Globe → Cape Town", hint: "SAST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[1], true); } },
+      { label: "Fly Globe → London", hint: "UK", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[2], true); } },
+      { label: "Fly Globe → Shanghai", hint: "CST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[3], true); } },
+      { label: "Fly Globe → Seoul", hint: "KST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[4], true); } },
+      { label: "Fly Globe → Joburg", hint: "SAST", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); selectCity(CITIES[0], true); } },
+      { label: "Theme → Light", hint: "Day", run: () => setMode("light") },
+      { label: "Theme → Night", hint: "City lights", run: () => setMode("night") },
+      { label: "Theme → Satellite", hint: "Blue Marble", run: () => setMode("satellite") },
       { label: "Book 15 minutes (Cal.com)", hint: "↗", url: "https://cal.com/rihad-variawa" },
-      { label: "Copy Email Address", hint: "Protected", run: copyEmail },
-      { label: "Open GitHub (@2series)", hint: "↗", url: "https://github.com/2series" },
-      { label: "Open LinkedIn", hint: "↗", url: "https://www.linkedin.com/in/rihadvariawa/" },
-      { label: "Open Medium", hint: "↗", url: "https://medium.com/@rihadvariawa" }
+      { label: "Copy Email", hint: "Protected", run: copyEmail },
+      { label: "GitHub (@2series)", hint: "↗", url: "https://github.com/2series" },
+      { label: "LinkedIn", hint: "↗", url: "https://www.linkedin.com/in/rihadvariawa/" },
+      { label: "Medium", hint: "↗", url: "https://medium.com/@rihadvariawa" }
     ];
 
     const renderCmd = (q = "") => {

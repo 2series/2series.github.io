@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design Lab — Rihad Variawa</title>
+  <meta name="description" content="Interactive step-by-step distributed systems, event streaming, and agent swarm playground by Rihad Variawa." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='32' fill='%2322c55e'%3ESD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0d10;
+      --panel: #101318;
+      --stage: #0d1014;
+      --card: #151921;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f3f4f6;
+      --text: #b7c0cd;
+      --muted: #6f7a8a;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.13);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.13);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.13);
+      --blue: #60a5fa;
+      --grid: rgba(255, 255, 255, 0.045);
+    }
+    [data-theme="light"] {
+      --bg: #f4f5f7;
+      --panel: #ffffff;
+      --stage: #f8fafc;
+      --card: #f1f5f9;
+      --line: rgba(15, 23, 42, 0.1);
+      --line-strong: rgba(15, 23, 42, 0.2);
+      --ink: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.1);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.09);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.09);
+      --blue: #1d4ed8;
+      --grid: rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top App Bar */
+    .topbar {
+      height: 54px; padding: 0 18px;
+      border-bottom: 1px solid var(--line); background: var(--panel);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .tb-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: var(--ink);
+      white-space: nowrap;
+    }
+    .logo span { color: var(--green); }
+    .logo-ico {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--green-soft); border: 1px solid var(--green);
+      display: grid; place-items: center; font-size: 12px; color: var(--green);
+    }
+    .tb-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .tb-tab {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 500;
+      padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .tb-tab.active { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
+    .tb-tab:hover { color: var(--ink); }
+
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tb-btn {
+      border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+      padding: 6px 11px; border-radius: 8px; white-space: nowrap;
+    }
+    .tb-btn:hover { border-color: var(--green); color: var(--green); }
+    .tb-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid var(--green); background: var(--green-soft); color: var(--green);
+      display: grid; place-items: center; font-size: 14px;
+    }
+
+    /* 3-Panel Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 245px 1fr 330px;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* Left Sidebar */
+    .side {
+      border-right: 1px solid var(--line); background: var(--panel);
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .side-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 6px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted);
+    }
+    .side-head strong { color: var(--ink); font-size: 12px; }
+    .folder-title {
+      padding: 6px 8px; font-family: "JetBrains Mono", monospace; font-size: 11px;
+      color: var(--muted); display: flex; justify-content: space-between;
+    }
+    .lesson-list { display: grid; gap: 4px; }
+    .lesson-btn {
+      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+      color: var(--text); font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+      padding: 9px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .lesson-btn:hover { background: var(--card); color: var(--ink); }
+    .lesson-btn.active { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.55); color: var(--ink); }
+    .l-chk {
+      width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong);
+      display: grid; place-items: center; font-size: 9px; flex-shrink: 0; color: var(--green);
+    }
+    .lesson-btn.done .l-chk { border-color: var(--green); background: var(--green-soft); }
+
+    .side-progress {
+      margin-top: auto; border: 1px solid var(--line); border-radius: 10px;
+      padding: 11px 12px; background: var(--card);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+    }
+    .sp-top { display: flex; justify-content: space-between; margin-bottom: 7px; color: var(--muted); }
+    .sp-top b { color: var(--ink); }
+    .sp-track { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .sp-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.3s ease; }
+
+    /* Center Stage */
+    .center {
+      padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+    }
+    .crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .title-row h1 { font-family: "JetBrains Mono", monospace; font-size: clamp(1.35rem, 2.3vw, 1.85rem); color: var(--ink); letter-spacing: -0.02em; }
+    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .m-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
+    }
+    .m-pill.amber { border-color: rgba(245, 158, 11, 0.5); color: var(--amber); background: var(--amber-soft); }
+    .m-pill.green { border-color: rgba(34, 197, 94, 0.5); color: var(--green); background: var(--green-soft); }
+    .m-pill.purple { border-color: rgba(167, 139, 250, 0.5); color: var(--purple); background: var(--purple-soft); }
+    .subtitle { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-top: -6px; }
+
+    .diagram-box {
+      flex: 1; min-height: 410px; border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--stage);
+      background-image:
+        linear-gradient(30deg, var(--grid) 1px, transparent 1px),
+        linear-gradient(-30deg, var(--grid) 1px, transparent 1px);
+      background-size: 36px 21px;
+      position: relative; display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .hud-row {
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+      position: relative; z-index: 4;
+    }
+    .stat-tiles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .st-tile {
+      min-width: 96px; padding: 7px 11px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--panel);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .st-tile .sl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .st-tile .sv { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .st-tile .sv.bad { color: var(--red); }
+    .st-tile .sv.good { color: var(--green); }
+    .st-tile .sv.warn { color: var(--amber); }
+
+    .play-btns { display: flex; gap: 6px; }
+    .p-btn {
+      border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+      padding: 6px 11px; border-radius: 8px;
+    }
+    .p-btn:hover { border-color: var(--green); color: var(--green); }
+
+    .svg-wrap { flex: 1; display: grid; place-items: center; padding: 0 12px; }
+    #stageSvg { width: 100%; height: 320px; max-width: 760px; overflow: visible; }
+
+    .legend {
+      padding: 8px 14px 10px; border-top: 1px solid var(--line);
+      background: var(--panel);
+      display: flex; gap: 14px; flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+    }
+    .lg { display: inline-flex; align-items: center; gap: 6px; }
+    .lg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+    /* Bottom Stepper */
+    .stepper {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+      padding: 12px 16px;
+    }
+    .step-top {
+      display: flex; justify-content: space-between; margin-bottom: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
+    }
+    .step-top strong { color: var(--ink); }
+    .step-nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; position: relative; }
+    .step-node {
+      border: 1px solid transparent; background: transparent; padding: 6px 4px; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+    }
+    .step-node .circ {
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-strong);
+      display: grid; place-items: center; font-weight: 600; color: var(--muted); background: var(--card);
+    }
+    .step-node.seen .circ { border-color: var(--green); color: var(--green); }
+    .step-node.active { border-color: var(--green); background: var(--green-soft); color: var(--ink); }
+    .step-node.active .circ { border-color: var(--green); background: var(--green); color: #051109; }
+
+    /* Right Narrative Panel */
+    .right {
+      border-left: 1px solid var(--line); background: var(--panel);
+      padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .r-top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
+    .kind-pill {
+      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 10px; letter-spacing: 0.06em;
+      border: 1px solid var(--amber); color: var(--amber); background: var(--amber-soft);
+    }
+    .kind-pill.problem { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .kind-pill.solution { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+
+    .right h2 { font-family: "JetBrains Mono", monospace; font-size: 1.08rem; line-height: 1.3; color: var(--ink); }
+    .r-body { font-size: 0.89rem; line-height: 1.62; color: var(--text); }
+    .r-body strong { color: var(--ink); }
+
+    .callout {
+      border-radius: 10px; padding: 11px 13px; font-family: "JetBrains Mono", monospace;
+      font-size: 11px; line-height: 1.55;
+    }
+    .callout .ct { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .callout.idea { border: 1px solid rgba(167, 139, 250, 0.45); background: var(--purple-soft); color: var(--ink); }
+    .callout.idea .ct { color: var(--purple); }
+    .callout.warn { border: 1px solid rgba(239, 68, 68, 0.45); background: var(--red-soft); color: var(--ink); }
+    .callout.warn .ct { color: var(--red); }
+
+    .changes { font-family: "JetBrains Mono", monospace; font-size: 11px; display: grid; gap: 5px; }
+    .ch-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
+    .ch-plus { color: var(--green); }
+    .ch-minus { color: var(--red); }
+    .ch-tilde { color: var(--amber); }
+
+    .nav-btns { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+    .nb {
+      padding: 10px 12px; border-radius: 9px; font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .nb.back { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
+    .nb.back:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nb.next { border: 1px solid var(--green); background: var(--green-soft); color: var(--green); }
+    .nb.next:hover { background: var(--green); color: #051109; }
+    .kb-hint { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); }
+
+    .learn-box {
+      border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; display: grid; gap: 6px;
+    }
+    .learn-box .lt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
+    .lk { display: flex; gap: 7px; color: var(--muted); }
+    .lk.checked { color: var(--ink); }
+    .lk.checked b { color: var(--green); }
+
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; }
+      .side { border-right: none; border-bottom: 1px solid var(--line); }
+      .right { border-left: none; border-top: 1px solid var(--line); }
+      .step-nodes { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <a class="logo" href="index.html"><span class="logo-ico">⚡</span>System <span>Design Lab</span></a>
+      <div class="tb-tabs" id="topTabs"></div>
+    </div>
+    <div class="tb-right">
+      <a class="tb-btn" href="index.html">← Portfolio</a>
+      <button class="tb-icon" id="themeBtn" type="button" title="Toggle Light / Dark">☀</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Course Sidebar -->
+    <aside class="side">
+      <div class="side-head"><strong>Playgrounds</strong><span>3 live labs</span></div>
+      <div>
+        <div class="folder-title"><span>01. Distributed Systems</span><span id="doneLabel">0/3</span></div>
+        <div class="lesson-list" id="lessonList"></div>
+      </div>
+      <div class="side-progress">
+        <div class="sp-top"><span>PROGRESS</span><b id="progText">1 / 18 steps</b></div>
+        <div class="sp-track"><div class="sp-fill" id="progFill"></div></div>
+      </div>
+    </aside>
+
+    <!-- Center Interactive Canvas -->
+    <main class="center">
+      <div class="crumb" id="crumb"></div>
+      <div class="title-row">
+        <h1 id="lessonTitle"></h1>
+        <div class="meta-pills">
+          <span class="m-pill amber" id="pillTime"></span>
+          <span class="m-pill green" id="pillLevel"></span>
+          <span class="m-pill purple" id="pillSteps"></span>
+        </div>
+      </div>
+      <div class="subtitle" id="lessonSub"></div>
+
+      <div class="diagram-box">
+        <div class="hud-row">
+          <div class="stat-tiles" id="statTiles"></div>
+          <div class="play-btns">
+            <button class="p-btn" id="btnReplay" type="button">↻ Replay</button>
+            <button class="p-btn" id="btnPause" type="button">⏸ Pause</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="stageSvg" viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="legend" id="legend">
+          <span class="lg"><i style="background:#c4b5fd"></i>write / data flow</span>
+          <span class="lg"><i style="background:#f59e0b"></i>queue / vote</span>
+          <span class="lg"><i style="background:#22c55e"></i>heartbeat / pass</span>
+          <span class="lg"><i style="background:#ef4444"></i>error / cut link</span>
+        </div>
+      </div>
+
+      <div class="stepper">
+        <div class="step-top"><strong>IN THIS LAB</strong><span id="stepCount">Step 1 of 6</span></div>
+        <div class="step-nodes" id="stepNodes"></div>
+      </div>
+    </main>
+
+    <!-- Right Story Panel -->
+    <aside class="right">
+      <div class="r-top"><span id="rStepNum">STEP 1 / 6</span><span class="kind-pill" id="kindPill">SETUP</span></div>
+      <h2 id="rTitle"></h2>
+      <div class="r-body" id="rBody"></div>
+      <div id="rCallout"></div>
+      <div class="changes" id="rChanges"></div>
+      <div class="nav-btns">
+        <button class="nb back" id="btnBack" type="button">← Back</button>
+        <button class="nb next" id="btnNext" type="button">Next →</button>
+      </div>
+      <div class="kb-hint">← → step · R replay · Space pause</div>
+      <div class="learn-box">
+        <div class="lt">YOU'LL LEARN</div>
+        <div id="learnList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const dbCyl = (x, y, label, badge = "", bCol = "#22c55e") => `
+      <g transform="translate(${x},${y})">
+        <ellipse cx="0" cy="24" rx="34" ry="11" fill="#6d5ea8" stroke="#c4b5fd" stroke-width="1.2"/>
+        <rect x="-34" y="-16" width="68" height="40" fill="#7c6bc4"/>
+        <line x1="-34" y1="-16" x2="-34" y2="24" stroke="#c4b5fd" stroke-width="1.2"/>
+        <line x1="34" y1="-16" x2="34" y2="24" stroke="#c4b5fd" stroke-width="1.2"/>
+        <ellipse cx="0" cy="-16" rx="34" ry="11" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
+        <line x1="-18" y1="2" x2="18" y2="2" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
+        <line x1="-18" y1="11" x2="18" y2="11" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
+        <rect x="40" y="-4" width="${Math.max(66, label.length * 7.8 + 16)}" height="22" rx="11" fill="#101318" stroke="rgba(255,255,255,0.2)"/>
+        <text x="${48 + Math.max(50, label.length * 7.8) / 2}" y="11" fill="#f3f4f6" font-family="JetBrains Mono" font-size="11" text-anchor="middle">${label}</text>
+        ${badge ? `<rect x="-56" y="-46" width="${Math.max(92, badge.length * 6.9 + 18)}" height="22" rx="11" fill="#101318" stroke="${bCol}" stroke-width="1.3"/><text x="${-56 + Math.max(92, badge.length * 6.9 + 18)/2}" y="-31" fill="${bCol}" font-family="JetBrains Mono" font-size="10.5" font-weight="600" text-anchor="middle">${badge}</text>` : ""}
+      </g>`;
+
+    const appHex = (x, y, line1, line2 = "", col = "#60a5fa") => `
+      <g transform="translate(${x},${y})">
+        <polygon points="0,-34 36,-17 36,19 0,36 -36,19 -36,-17" fill="#3b5e8c" stroke="${col}" stroke-width="1.6"/>
+        <polygon points="0,-34 36,-17 0,0 -36,-17" fill="#60a5fa" opacity="0.35"/>
+        <text x="0" y="${line2 ? -2 : 4}" fill="#f8fafc" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">${line1}</text>
+        ${line2 ? `<text x="0" y="13" fill="#dbeafe" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">${line2}</text>` : ""}
+      </g>`;
+
+    const pkt = (pathId, color, dur = "2.2s", begin = "0s", r = 4.5) =>
+      `<circle r="${r}" fill="${color}"><animateMotion dur="${dur}" begin="${begin}" repeatCount="indefinite"><mpath href="#${pathId}"/></animateMotion></circle>`;
+
+    const tagBox = (x, y, text, col) => `
+      <g transform="translate(${x},${y})">
+        <rect x="0" y="0" width="${Math.max(82, text.length * 6.8 + 18)}" height="22" rx="11" fill="#101318" stroke="${col}" stroke-width="1.2"/>
+        <text x="${Math.max(82, text.length * 6.8 + 18)/2}" y="14.5" fill="${col}" font-family="JetBrains Mono" font-size="10.2" font-weight="600" text-anchor="middle">${text}</text>
+      </g>`;
+
+    const LESSONS = [
+      {
+        id: "consensus",
+        tab: "1. Consensus & Split Brain",
+        crumb: "01. Data & Storage / Lesson 1 of 3",
+        title: "Consensus & Leader Election",
+        sub: "How a cluster agrees on one leader — even when cables break.",
+        time: "6 min",
+        level: "Principal",
+        learns: [
+          "Why naive failover causes split brain",
+          "Why majority quorums always overlap",
+          "How zombie leaders overwrite live files",
+          "How fencing tokens stop stale writes"
+        ],
+        steps: [
+          {
+            label: "One leader", kind: "SETUP", kCls: "",
+            title: "One leader, two followers",
+            body: "One <strong>leader (node A)</strong> accepts writes and copies them to followers B and C. Looks calm—until a network cable drops.",
+            callout: { t: "idea", h: "KEY IDEA", p: "From the outside, a crashed server and a healthy server behind a broken cable look identical: silence." },
+            changes: [],
+            stats: [["LEADERS", "1", "good"], ["TERM", "1", ""], ["WRITES", "ok", "good"], ["CAN LOSE", "?", "warn"]],
+            svg: `
+              <path id="p1" d="M 172 225 L 270 175" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
+              <path id="p2" d="M 290 155 L 330 85" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+              <path id="p3" d="M 305 182 L 510 175" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+              ${pkt("p1","#c4b5fd","1.8s")}${pkt("p2","#c4b5fd","2.1s","0.3s")}${pkt("p3","#c4b5fd","2.4s","0.5s")}
+              ${appHex(145,232,"App","Server 1")}
+              ${dbCyl(290,168,"node A","leader","#22c55e")}
+              ${dbCyl(340,70,"node B","follower","#94a3b8")}
+              ${dbCyl(535,165,"node C","follower","#94a3b8")}
+              ${tagBox(155,162,"replication","#e2e8f0")}`
+          },
+          {
+            label: "Split brain", kind: "PROBLEM", kCls: "problem",
+            title: "Two leaders at once",
+            body: "A network cut isolates <strong>node A</strong> from B and C. B assumes A is dead and promotes itself. Now Seat 7 gets sold to <strong>Ana on A</strong> and <strong>Ben on B</strong>.",
+            callout: { t: "warn", h: "WATCH OUT", p: "A timeout proves a server is unreachable — never that it is dead." },
+            changes: [["-", "Network cut between A and B/C"], ["+", "B promotes itself as leader"], ["-", "Two diverging histories"]],
+            stats: [["LEADERS", "2", "bad"], ["TERM", "—", ""], ["WRITES", "diverging", "bad"], ["RISK", "data loss", "bad"]],
+            svg: `
+              <path id="s1" d="M 175 235 L 265 188" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+              <path id="s2" d="M 175 78 L 285 108" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+              <path d="M 215 162 L 265 118" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+              <path d="M 325 190 L 515 190" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+              <path id="s3" d="M 340 120 L 505 165" stroke="#22c55e" stroke-width="1.6" fill="none"/>
+              ${pkt("s1","#ef4444","1.5s")}${pkt("s2","#ef4444","1.5s","0.4s")}${pkt("s3","#22c55e","2s")}
+              ${appHex(145,76,"App","Server 2")}${appHex(145,236,"App","Server 1")}
+              ${dbCyl(315,102,"node B","leader · seat 7 → Ben","#ef4444")}
+              ${dbCyl(292,184,"node A","leader · seat 7 → Ana","#ef4444")}
+              ${dbCyl(535,168,"node C","follower","#22c55e")}
+              ${tagBox(152,148,"× cut off","#ef4444")}`
+          },
+          {
+            label: "Quorum", kind: "SOLUTION", kCls: "solution",
+            title: "Nothing counts without a majority",
+            body: "Every decision needs <strong>more than half</strong> of all nodes (2 of 3). Isolated node A only sees itself (1 of 3) so it refuses writes. B + C form a valid majority.",
+            callout: { t: "idea", h: "KEY IDEA", p: "Two majorities always share at least one node — so two leaders can never win at once." },
+            changes: [["+", "Rule: 2 of 3 required"], ["~", "A alone stops committing"], ["~", "B + C stay consistent"]],
+            stats: [["LEADERS", "1", "good"], ["TERM", "2", ""], ["WRITES", "ok", "good"], ["CAN LOSE", "1 of 3", "good"]],
+            svg: `
+              <path d="M 215 162 L 265 118" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+              <path d="M 325 190 L 515 190" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+              <path id="q1" d="M 175 78 L 285 108" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
+              <path id="q2" d="M 340 120 L 505 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              ${pkt("q1","#c4b5fd","1.8s")}${pkt("q2","#22c55e","2s")}
+              ${appHex(145,76,"App","Server 2")}${appHex(145,236,"App","Server 1")}
+              ${dbCyl(315,102,"node B","leader · term 2","#22c55e")}
+              ${dbCyl(292,184,"node A","1 of 3 · can't commit","#f59e0b")}
+              ${dbCyl(535,168,"node C","follower","#22c55e")}
+              ${tagBox(480,48,"3 nodes → 2 agree","#22c55e")}`
+          },
+          {
+            label: "Zombie", kind: "PROBLEM", kCls: "problem",
+            title: "The leader that paused",
+            body: "Suppose B freezes for 20 seconds (GC pause). A and C elect C for <strong>term 3</strong>. When B wakes up, it still thinks it leads—and overwrites shared storage!",
+            callout: { t: "warn", h: "WATCH OUT", p: "“I checked I was leader a second ago” is never proof you still are." },
+            changes: [["-", "B freezes for 20s"], ["+", "A + C elect C · term 3"], ["-", "B wakes up & writes stale file"]],
+            stats: [["LEADERS", "1 + zombie", "bad"], ["TERM", "3", ""], ["WRITES", "overwritten", "bad"], ["CAN LOSE", "1 of 3", "warn"]],
+            svg: `
+              <path id="z1" d="M 325 100 L 495 100" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+              <path id="z2" d="M 480 205 L 520 125" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
+              <path id="z3" d="M 180 230 L 420 220" stroke="#e2e8f0" stroke-width="1.8" fill="none"/>
+              ${pkt("z1","#ef4444","1.3s")}${pkt("z2","#c4b5fd","1.8s")}${pkt("z3","#c4b5fd","2s")}
+              ${appHex(145,230,"App","Server 1")}
+              ${dbCyl(290,98,"node B","awake · thinks term 2","#ef4444")}
+              ${dbCyl(285,190,"node A","follower","#94a3b8")}
+              ${dbCyl(455,215,"node C","leader · term 3","#22c55e")}
+              ${dbCyl(525,95,"storage","OVERWRITTEN","#ef4444")}`
+          },
+          {
+            label: "Fencing", kind: "SOLUTION", kCls: "solution",
+            title: "Fencing tokens reject stale writes",
+            body: "Storage remembers the highest term number seen (<strong>token 3</strong>). When zombie B arrives carrying old <strong>token 2</strong>, storage rejects it on the spot.",
+            callout: { t: "idea", h: "REAL-WORLD FIX", p: "This exact pattern protects distributed locks, banking ledgers, and Kafka consumer epochs." },
+            changes: [["+", "Monotonic token per leader"], ["+", "Storage rejects token 2 < 3"], ["~", "Data corruption impossible"]],
+            stats: [["LEADERS", "1", "good"], ["TERM", "3", "good"], ["STALE", "rejected", "good"], ["SAFETY", "guaranteed", "good"]],
+            svg: `
+              <path d="M 325 100 L 480 100" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
+              <path id="f2" d="M 480 205 L 520 125" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              ${pkt("f2","#22c55e","1.8s")}
+              ${dbCyl(290,98,"node B","sends token 2","#f59e0b")}
+              ${dbCyl(285,190,"node A","follower","#94a3b8")}
+              ${dbCyl(455,215,"node C","sends token 3","#22c55e")}
+              ${dbCyl(525,95,"storage","max=3 · REJECTS 2","#22c55e")}
+              ${tagBox(375,68,"× blocked: 2 < 3","#ef4444")}`
+          },
+          {
+            label: "Recap", kind: "RECAP", kCls: "solution",
+            title: "Three rules that keep clusters sane",
+            body: "1) Never trust a timeout alone.<br/>2) Require a <strong>majority quorum</strong> for every leader and commit.<br/>3) Enforce <strong>fencing tokens</strong> at the storage layer so paused nodes can never corrupt history.",
+            callout: { t: "idea", h: "IN PRODUCTION", p: "You get this battle-tested inside Raft, etcd, PostgreSQL Patroni, and Kafka KRaft." },
+            changes: [["+", "Quorum prevents split brain"], ["+", "Fencing stops zombie writes"]],
+            stats: [["STATUS", "HEALTHY", "good"], ["TERM", "3", "good"], ["WRITES", "atomic", "good"], ["TOLERANCE", "1 of 3", "good"]],
+            svg: `
+              <path id="r1" d="M 180 225 L 420 212" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="r2" d="M 455 190 L 320 120" stroke="#22c55e" stroke-width="1.6" fill="none"/>
+              <path id="r3" d="M 430 205 L 320 190" stroke="#22c55e" stroke-width="1.6" fill="none"/>
+              ${pkt("r1","#22c55e","1.8s")}${pkt("r2","#22c55e","2s","0.4s")}${pkt("r3","#22c55e","2s","0.7s")}
+              ${appHex(145,225,"App","Server 1")}
+              ${dbCyl(290,98,"node B","synced","#22c55e")}
+              ${dbCyl(285,186,"node A","synced","#22c55e")}
+              ${dbCyl(455,212,"node C","leader · term 3","#22c55e")}`
+          }
+        ]
+      },
+      {
+        id: "events",
+        tab: "2. Zero-Loss Event Pipes",
+        crumb: "02. Streaming / Lesson 2 of 3",
+        title: "Zero-Loss Event Routing",
+        sub: "How to handle 18k/sec bursts without dropping payments or freezing APIs.",
+        time: "5 min",
+        level: "Senior+",
+        learns: [
+          "Why synchronous calls collapse under bursts",
+          "How HTTP 202 + Redis decouples slow work",
+          "Why idempotency keys stop duplicate charges",
+          "How DLQ replay eliminates 3 AM data loss"
+        ],
+        steps: [
+          {
+            label: "Sync spike", kind: "PROBLEM", kCls: "problem",
+            title: "Direct calls choke under load",
+            body: "Every user holds an open server thread waiting for the database. When traffic jumps 5×, threads run dry and users hit <strong>503 errors</strong>.",
+            callout: { t: "warn", h: "WATCH OUT", p: "Scaling API servers won’t save a database that’s already locked up." },
+            changes: [["-", "Threads blocked on DB"], ["-", "Dropped payments on burst"]],
+            stats: [["SPEED", "2,400ms", "bad"], ["ERRORS", "42%", "bad"], ["BUFFER", "none", "bad"], ["STATE", "choking", "bad"]],
+            svg: `
+              <path id="e1" d="M 150 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
+              ${pkt("e1","#ef4444","1.1s")}${pkt("e1","#ef4444","1.1s","0.25s")}${pkt("e1","#ef4444","1.1s","0.5s")}
+              ${appHex(120,165,"Users","18k/sec","#ef4444")}
+              ${appHex(295,165,"API","BLOCKED","#ef4444")}
+              ${dbCyl(470,160,"Postgres","100% CPU","#ef4444")}
+              ${tagBox(245,98,"× thread pool full","#ef4444")}`
+          },
+          {
+            label: "Async 202", kind: "SOLUTION", kCls: "solution",
+            title: "Decouple with HTTP 202 + Queue",
+            body: "The gateway validates the request, drops it into <strong>Kafka / Redis</strong>, and hands back a tracking ticket in <strong>under 5ms</strong>.",
+            callout: { t: "idea", h: "KEY IDEA", p: "Absorb bursts in memory/logs. Drain to the database at a calm, predictable pace." },
+            changes: [["+", "HTTP 202 ticket in <5ms"], ["+", "Queue buffers burst traffic"]],
+            stats: [["SPEED", "3.8ms", "good"], ["ERRORS", "0%", "good"], ["BUFFER", "active", "good"], ["STATE", "calm", "good"]],
+            svg: `
+              <path id="e2" d="M 145 165 L 250 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="e3" d="M 290 165 L 395 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              <path id="e4" d="M 435 165 L 540 165" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
+              ${pkt("e2","#22c55e","1.2s")}${pkt("e3","#f59e0b","1.5s","0.2s")}${pkt("e4","#c4b5fd","2.6s","0.4s")}
+              ${appHex(115,165,"Users","18k/sec","#22c55e")}
+              ${appHex(270,165,"Gateway","HTTP 202","#22c55e")}
+              ${dbCyl(415,160,"Redis/Kafka","buffer","#f59e0b")}
+              ${dbCyl(565,160,"Postgres","steady","#22c55e")}`
+          },
+          {
+            label: "Duplicate", kind: "PROBLEM", kCls: "problem",
+            title: "Retries cause double charges",
+            body: "Networks drop responses. Clients retry. Without protection, the exact same <strong>$500 charge</strong> gets written twice.",
+            callout: { t: "warn", h: "WATCH OUT", p: "In distributed systems, assume every message can arrive at least twice." },
+            changes: [["-", "Same request processed 2×"], ["-", "Double debit risk"]],
+            stats: [["SPEED", "3.8ms", "good"], ["RETRY", "2× hit", "bad"], ["SAFETY", "missing", "bad"], ["LOSS", "$500 dup", "bad"]],
+            svg: `
+              <path id="d1" d="M 145 150 L 395 150" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+              <path id="d2" d="M 145 182 L 395 182" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+              ${pkt("d1","#f59e0b","1.6s")}${pkt("d2","#ef4444","1.6s","0.5s")}
+              ${appHex(115,165,"Client","retry!","#f59e0b")}
+              ${dbCyl(430,160,"Ledger","charged 2×!","#ef4444")}
+              ${tagBox(220,104,"same order sent twice","#ef4444")}`
+          },
+          {
+            label: "Idempotent", kind: "SOLUTION", kCls: "solution",
+            title: "Idempotency keys lock it to once",
+            body: "Every request carries a unique <strong>idempotency_key</strong>. Duplicate hits return the cached receipt instead of charging again.",
+            callout: { t: "idea", h: "MY PRODUCTION WIN", p: "Cut API timeout duplicates by 45% in live FinTech transaction routing." },
+            changes: [["+", "Unique key checked in DynamoDB/Redis"], ["~", "Retry returns original receipt"]],
+            stats: [["SPEED", "3.9ms", "good"], ["DUPES", "0", "good"], ["KEY", "checked", "good"], ["STATE", "safe", "good"]],
+            svg: `
+              <path id="i1" d="M 145 165 L 285 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="i2" d="M 325 165 L 470 165" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              ${pkt("i1","#22c55e","1.6s")}${pkt("i2","#22c55e","2.1s","0.4s")}
+              ${appHex(115,165,"Client","key=9f3c","#22c55e")}
+              ${appHex(305,165,"Dedup","1× ONLY","#22c55e")}
+              ${dbCyl(505,160,"Ledger","committed 1×","#22c55e")}`
+          },
+          {
+            label: "DLQ", kind: "SOLUTION", kCls: "solution",
+            title: "Dead-letter queue saves poison jobs",
+            body: "If a single malformed event fails 3 times, move it aside to a <strong>DLQ</strong> instead of blocking the whole queue behind it.",
+            callout: { t: "idea", h: "ZERO DATA LOSS", p: "Fix the bug tomorrow, replay the DLQ cleanly—no lost customer orders." },
+            changes: [["+", "Bad event isolated after 3 retries"], ["+", "Good traffic keeps flowing"]],
+            stats: [["FLOW", "unblocked", "good"], ["DLQ", "1 saved", "warn"], ["DROPPED", "0", "good"], ["MTTR", "-55%", "good"]],
+            svg: `
+              <path id="qok" d="M 145 150 L 500 150" stroke="#22c55e" stroke-width="1.8" fill="none"/>
+              <path id="qdl" d="M 305 170 L 420 245" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+              ${pkt("qok","#22c55e","1.8s")}${pkt("qdl","#f59e0b","2.1s","0.3s")}
+              ${appHex(120,150,"Queue","active","#22c55e")}
+              ${appHex(305,150,"Worker","3 retries","#22c55e")}
+              ${dbCyl(535,145,"Prod DB","healthy","#22c55e")}
+              ${dbCyl(445,245,"DLQ","saved for replay","#f59e0b")}`
+          },
+          {
+            label: "Recap", kind: "RECAP", kCls: "solution",
+            title: "The calm streaming blueprint",
+            body: "Accept fast (<code>HTTP 202</code>), buffer bursts (Kafka/Redis), enforce idempotency once, and isolate failures in a DLQ.",
+            callout: { t: "idea", h: "RESULT", p: "2,000+ RPS zero-loss routing and 99.95% uptime during real regional outages." },
+            changes: [["+", "Fast, repeatable, recoverable"]],
+            stats: [["ACK", "<5ms", "good"], ["LOSS", "0%", "good"], ["UPTIME", "99.95%", "good"], ["READY", "YES", "good"]],
+            svg: `
+              <path id="rc1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("rc1","#22c55e","2.4s")}${pkt("rc1","#f59e0b","2.4s","0.8s")}${pkt("rc1","#c4b5fd","2.4s","1.6s")}
+              ${appHex(110,165,"Users","burst","#22c55e")}
+              ${appHex(250,165,"202 API","<5ms","#22c55e")}
+              ${dbCyl(395,160,"Queue","safe","#f59e0b")}
+              ${dbCyl(565,160,"DB","calm","#22c55e")}`
+          }
+        ]
+      },
+      {
+        id: "swarm",
+        tab: "3. Human-Gated Agent Swarm",
+        crumb: "03. Agentic AI / Lesson 3 of 3",
+        title: "Human-Gated Agent Swarm",
+        sub: "How 1 human orchestrates 5 specialized squads without letting AI wreck production.",
+        time: "5 min",
+        level: "2027 Pattern",
+        learns: [
+          "Why 1 ask must split into owned tasks",
+          "Why agents must never push to main",
+          "Why a fresh session must review every diff",
+          "Why the human YES gate stays non-negotiable"
+        ],
+        steps: [
+          {
+            label: "Plan", kind: "SETUP", kCls: "",
+            title: "1 ask becomes owned tasks",
+            body: "Instead of throwing 40 blind agents at a vague prompt, the <strong>PLAN squad</strong> breaks 1 goal into small, non-overlapping tasks with one owner each.",
+            callout: { t: "idea", h: "COST CONTROL", p: "Scoped tasks cut wasted retries and slash token spend dramatically." },
+            changes: [["+", "1 goal → 6 clear tasks"], ["+", "No overlapping file edits"]],
+            stats: [["SQUAD", "PLAN", ""], ["TASKS", "6 owned", "good"], ["MAIN", "locked", "good"], ["GATE", "active", "good"]],
+            svg: `
+              <path id="a1" d="M 160 165 L 330 165" stroke="#a78bfa" stroke-width="2" fill="none"/>
+              <path id="a2" d="M 370 165 L 520 95" stroke="#a78bfa" stroke-width="1.6" fill="none"/>
+              <path id="a3" d="M 370 165 L 520 225" stroke="#a78bfa" stroke-width="1.6" fill="none"/>
+              ${pkt("a1","#a78bfa","1.5s")}${pkt("a2","#a78bfa","1.8s","0.3s")}${pkt("a3","#a78bfa","1.8s","0.6s")}
+              ${appHex(130,165,"Human","1 Ask","#e8c170")}
+              ${appHex(350,165,"PLAN","Squad 1","#a78bfa")}
+              ${tagBox(515,82,"task #1 · api","#a78bfa")}${tagBox(515,212,"task #2 · db","#a78bfa")}`
+          },
+          {
+            label: "Build", kind: "SETUP", kCls: "",
+            title: "Isolated branches only",
+            body: "The <strong>BUILD squad</strong> works strictly on feature branches. <strong>Main stays untouched</strong> while agents code in parallel.",
+            callout: { t: "idea", h: "SAFETY RULE", p: "An agent should never have merge permissions on production." },
+            changes: [["+", "feat/branch created"], ["~", "main branch read-only"]],
+            stats: [["SQUAD", "BUILD", "warn"], ["BRANCH", "isolated", "good"], ["MAIN", "untouched", "good"], ["RISK", "zero", "good"]],
+            svg: `
+              <path d="M 120 120 L 590 120" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="b1" d="M 220 120 C 260 220, 440 220, 480 120" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              ${pkt("b1","#f59e0b","2.2s")}
+              ${tagBox(130,78,"main · protected","#22c55e")}
+              ${tagBox(295,222,"agent branch · PR #84","#f59e0b")}`
+          },
+          {
+            label: "Test", kind: "PROBLEM", kCls: "problem",
+            title: "Break it before the human sees it",
+            body: "The <strong>TEST squad</strong> hammers the branch with unit, integration, and bad-payload tests. Failures bounce straight back to BUILD automatically.",
+            callout: { t: "warn", h: "STOP SILENT BUGS", p: "Never waste human eyes reviewing code that doesn't even pass its own tests." },
+            changes: [["+", "142 checks executed"], ["~", "Failed edge case auto-fixed"]],
+            stats: [["SQUAD", "TEST", "good"], ["CHECKS", "142/142", "good"], ["FAILS", "0 left", "good"], ["GATE", "pending", "warn"]],
+            svg: `
+              <path id="t1" d="M 170 165 L 340 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              <path id="t2" d="M 380 165 L 540 165" stroke="#22c55e" stroke-width="2" fill="none"/>
+              ${pkt("t1","#22c55e","1.5s")}${pkt("t2","#22c55e","1.5s","0.4s")}
+              ${appHex(135,165,"PR #84","branch","#f59e0b")}
+              ${appHex(360,165,"TEST","Squad 3","#22c55e")}
+              ${tagBox(515,152,"142 / 142 pass","#22c55e")}`
+          },
+          {
+            label: "Review", kind: "SETUP", kCls: "",
+            title: "Fresh eyes read every diff",
+            body: "A brand-new <strong>REVIEW session</strong> with zero memory of writing the code inspects the diff like a skeptical stranger checking security and speed.",
+            callout: { t: "idea", h: "WHY FRESH CONTEXT?", p: "The same agent that wrote a bug is blind to it. A fresh session spots drift instantly." },
+            changes: [["+", "Zero bias diff check"], ["+", "Schema & security scan clean"]],
+            stats: [["SQUAD", "REVIEW", ""], ["CONTEXT", "fresh", "good"], ["SECRETS", "clean", "good"], ["NEXT", "human", "warn"]],
+            svg: `
+              <path id="v1" d="M 170 165 L 520 165" stroke="#60a5fa" stroke-width="2" fill="none"/>
+              ${pkt("v1","#60a5fa","1.9s")}
+              ${appHex(135,165,"Diff","+128 / -44","#22c55e")}
+              ${appHex(350,165,"REVIEW","Fresh AI","#60a5fa")}
+              ${tagBox(505,152,"clean · ready","#60a5fa")}`
+          },
+          {
+            label: "Human gate", kind: "SOLUTION", kCls: "solution",
+            title: "Everything stops for your YES",
+            body: "The <strong>SHIP squad</strong> pauses at the final door. One human checks the summary, latency impact, and diff—then clicks <strong>Approve &amp; Ship</strong>.",
+            callout: { t: "idea", h: "CORE RULE", p: "100% speed from the swarm. 100% accountability from the human." },
+            changes: [["+", "Paused awaiting human sign-off"], ["+", "Zero unapproved deploys"]],
+            stats: [["SQUAD", "SHIP", "warn"], ["GATE", "WAITING YES", "warn"], ["MAIN", "clean", "good"], ["OWNER", "Rihad", "good"]],
+            svg: `
+              <path id="h1" d="M 165 165 L 320 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              <path d="M 380 165 L 535 165" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+              ${pkt("h1","#f59e0b","1.7s")}
+              ${appHex(130,165,"SHIP","Squad 5","#f59e0b")}
+              ${appHex(350,165,"YOU","YES / NO","#e8c170")}
+              ${dbCyl(565,158,"Prod","gated","#22c55e")}
+              ${tagBox(405,122,"stops until YES","#f59e0b")}`
+          },
+          {
+            label: "Recap", kind: "RECAP", kCls: "solution",
+            title: "The complete chain",
+            body: "<strong>Plan → Build → Test → Review → Ship → Human YES.</strong> That’s how you get real leverage from AI agents without burning cash or breaking live systems.",
+            callout: { t: "idea", h: "TRY IT LIVE", p: "Go back to the Portfolio page to launch the live 120-agent swarm visualization yourself." },
+            changes: [["+", "Fast shipping, zero surprises"]],
+            stats: [["CHAIN", "5 squads", "good"], ["GATE", "human", "good"], ["SPEED", "10×", "good"], ["PROD", "safe", "good"]],
+            svg: `
+              <path id="fn" d="M 100 165 L 620 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+              ${pkt("fn","#a78bfa","2.8s","0s")}${pkt("fn","#f59e0b","2.8s","0.6s")}${pkt("fn","#22c55e","2.8s","1.2s")}${pkt("fn","#60a5fa","2.8s","1.8s")}
+              ${tagBox(65,154,"PLAN","#a78bfa")}
+              ${tagBox(182,154,"BUILD","#f59e0b")}
+              ${tagBox(300,154,"TEST","#22c55e")}
+              ${tagBox(418,154,"REVIEW","#60a5fa")}
+              ${tagBox(542,154,"YES → SHIP","#e8c170")}`
+          }
+        ]
+      }
+    ];
+
+    let lessonIdx = 0, stepIdx = 0, paused = false;
+    const seen = new Set(["consensus:0"]);
+
+    const renderAll = () => {
+      const L = LESSONS[lessonIdx];
+      const S = L.steps[stepIdx];
+      seen.add(`${L.id}:${stepIdx}`);
+
+      // Top tabs & Sidebar
+      document.getElementById("topTabs").innerHTML = LESSONS.map((x, i) =>
+        `<button class="tb-tab ${i === lessonIdx ? "active" : ""}" onclick="goLesson(${i})">${x.tab}</button>`
+      ).join("");
+
+      const doneLessons = LESSONS.filter((x) => x.steps.every((_, si) => seen.has(`${x.id}:${si}`))).length;
+      document.getElementById("doneLabel").textContent = `${doneLessons}/${LESSONS.length}`;
+      document.getElementById("lessonList").innerHTML = LESSONS.map((x, i) => {
+        const isDone = x.steps.every((_, si) => seen.has(`${x.id}:${si}`));
+        return `<button class="lesson-btn ${i === lessonIdx ? "active" : ""} ${isDone ? "done" : ""}" onclick="goLesson(${i})"><span class="l-chk">${isDone ? "✓" : ""}</span><span>${x.tab}</span></button>`;
+      }).join("");
+
+      const totalSteps = LESSONS.reduce((n, x) => n + x.steps.length, 0);
+      document.getElementById("progText").textContent = `${seen.size} / ${totalSteps} steps`;
+      document.getElementById("progFill").style.width = `${Math.round((seen.size / totalSteps) * 100)}%`;
+
+      // Header & Stats
+      document.getElementById("crumb").textContent = L.crumb;
+      document.getElementById("lessonTitle").textContent = L.title;
+      document.getElementById("lessonSub").textContent = L.sub;
+      document.getElementById("pillTime").textContent = `⏱ ${L.time}`;
+      document.getElementById("pillLevel").textContent = L.level;
+      document.getElementById("pillSteps").textContent = `${L.steps.length} steps`;
+
+      document.getElementById("statTiles").innerHTML = S.stats.map(([k, v, cls]) =>
+        `<div class="st-tile"><div class="sl">${k}</div><div class="sv ${cls}">${v}</div></div>`
+      ).join("");
+
+      // SVG Stage
+      const svg = document.getElementById("stageSvg");
+      svg.innerHTML = S.svg;
+      if (paused && svg.pauseAnimations) svg.pauseAnimations();
+
+      // Stepper
+      document.getElementById("stepCount").textContent = `Step ${stepIdx + 1} of ${L.steps.length}`;
+      document.getElementById("stepNodes").innerHTML = L.steps.map((st, i) =>
+        `<button class="step-node ${i === stepIdx ? "active" : ""} ${seen.has(`${L.id}:${i}`) ? "seen" : ""}" onclick="goStep(${i})"><span class="circ">${i + 1}</span><span>${st.label}</span></button>`
+      ).join("");
+
+      // Right Panel
+      document.getElementById("rStepNum").textContent = `STEP ${stepIdx + 1} / ${L.steps.length}`;
+      const kp = document.getElementById("kindPill");
+      kp.textContent = S.kind; kp.className = "kind-pill" + (S.kCls ? " " + S.kCls : "");
+      document.getElementById("rTitle").textContent = S.title;
+      document.getElementById("rBody").innerHTML = S.body;
+      document.getElementById("rCallout").innerHTML = S.callout
+        ? `<div class="callout ${S.callout.t}"><div class="ct">${S.callout.h}</div><div>${S.callout.p}</div></div>`
+        : "";
+      document.getElementById("rChanges").innerHTML = S.changes.length
+        ? `<div class="ch-title">WHAT CHANGED</div>` + S.changes.map(([sym, txt]) =>
+            `<div class="${sym === "+" ? "ch-plus" : sym === "-" ? "ch-minus" : "ch-tilde"}">${sym} ${txt}</div>`
+          ).join("")
+        : "";
+
+      const back = document.getElementById("btnBack");
+      const next = document.getElementById("btnNext");
+      back.disabled = stepIdx === 0 && lessonIdx === 0;
+      if (stepIdx < L.steps.length - 1) next.textContent = `Next: ${L.steps[stepIdx + 1].label} →`;
+      else if (lessonIdx < LESSONS.length - 1) next.textContent = `Next Lab →`;
+      else next.textContent = "Back to Portfolio ↗";
+
+      document.getElementById("learnList").innerHTML = L.learns.map((txt, i) => {
+        const ck = stepIdx >= Math.floor((i * (L.steps.length - 1)) / L.learns.length);
+        return `<div class="lk ${ck ? "checked" : ""}"><b>${ck ? "☑" : "☐"}</b><span>${txt}</span></div>`;
+      }).join("");
+    };
+
+    window.goLesson = (i) => { lessonIdx = i; stepIdx = 0; paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); };
+    window.goStep = (i) => { stepIdx = i; paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); };
+
+    document.getElementById("btnBack").addEventListener("click", () => {
+      if (stepIdx > 0) stepIdx--;
+      else if (lessonIdx > 0) { lessonIdx--; stepIdx = LESSONS[lessonIdx].steps.length - 1; }
+      renderAll();
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const L = LESSONS[lessonIdx];
+      if (stepIdx < L.steps.length - 1) stepIdx++;
+      else if (lessonIdx < LESSONS.length - 1) { lessonIdx++; stepIdx = 0; }
+      else { window.location.href = "index.html"; return; }
+      renderAll();
+    });
+    document.getElementById("btnReplay").addEventListener("click", () => { paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); });
+    document.getElementById("btnPause").addEventListener("click", () => {
+      const svg = document.getElementById("stageSvg");
+      paused = !paused;
+      if (paused && svg.pauseAnimations) svg.pauseAnimations();
+      else if (svg.unpauseAnimations) svg.unpauseAnimations();
+      document.getElementById("btnPause").textContent = paused ? "▶ Play" : "⏸ Pause";
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀" : "☾";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") document.getElementById("btnNext").click();
+      else if (e.key === "ArrowLeft") document.getElementById("btnBack").click();
+      else if (e.key.toLowerCase() === "r") document.getElementById("btnReplay").click();
+      else if (e.key === " ") { e.preventDefault(); document.getElementById("btnPause").click(); }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

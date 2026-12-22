@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rihad Variawa — Principal Software Engineer</title>
-  <meta name="description" content="Principal Software Engineer · Live 3D Earth telemetry (Flights, USGS, ISS, Weather, News) &amp; interactive 5-squad agent swarm orchestrator." />
+  <meta name="description" content="Principal Software Engineer · Live 3D Earth (Flights, USGS, ISS, Radio, Weather, News) &amp; interactive 5-squad agent swarm." />
   <meta property="og:title" content="Rihad Variawa — Principal Software Engineer" />
   <meta property="og:description" content="12+ years building fast, resilient backend systems and human-gated AI agent platforms." />
   <meta property="og:image" content="https://github.com/2series.png?size=400" />
@@ -16,10 +16,10 @@
   <style>
     :root, [data-theme="night"] {
       --bg: #050911;
-      --surface: rgba(11, 17, 30, 0.86);
+      --surface: rgba(11, 17, 30, 0.88);
       --surface-solid: #0b111e;
-      --surface-deep: rgba(4, 8, 16, 0.92);
-      --header-bg: rgba(5, 9, 17, 0.84);
+      --surface-deep: rgba(4, 8, 16, 0.94);
+      --header-bg: rgba(5, 9, 17, 0.85);
       --line: rgba(255, 255, 255, 0.085);
       --line-strong: rgba(255, 255, 255, 0.16);
       --ink: #f5f2eb;
@@ -63,9 +63,9 @@
 
     [data-theme="satellite"] {
       --bg: #02060c;
-      --surface: rgba(6, 17, 30, 0.86);
+      --surface: rgba(6, 17, 30, 0.88);
       --surface-solid: #06111e;
-      --surface-deep: rgba(2, 8, 16, 0.92);
+      --surface-deep: rgba(2, 8, 16, 0.94);
       --header-bg: rgba(2, 6, 12, 0.86);
       --line: rgba(125, 211, 252, 0.12);
       --line-strong: rgba(125, 211, 252, 0.24);
@@ -169,10 +169,9 @@
       color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 10.5px; cursor: pointer;
     }
     .pill-btn.tldr { border-color: rgba(223, 186, 116, 0.5); color: var(--gold); }
-    .pill-btn.snd-on { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
     .pill-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    /* Live Operating-Theater Monitor Strip */
+    /* Monitor Strip */
     .monitor-bar { border-bottom: 1px solid var(--line); background: var(--surface-deep); }
     .monitor-inner {
       max-width: 1360px; margin: 0 auto; padding: 6px 24px;
@@ -200,13 +199,13 @@
     .mon-meta b { color: var(--ink); font-weight: 500; }
 
     /* Hero Intro */
-    .hero-intro { padding: 28px 0 22px; text-align: center; }
+    .hero-intro { padding: 26px 0 20px; text-align: center; }
     .chapter-tag {
       display: inline-flex; align-items: center; gap: 9px;
       padding: 5px 13px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: var(--surface);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--text);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
     .pulse-dot::after {
@@ -219,7 +218,7 @@
     }
     .hero-intro h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+      font-size: clamp(2.2rem, 4.3vw, 3.6rem);
       font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink);
       max-width: 920px; margin: 0 auto;
     }
@@ -227,7 +226,7 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic; font-weight: 400; font-size: 1.12em; color: var(--gold);
     }
-    .hero-sub { max-width: 680px; margin: 14px auto 20px; font-size: 0.99rem; color: var(--text); }
+    .hero-sub { max-width: 680px; margin: 12px auto 18px; font-size: 0.98rem; color: var(--text); }
     .hero-sub strong { color: var(--ink); font-weight: 500; }
     .hero-actions { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
     .btn {
@@ -241,57 +240,71 @@
     .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
-    /* GOD'S EYE 3-Column Live Earth Console */
+    /* GOD'S EYE 3-Column Live Console */
     .godseye {
       border-radius: 22px; border: 1px solid var(--line-strong);
       background: var(--surface); backdrop-filter: blur(18px);
       overflow: hidden; box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
-      display: grid; grid-template-columns: 255px 1fr 335px;
+      display: grid; grid-template-columns: 265px 1fr 345px;
     }
     @media (min-width: 1041px) {
-      .godseye { height: 508px; }
-      .ge-left, .ge-center, .ge-right { height: 508px; min-height: 0; overflow: hidden; }
+      .godseye { height: 530px; }
+      .ge-left, .ge-center, .ge-right { height: 530px; min-height: 0; overflow: hidden; }
     }
 
     .ge-left {
-      border-right: 1px solid var(--line); padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
+      border-right: 1px solid var(--line); padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
       background: var(--surface-deep);
     }
     .ge-title {
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
       letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
     }
     .layer-item {
-      border-radius: 11px; border: 1px solid var(--line); background: var(--surface);
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      cursor: pointer; transition: border-color 0.2s ease; text-align: left;
+      border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      cursor: pointer; text-align: left;
     }
     .layer-item.on { border-color: var(--cyan); }
-    .layer-info strong { display: block; font-size: 12px; color: var(--ink); font-family: "Space Grotesk", sans-serif; }
-    .layer-info span { display: block; font-family: "JetBrains Mono", monospace; font-size: 9.8px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .layer-info strong { display: block; font-size: 11.5px; color: var(--ink); font-family: "Space Grotesk", sans-serif; }
+    .layer-info span { display: block; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
     .layer-sw {
-      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 600;
-      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 600;
+      padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); flex-shrink: 0;
     }
     .layer-item.on .layer-sw { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
 
     .ge-legend {
-      border-radius: 11px; border: 1px solid var(--line); background: var(--surface);
-      padding: 10px 12px; display: grid; gap: 6px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text);
+      border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+      padding: 8px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--text);
     }
-    .leg-row { display: flex; align-items: center; gap: 8px; }
-    .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .leg-row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    .ge-telemetry {
-      margin-top: auto; border-radius: 11px; border: 1px solid var(--line);
-      background: rgba(0, 0, 0, 0.22); padding: 10px 12px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.7; color: var(--muted);
+    /* Real Live Radio Tuner (God's Eye style!) */
+    .radio-box {
+      margin-top: auto; border-radius: 12px; border: 1px solid var(--line-strong);
+      background: var(--surface); padding: 10px 12px; display: grid; gap: 8px;
+      font-family: "JetBrains Mono", monospace;
     }
-    [data-theme="light"] .ge-telemetry { background: rgba(15, 23, 42, 0.04); }
-    .ge-telemetry b { color: var(--cyan); font-weight: 500; }
+    .radio-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--muted); }
+    .radio-head b { color: var(--cyan); }
+    .radio-station { font-size: 11px; color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .radio-genre { font-size: 9.5px; color: var(--gold); margin-top: -4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .radio-ctrls { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 5px; }
+    .r-btn {
+      border: 1px solid var(--line-strong); background: var(--surface-deep); color: var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
+      padding: 6px 4px; border-radius: 7px; cursor: pointer;
+    }
+    .r-btn.playing { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
+    .r-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .vol-row { display: flex; align-items: center; gap: 8px; font-size: 9.5px; color: var(--muted); }
+    .vol-row input { flex: 1; accent-color: var(--cyan); height: 4px; cursor: pointer; }
 
+    /* Center Globe + Reticle HUD */
     .ge-center {
       position: relative; width: 100%; cursor: grab;
       background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.09), transparent 72%);
@@ -302,33 +315,25 @@
     .ge-center:active { cursor: grabbing; }
     #globeMount { width: 100%; height: 100%; display: block; }
 
-    /* Live World Event Feed + Flight Telemetry Overlay on Globe */
     .live-world-pill {
       position: absolute; left: 12px; top: 12px; z-index: 10;
       max-width: calc(100% - 64px);
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 11px; border-radius: 10px;
+      padding: 6px 11px; border-radius: 9px;
       background: var(--surface-solid); border: 1px solid var(--line-strong);
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--ink);
       pointer-events: none;
     }
     .live-world-pill b { color: var(--cyan); }
 
-    .flight-hud {
+    .hud-coords {
       position: absolute; left: 12px; bottom: 56px; z-index: 10;
-      padding: 7px 12px; border-radius: 10px;
-      background: var(--surface-solid); border: 1px solid var(--gold);
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--ink);
-      display: none; align-items: center; gap: 8px; pointer-events: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--cyan);
+      pointer-events: none; opacity: 0.9; line-height: 1.45;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
     }
-    .flight-hud.show { display: inline-flex; }
-    .flight-hud b { color: var(--gold); }
 
-    .globe-controls {
-      position: absolute; right: 12px; top: 12px; z-index: 10;
-      display: flex; flex-direction: column; gap: 6px;
-    }
+    .globe-controls { position: absolute; right: 12px; top: 12px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
     .g-ctrl {
       width: 30px; height: 30px; border-radius: 8px;
       border: 1px solid var(--line-strong); background: var(--surface-solid);
@@ -351,28 +356,36 @@
     }
     .city-pill.active, .city-pill:hover { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
 
+    /* Right Inspector Panel ([ City Intel ] | [ Cockpit & Air ]) */
     .ge-right {
-      border-left: 1px solid var(--line); padding: 16px;
+      border-left: 1px solid var(--line); padding: 14px 16px;
       display: flex; flex-direction: column; gap: 10px;
       background: var(--surface-deep);
     }
+    .panel-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
+      border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    }
+    .pt-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
+      padding: 6px 8px; border-radius: 6px; cursor: pointer;
+    }
+    .pt-btn.active { background: var(--code-bg); color: var(--cyan); }
+    .rp-pane { display: none; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .rp-pane.active { display: flex; }
+
     .city-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
       padding-bottom: 8px; border-bottom: 1px solid var(--line);
     }
-    .city-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.08rem; color: var(--ink); }
+    .city-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.06rem; color: var(--ink); }
     #cityLocalClock { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
     .city-rtt { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--gold); margin-top: -5px; }
-
-    /* Clean, Bigger, Readable Story Text (replaced small wispy italic!) */
     .city-story {
       font-family: "Space Grotesk", "Inter", sans-serif;
-      font-size: 0.94rem;
-      font-weight: 500;
-      line-height: 1.45;
-      color: var(--ink);
+      font-size: 0.94rem; font-weight: 500; line-height: 1.45; color: var(--ink);
     }
-
     .wx-card {
       border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
       padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
@@ -382,77 +395,69 @@
     .wx-card span { color: var(--muted); }
 
     .news-head { display: flex; justify-content: space-between; align-items: center; }
-    .feed-toggle {
-      display: inline-flex; padding: 2px; border-radius: 7px;
-      border: 1px solid var(--line); background: var(--surface);
-    }
+    .feed-toggle { display: inline-flex; padding: 2px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); }
     .ft-btn {
       border: none; background: transparent; color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 9.5px;
-      padding: 3px 8px; border-radius: 5px; cursor: pointer;
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; padding: 3px 8px; border-radius: 5px; cursor: pointer;
     }
     .ft-btn.active { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
 
-    .news-list {
-      display: grid; gap: 7px; flex: 1; overflow-y: auto; align-content: start;
-      padding-right: 2px;
-    }
+    .news-list { display: grid; gap: 7px; flex: 1; overflow-y: auto; align-content: start; padding-right: 2px; }
     .news-item {
       border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
       padding: 8px 11px; font-size: 11.5px; line-height: 1.35; color: var(--text);
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
     .news-item:hover { border-color: var(--gold); color: var(--ink); }
     .news-item span { display: block; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--gold); margin-top: 3px; }
 
-    /* Rounded Floating Metric Cards */
-    .metric-cards {
-      margin: 22px 0 8px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    /* Cockpit Flight Plan + Live OpenSky Nearby Radar */
+    .flight-box {
+      border-radius: 11px; border: 1px solid var(--gold); background: var(--surface);
+      padding: 11px 12px; font-family: "JetBrains Mono", monospace; display: grid; gap: 7px;
     }
+    .fb-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink); font-weight: 600; }
+    .fb-top b { color: var(--gold); }
+    .fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 9.5px; color: var(--muted); }
+    .fb-grid b { display: block; color: var(--cyan); font-size: 11px; margin-top: 1px; }
+    .fb-bar { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .fb-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); }
+
+    .air-list { display: grid; gap: 6px; flex: 1; overflow-y: auto; align-content: start; }
+    .air-row {
+      border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 10px;
+    }
+    .air-row b { color: var(--ink); }
+    .air-row span { color: var(--cyan); }
+
+    /* Rounded Metric Cards */
+    .metric-cards { margin: 22px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .m-card {
-      position: relative; border-radius: 18px;
-      border: 1px solid var(--line-strong);
+      position: relative; border-radius: 18px; border: 1px solid var(--line-strong);
       background: var(--surface); backdrop-filter: blur(12px);
       padding: 20px 22px; overflow: hidden;
       transition: transform 0.25s var(--ease), border-color 0.25s ease;
     }
     .m-card::before {
       content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-      opacity: 0.7;
+      border-radius: 999px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0.7;
     }
     .m-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-    .m-val {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 2.8vw, 2.2rem);
-      font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1;
-    }
+    .m-val { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
     .m-val span { color: var(--gold); }
-    .m-lbl {
-      margin-top: 6px; font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan);
-    }
+    .m-lbl { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); }
     .m-sub { margin-top: 3px; font-size: 0.82rem; color: var(--muted); }
 
     /* Sections */
     section.block { padding: 72px 0; border-top: 1px solid var(--line); }
     .sec-grid { display: grid; grid-template-columns: 270px 1fr; gap: 52px; align-items: start; }
-    .sec-label {
-      font-family: "JetBrains Mono", monospace; font-size: 11px;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
-    }
-    .sec-heading {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 2.9vw, 2.35rem);
-      font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; color: var(--ink);
-    }
-    .sec-heading em {
-      font-family: "Instrument Serif", Georgia, serif; font-style: italic;
-      font-weight: 400; font-size: 1.14em; color: var(--cyan);
-    }
+    .sec-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .sec-heading { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 2.9vw, 2.35rem); font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; color: var(--ink); }
+    .sec-heading em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.14em; color: var(--cyan); }
     .sec-intro { max-width: 720px; margin-top: 10px; font-size: 0.98rem; color: var(--muted); }
 
-    /* 5-Squad Agent Swarm Console */
+    /* 5-Squad Agent Swarm + Logs/Metrics/Traces Observability */
     .swarm-console {
       margin-top: 26px; border-radius: 22px; border: 1px solid var(--line-strong);
       background: var(--surface); backdrop-filter: blur(16px);
@@ -467,13 +472,9 @@
     .sw-stats b { color: var(--ink); font-size: 13px; margin-left: 5px; }
     .sw-rule {
       font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
-      padding: 5px 12px; border-radius: 999px;
-      border: 1px solid var(--gold); color: var(--gold); background: rgba(223, 186, 116, 0.1);
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); background: rgba(223, 186, 116, 0.1);
     }
-    .sw-controls {
-      padding: 12px 20px; border-bottom: 1px solid var(--line);
-      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-    }
+    .sw-controls { padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .sw-input {
       flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--line-strong); background: var(--surface-deep);
@@ -482,26 +483,26 @@
     .sw-input:focus { border-color: var(--cyan); }
     .sw-preset {
       border: 1px solid var(--line); background: var(--surface-deep); color: var(--text);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      padding: 8px 11px; border-radius: 9px; cursor: pointer;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 8px 11px; border-radius: 9px; cursor: pointer;
     }
     .sw-preset:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .sw-stage { position: relative; width: 100%; height: 365px; background: var(--surface-deep); }
+    .sw-stage { position: relative; width: 100%; height: 370px; background: var(--surface-deep); }
     #swarmCanvas { width: 100%; height: 100%; display: block; }
     .sw-avatar {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 72px; height: 72px; border-radius: 50%;
-      padding: 3px; background: linear-gradient(135deg, var(--gold), var(--cyan));
+      width: 72px; height: 72px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
       box-shadow: 0 0 34px rgba(94, 234, 212, 0.3); pointer-events: none;
+      transition: box-shadow 0.3s ease;
     }
+    .sw-avatar.awaiting { box-shadow: 0 0 42px var(--gold); }
     .sw-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .sw-center-lbl {
       position: absolute; left: 50%; top: calc(50% + 44px); transform: translateX(-50%);
       font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 600;
       letter-spacing: 0.1em; color: var(--ink); background: var(--surface-solid);
-      border: 1px solid var(--line-strong); padding: 3px 9px; border-radius: 999px;
-      white-space: nowrap; pointer-events: none;
+      border: 1px solid var(--line-strong); padding: 3px 9px; border-radius: 999px; white-space: nowrap; pointer-events: none;
     }
 
     .gate-bar {
@@ -525,48 +526,51 @@
       font-size: 11px; font-weight: 600; cursor: pointer;
     }
 
-    .sw-bottom { display: grid; grid-template-columns: 1.25fr 0.75fr; }
-    .sw-log {
-      padding: 14px 20px; font-family: "JetBrains Mono", monospace; font-size: 11px;
-      line-height: 1.65; height: 138px; overflow-y: auto;
-      border-right: 1px solid var(--line); background: var(--surface-deep);
+    /* 3-Tab Observability Drawer (Logs · Metrics · Traces) */
+    .obs-bar {
+      padding: 8px 20px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; background: var(--surface-deep);
     }
-    .sw-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .obs-tabs { display: inline-flex; gap: 6px; }
+    .obs-tab {
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .obs-tab.active { border-color: var(--cyan); color: var(--cyan); background: var(--code-bg); }
+    .obs-pane { display: none; padding: 14px 20px; height: 150px; overflow-y: auto; background: var(--surface-deep); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+    .obs-pane.active { display: block; }
+    .sw-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.65; }
     .sw-log .t { color: var(--muted); }
     .sw-log .s-plan { color: #818cf8; }
     .sw-log .s-build { color: #fb923c; }
     .sw-log .s-test { color: #34d399; }
     .sw-log .s-rev { color: #38bdf8; }
     .sw-log .s-ship { color: #f43f5e; }
-    .sw-explain {
-      padding: 14px 20px; font-size: 0.85rem; line-height: 1.5; color: var(--muted);
-      display: flex; flex-direction: column; justify-content: center; gap: 6px;
-    }
-    .sw-explain strong { color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 0.94rem; }
+
+    .obs-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .om-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface); }
+    .om-card span { display: block; font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+    .om-card b { display: block; font-size: 1.15rem; color: var(--cyan); margin-top: 4px; }
+
+    .trace-list { display: grid; gap: 8px; }
+    .tr-row { display: grid; grid-template-columns: 140px 1fr 64px; align-items: center; gap: 10px; font-size: 10.5px; }
+    .tr-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+    .tr-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; transition: width 0.35s ease; }
 
     /* Philosophy, Experience & Projects */
     .prose p { font-size: 1.05rem; margin-bottom: 18px; max-width: 72ch; }
     .prose strong { color: var(--ink); font-weight: 500; }
     .rule-list { margin-top: 28px; border-top: 1px solid var(--line); }
-    .rule-row {
-      display: grid; grid-template-columns: 50px 1fr; gap: 18px;
-      padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding-left 0.25s var(--ease);
-    }
+    .rule-row { display: grid; grid-template-columns: 50px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding-left 0.25s var(--ease); }
     .rule-row:hover { padding-left: 8px; }
     .rule-num { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--gold); padding-top: 3px; }
     .rule-row h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.06rem; color: var(--ink); margin-bottom: 5px; }
     .rule-row p { font-size: 0.94rem; color: var(--muted); margin: 0; }
     .stack-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text);
-      border: 1px solid var(--line); background: var(--surface); padding: 6px 11px; border-radius: 8px;
-    }
+    .tag { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text); border: 1px solid var(--line); background: var(--surface); padding: 6px 11px; border-radius: 8px; }
 
     .ledger { border-top: 1px solid var(--line); }
-    .ledger-row {
-      display: grid; grid-template-columns: 165px 1fr; gap: 28px;
-      padding: 28px 0; border-bottom: 1px solid var(--line);
-    }
+    .ledger-row { display: grid; grid-template-columns: 165px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
     .ledger-date { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--gold); padding-top: 4px; }
     .ledger-loc { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
     .ledger-body h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; color: var(--ink); }
@@ -614,58 +618,30 @@
       padding: 54px 40px; text-align: center;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
     }
-    .contact-title {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4.8vw, 3.6rem);
-      font-weight: 600; letter-spacing: -0.035em; line-height: 1.07; color: var(--ink);
-    }
+    .contact-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4.8vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.07; color: var(--ink); }
     .contact-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); }
     .contact-sub { max-width: 560px; margin: 18px auto 28px; font-size: 1.02rem; }
     .contact-sub strong { color: var(--ink); }
     .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .contact-meta {
-      margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted);
-      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
-    }
+    .contact-meta { margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
     footer { border-top: 1px solid var(--line); padding: 24px 0 40px; }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .foot-left { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); }
     .socials { display: flex; gap: 10px; }
-    .socials a {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong);
-      display: grid; place-items: center; color: var(--text);
-    }
+    .socials a { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--text); }
     .socials a:hover { border-color: var(--gold); color: var(--gold); }
     .socials svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(4, 7, 13, 0.76); backdrop-filter: blur(8px);
-      display: none; align-items: flex-start; justify-content: center; padding: 12vh 20px 20px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(4, 7, 13, 0.76); backdrop-filter: blur(8px); display: none; align-items: flex-start; justify-content: center; padding: 12vh 20px 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 540px; border-radius: 18px;
-      border: 1px solid var(--line-strong); background: var(--surface-solid);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden;
-    }
-    .modal-head {
-      padding: 14px 18px; border-bottom: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
-    }
+    .modal-box { width: 100%; max-width: 540px; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--surface-solid); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
     .modal-close { border: none; background: transparent; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; }
-    .cmd-input {
-      width: 100%; padding: 14px 18px; border: none; border-bottom: 1px solid var(--line);
-      background: transparent; color: var(--ink); outline: none; font-family: "JetBrains Mono", monospace; font-size: 13px;
-    }
+    .cmd-input { width: 100%; padding: 14px 18px; border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; font-family: "JetBrains Mono", monospace; font-size: 13px; }
     .cmd-list { padding: 8px; display: grid; gap: 2px; max-height: 330px; overflow-y: auto; }
-    .cmd-item {
-      display: flex; justify-content: space-between; width: 100%;
-      padding: 11px 14px; border-radius: 8px; border: none; background: transparent;
-      color: var(--ink); font-family: "Inter", sans-serif; font-size: 13.5px; cursor: pointer;
-    }
+    .cmd-item { display: flex; justify-content: space-between; width: 100%; padding: 11px 14px; border-radius: 8px; border: none; background: transparent; color: var(--ink); font-family: "Inter", sans-serif; font-size: 13.5px; cursor: pointer; }
     .cmd-item:hover { background: var(--code-bg); color: var(--cyan); }
     .cmd-item span.hint { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
     .tldr-body { padding: 22px; display: grid; gap: 14px; font-size: 0.94rem; }
@@ -692,9 +668,7 @@
       .ge-left { border-right: none; border-bottom: 1px solid var(--line); }
       .ge-center { height: 400px; }
       .ge-right { border-left: none; border-top: 1px solid var(--line); }
-      .metric-cards { grid-template-columns: repeat(2, 1fr); }
-      .sw-bottom { grid-template-columns: 1fr; }
-      .sw-log { border-right: none; border-bottom: 1px solid var(--line); }
+      .metric-cards, .obs-metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .sec-grid { grid-template-columns: 1fr; gap: 22px; }
       .bento { grid-template-columns: 1fr; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; }
@@ -721,7 +695,7 @@
         <a href="#swarm">Agent Swarm</a>
         <a href="#experience">Track Record</a>
         <a href="#projects">Docs</a>
-        <a class="lab-pill" href="lab.html">Interactive Lab ↗</a>
+        <a class="lab-pill" href="lab.html">System Design Lab ↗</a>
       </nav>
       <div class="nav-right">
         <div class="mode-switch" role="group" aria-label="Theme mode">
@@ -729,7 +703,6 @@
           <button class="mode-btn" data-mode="night" type="button">Night</button>
           <button class="mode-btn active" data-mode="satellite" type="button">Satellite</button>
         </div>
-        <button class="pill-btn" id="toggleSound" type="button" title="Ambient Earth surf, gentle chimes &amp; jet flyby">♪ OFF</button>
         <button class="pill-btn tldr" id="openTldr" type="button">TL;DR</button>
         <button class="pill-btn" id="openCmd" type="button">⌘K</button>
       </div>
@@ -743,7 +716,7 @@
         <svg class="ecg-line" viewBox="0 0 120 24" aria-hidden="true">
           <path class="ecg-path" d="M0 13 L20 13 L26 13 L31 4 L37 21 L42 13 L56 13 L64 9 L70 13 L92 13 L97 5 L103 20 L108 13 L120 13" />
         </svg>
-        <span>CHAPTER 2027 · LIVE PLANETARY &amp; SYSTEM TELEMETRY</span>
+        <span>CHAPTER 2027 · REAL-TIME WORLD &amp; SYSTEMS DECK</span>
       </div>
       <div class="mon-meta">
         <span>ISS <b id="monIss">tracking…</b></span>
@@ -759,16 +732,16 @@
       <div class="chapter-tag"><span class="pulse-dot"></span><span>PRINCIPAL SOFTWARE ENGINEER · 4 COUNTRIES · REMOTE</span></div>
       <h1>Anyone can spin up a swarm.<br />I make it <em>survive production.</em></h1>
       <p class="hero-sub">
-        <strong>Rihad Variawa</strong> — 12 years building software behind real money, real banks, and real traffic. Below is a live planetary command deck, flying route telemetry, and an interactive 5-squad agent console.
+        <strong>Rihad Variawa</strong> — 12 years building software behind real money, real banks, and real traffic. Below is a live planetary command deck, real radio tuner, and a 5-squad agent console.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
-        <a class="btn btn-ghost" href="lab.html">Open System Design Lab ↗</a>
+        <a class="btn btn-ghost" href="lab.html">Open 5 Real-World System Labs ↗</a>
         <a class="btn btn-ghost" href="https://github.com/2series" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </section>
 
-    <!-- LOCKED-HEIGHT 3-COLUMN LIVE EARTH CONSOLE -->
+    <!-- GOD'S EYE 3-COLUMN LIVE EARTH CONSOLE -->
     <section id="earth" class="godseye">
       <aside class="ge-left">
         <div class="ge-title">Data Layers</div>
@@ -788,25 +761,40 @@
           <span class="layer-sw">ON</span>
         </button>
 
+        <button class="layer-item on" id="layerAir" type="button">
+          <div class="layer-info"><strong>Live Airspace</strong><span>OpenSky · 250 km radar</span></div>
+          <span class="layer-sw">ON</span>
+        </button>
+
         <div class="ge-legend">
-          <div class="leg-row"><span class="leg-dot" style="background:#e8c170;"></span><span>My Career Cities</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#fb923c;"></span><span>Quake M2.5–4.7</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#f43f5e;"></span><span>Major Quake M4.8+</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#38bdf8;"></span><span>ISS Live Orbit</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#e8c170;"></span><span>Cities</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#38bdf8;"></span><span>ISS Live</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#fb923c;"></span><span>Quake 2.5+</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#f43f5e;"></span><span>Quake 4.8+</span></div>
         </div>
 
-        <div class="ge-telemetry">
-          <div>ISS ALT: <b id="issAlt">—</b></div>
-          <div>ISS SPD: <b id="issSpd">—</b></div>
-          <div>ISS POS: <b id="issPos">—</b></div>
-          <div>QUAKES: <b id="quakeCount">loading…</b></div>
+        <!-- LIVE RADIO TUNER (REAL STATIONS, ZERO SYNTH HUM) -->
+        <div class="radio-box">
+          <div class="radio-head"><span>LIVE RADIO</span><b id="radioStatus">STANDBY</b></div>
+          <div class="radio-station" id="radioStation">Space Station Soma</div>
+          <div class="radio-genre" id="radioGenre">SomaFM · Ambient / Space</div>
+          <div class="radio-ctrls">
+            <button class="r-btn" id="rPrev" type="button">◀ PREV</button>
+            <button class="r-btn" id="rPlay" type="button">▶ PLAY</button>
+            <button class="r-btn" id="rNext" type="button">NEXT ▶</button>
+          </div>
+          <div class="vol-row">
+            <span>VOL</span>
+            <input id="rVol" type="range" min="0" max="100" value="45" />
+            <span id="rVolLbl">45%</span>
+          </div>
         </div>
       </aside>
 
       <div class="ge-center" id="globeStage">
         <div id="globeMount"></div>
-        <div class="live-world-pill" id="worldFeedPill"><b>● LIVE</b><span>Syncing global earthquake &amp; orbital feeds…</span></div>
-        <div class="flight-hud" id="flightHud"></div>
+        <div class="live-world-pill" id="worldFeedPill"><b>● LIVE</b><span>Syncing global earthquakes, ISS &amp; flights…</span></div>
+        <div class="hud-coords" id="hudCoords">ISS —<br/>QUAKES —</div>
         <div class="globe-controls">
           <button class="g-ctrl" id="zoomIn" type="button" aria-label="Zoom in">+</button>
           <button class="g-ctrl" id="zoomOut" type="button" aria-label="Zoom out">−</button>
@@ -816,26 +804,58 @@
       </div>
 
       <aside class="ge-right">
-        <div class="city-head">
-          <strong id="cityTitle">Johannesburg, SA</strong>
-          <span id="cityLocalClock">--:--:--</span>
-        </div>
-        <div class="city-rtt" id="cityTelemetry">JNB · Home Base · UTC+2</div>
-        <div class="city-story" id="cityStory">Home base. Rebuilt Tier-1 bank databases with zero downtime.</div>
-
-        <div class="wx-card">
-          <strong id="wxMain">Weather loading…</strong>
-          <span id="wxSub"></span>
+        <div class="panel-tabs">
+          <button class="pt-btn active" data-pane="city" type="button">City Intel</button>
+          <button class="pt-btn" data-pane="cockpit" type="button">Cockpit &amp; Air</button>
         </div>
 
-        <div class="news-head">
-          <span class="ge-title" style="margin:0;">Live Headlines</span>
-          <div class="feed-toggle">
-            <button class="ft-btn active" data-feed="top" type="button">All News</button>
-            <button class="ft-btn" data-feed="tech" type="button">Tech &amp; AI</button>
+        <!-- PANE 1: CITY INTEL -->
+        <div class="rp-pane active" id="pane-city">
+          <div class="city-head">
+            <strong id="cityTitle">Johannesburg, SA</strong>
+            <span id="cityLocalClock">--:--:--</span>
           </div>
+          <div class="city-rtt" id="cityTelemetry">JNB · Home Base · UTC+2</div>
+          <div class="city-story" id="cityStory">Home base. Rebuilt Tier-1 bank databases with zero downtime.</div>
+
+          <div class="wx-card">
+            <strong id="wxMain">Weather loading…</strong>
+            <span id="wxSub"></span>
+          </div>
+
+          <div class="news-head">
+            <span class="ge-title" style="margin:0;">Live Headlines</span>
+            <div class="feed-toggle">
+              <button class="ft-btn active" data-feed="top" type="button">All News</button>
+              <button class="ft-btn" data-feed="tech" type="button">Tech &amp; AI</button>
+            </div>
+          </div>
+          <div class="news-list" id="cityNews"><div class="news-item">Fetching live stories…</div></div>
         </div>
-        <div class="news-list" id="cityNews"><div class="news-item">Fetching live stories…</div></div>
+
+        <!-- PANE 2: PILOT COCKPIT & LIVE OPENSKY RADAR -->
+        <div class="rp-pane" id="pane-cockpit">
+          <div class="flight-box">
+            <div class="fb-top"><span id="fbRoute">RV2027 · JNB STANDBY</span><b id="fbAircraft">B789</b></div>
+            <div class="fb-grid">
+              <div>ALTITUDE<b id="fbAlt">GND</b></div>
+              <div>GROUND SPD<b id="fbSpd">0 kts</b></div>
+              <div>HEADING<b id="fbHdg">—</b></div>
+            </div>
+            <div class="fb-grid">
+              <div>DISTANCE<b id="fbDist">0 NM</b></div>
+              <div>FLIGHT TIME<b id="fbEte">—</b></div>
+              <div>STATUS<b id="fbState">READY</b></div>
+            </div>
+            <div class="fb-bar"><div class="fb-fill" id="fbBar"></div></div>
+          </div>
+
+          <div class="news-head">
+            <span class="ge-title" style="margin:0;">Nearby Airspace (250 km)</span>
+            <span id="airCount" style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--cyan);">scanning…</span>
+          </div>
+          <div class="air-list" id="airList"><div class="air-row"><span>Querying OpenSky Network…</span></div></div>
+        </div>
       </aside>
     </section>
 
@@ -847,12 +867,12 @@
       <div class="m-card"><div class="m-val">-<span>55</span>%</div><div class="m-lbl">Faster Recovery</div><div class="m-sub">Tier-1 banking MTTR cut</div></div>
     </div>
 
-    <!-- 5-SQUAD AGENT SWARM -->
+    <!-- 5-SQUAD AGENT SWARM + LOGS / METRICS / TRACES -->
     <section id="swarm" class="block">
       <div class="reveal">
         <div class="sec-label">01 / Agent Swarm Orchestrator</div>
         <h2 class="sec-heading">1 human. 120 agents. 5 squads. <em>1 door.</em></h2>
-        <p class="sec-intro">Every line below is an active handoff between squads: <b>task spec → git branch → test run → fresh diff review → your approval gate</b>.</p>
+        <p class="sec-intro">Every line shows live handoffs (`task spec → git branch → 142 checks → fresh diff`), pausing until a packet physically hits <b>RIHAD · HUMAN GATE</b> for your approval.</p>
       </div>
 
       <div class="swarm-console reveal">
@@ -875,25 +895,48 @@
 
         <div class="sw-stage">
           <canvas id="swarmCanvas"></canvas>
-          <div class="sw-avatar"><img src="https://github.com/2series.png?size=200" alt="Rihad Variawa" /></div>
+          <div class="sw-avatar" id="swAvatar"><img src="https://github.com/2series.png?size=200" alt="Rihad Variawa" /></div>
           <div class="sw-center-lbl">RIHAD · HUMAN GATE</div>
         </div>
 
         <div class="gate-bar">
-          <div class="gate-msg" id="gateMsg">Click <b>Launch Swarm →</b> to watch 5 squads plan, build, test, and review the task on an isolated branch.</div>
+          <div class="gate-msg" id="gateMsg">Click <b>Launch Swarm →</b> to watch 5 squads execute and deliver the final approval packet straight to the human gate.</div>
           <div class="gate-btns">
             <button class="g-approve" id="btnApprove" type="button" disabled>✓ Approve &amp; Ship</button>
             <button class="g-reject" id="btnReject" type="button" disabled>✕ Reject &amp; Rebuild</button>
           </div>
         </div>
 
-        <div class="sw-bottom">
-          <div class="sw-log" id="swLog">
-            <div><span class="t">[ready]</span> Waiting for task. Main branch is locked and clean.</div>
+        <!-- 3-TAB OBSERVABILITY DRAWER -->
+        <div class="obs-bar">
+          <div class="obs-tabs">
+            <button class="obs-tab active" data-obs="logs" type="button">Logs</button>
+            <button class="obs-tab" data-obs="metrics" type="button">Metrics</button>
+            <button class="obs-tab" data-obs="traces" type="button">Traces</button>
           </div>
-          <div class="sw-explain">
-            <strong>Why this beats firing agents blind</strong>
-            <span>1) <b>Plan</b> splits the task. 2) <b>Build</b> stays on branches. 3) <b>Test</b> breaks it first. 4) <b>Review</b> checks every diff fresh. 5) <b>Ship</b> waits for your YES.</span>
+          <span style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted);">OTel Telemetry · Live Span View</span>
+        </div>
+
+        <div class="obs-pane active sw-log" id="obs-logs">
+          <div><span class="t">[ready]</span> Waiting for task. Main branch is locked and clean.</div>
+        </div>
+
+        <div class="obs-pane" id="obs-metrics">
+          <div class="obs-metrics-grid">
+            <div class="om-card"><span>Checks Passed</span><b id="omChecks">0 / 142</b></div>
+            <div class="om-card"><span>Token Burn</span><b id="omTokens">$0.00</b></div>
+            <div class="om-card"><span>Pipeline Time</span><b id="omTime">0.0s</b></div>
+            <div class="om-card"><span>Main Mutated</span><b id="omMain" style="color:var(--gold);">LOCKED</b></div>
+          </div>
+        </div>
+
+        <div class="obs-pane" id="obs-traces">
+          <div class="trace-list" id="traceList">
+            <div class="tr-row"><span>plan.split</span><div class="tr-track"><div class="tr-bar" id="tr0" style="left:0%;width:0%;background:#818cf8;"></div></div><span id="trt0">—</span></div>
+            <div class="tr-row"><span>build.branch</span><div class="tr-track"><div class="tr-bar" id="tr1" style="left:16%;width:0%;background:#fb923c;"></div></div><span id="trt1">—</span></div>
+            <div class="tr-row"><span>test.suite</span><div class="tr-track"><div class="tr-bar" id="tr2" style="left:36%;width:0%;background:#34d399;"></div></div><span id="trt2">—</span></div>
+            <div class="tr-row"><span>review.diff</span><div class="tr-track"><div class="tr-bar" id="tr3" style="left:60%;width:0%;background:#38bdf8;"></div></div><span id="trt3">—</span></div>
+            <div class="tr-row"><span>human.gate</span><div class="tr-track"><div class="tr-bar" id="tr4" style="left:80%;width:0%;background:#f43f5e;"></div></div><span id="trt4">—</span></div>
           </div>
         </div>
       </div>
@@ -1003,7 +1046,7 @@
           <p>No static passwords lying around in code. Secrets load securely at runtime, bad data stops pull requests automatically, and approved models promote straight into production.</p>
           <div class="proj-foot">
             <a class="proj-link" href="https://github.com/2series/enterprise-mlops-devsecops-pipeline" target="_blank" rel="noreferrer">Read Documentation ↗</a>
-            <span class="proj-status">OPEN SOURCE</span>
+            <a class="proj-link" href="lab.html" style="color:var(--cyan);">Walkthrough ↗</a>
           </div>
         </article>
 
@@ -1018,7 +1061,7 @@
           <p>Prevents heavy AI jobs from freezing your website. Hands users a tracking ticket in <strong>under 5ms</strong>, crunches the work behind the scenes, and clears memory automatically after 10 minutes.</p>
           <div class="proj-foot">
             <a class="proj-link" href="https://github.com/2series/async-ml-inference-redis-engine" target="_blank" rel="noreferrer">Read Documentation ↗</a>
-            <span class="proj-status">OPEN SOURCE</span>
+            <a class="proj-link" href="lab.html" style="color:var(--cyan);">Walkthrough ↗</a>
           </div>
         </article>
       </div>
@@ -1048,7 +1091,7 @@
 
   <footer class="wrap">
     <div class="foot-inner">
-      <div class="foot-left">© 2026 Rihad Variawa · Live USGS · Live ISS · Live Flights</div>
+      <div class="foot-left">© 2026 Rihad Variawa · Live USGS · Live ISS · OpenSky · Radio Browser</div>
       <div class="socials">
         <a href="https://github.com/2series" target="_blank" rel="noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -1065,7 +1108,7 @@
 
   <div class="modal-backdrop" id="cmdBackdrop">
     <div class="modal-box" role="dialog" aria-modal="true">
-      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Search sections, cities, or themes…" autocomplete="off" />
+      <input class="cmd-input" id="cmdSearch" type="text" placeholder="Search sections, cities, radio, or themes…" autocomplete="off" />
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
@@ -1096,107 +1139,102 @@
     const safeUrl = (u = "") => (/^https?:\/\//i.test(u) ? u : "#");
     const getEmail = () => ["rihadv021", "gmail.com"].join("@");
 
-    // ================= EARTH OCEAN / WIND + JET FLYBY AUDIO (NO HUM!) =================
-    let soundOn = false, audioCtx = null, surfGain = null, noiseBuf = null, chimeLoop = null;
+    // ================= REAL LIVE RADIO TUNER (SomaFM + Radio Browser, ZERO HUM!) =================
+    const radioAudio = new Audio();
+    radioAudio.preload = "none";
+    radioAudio.volume = 0.45;
 
-    const buildNoiseBuffer = (ctx) => {
-      const len = ctx.sampleRate * 4;
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const out = buf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < len; i++) {
-        const w = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + w * 0.0555179;
-        b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.96900 * b2 + w * 0.1538520;
-        b3 = 0.86650 * b3 + w * 0.3104856;
-        b4 = 0.55000 * b4 + w * 0.5329522;
-        b5 = -0.7616 * b5 - w * 0.0168980;
-        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
-        b6 = w * 0.115926;
-      }
-      return buf;
+    const STATIONS = [
+      { name: "Space Station Soma", meta: "SomaFM · Spaced-Out Ambient (128k)", url: "https://ice2.somafm.com/spacestation-128-mp3" },
+      { name: "Groove Salad", meta: "SomaFM · Downtempo Chill (128k)", url: "https://ice2.somafm.com/groovesalad-128-mp3" },
+      { name: "DEF CON Radio", meta: "SomaFM · Electronic / Focus (128k)", url: "https://ice2.somafm.com/defcon-128-mp3" },
+      { name: "Deep Space One", meta: "SomaFM · Deep Ambient (128k)", url: "https://ice2.somafm.com/deepspaceone-128-mp3" }
+    ];
+    let stIdx = 0, radioPlaying = false;
+
+    const rStationEl = document.getElementById("radioStation");
+    const rGenreEl = document.getElementById("radioGenre");
+    const rStatusEl = document.getElementById("radioStatus");
+    const rPlayBtn = document.getElementById("rPlay");
+
+    const renderStation = () => {
+      const s = STATIONS[stIdx];
+      rStationEl.textContent = s.name;
+      rGenreEl.textContent = s.meta;
+    };
+    const playCurrentStation = () => {
+      const s = STATIONS[stIdx];
+      radioAudio.src = s.url;
+      rStatusEl.textContent = "BUFFERING";
+      radioAudio.play().then(() => {
+        radioPlaying = true;
+        rPlayBtn.textContent = "⏸ PAUSE";
+        rPlayBtn.classList.add("playing");
+        rStatusEl.textContent = "ON AIR";
+      }).catch(() => {
+        rStatusEl.textContent = "STREAM BUSY";
+        radioPlaying = false;
+        rPlayBtn.textContent = "▶ PLAY";
+        rPlayBtn.classList.remove("playing");
+      });
     };
 
-    const ensureAudio = () => {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        noiseBuf = buildNoiseBuffer(audioCtx);
-
-        // Breathing Ocean / High-Altitude Wind Layer
-        const src = audioCtx.createBufferSource();
-        src.buffer = noiseBuf; src.loop = true;
-
-        const lp = audioCtx.createBiquadFilter();
-        lp.type = "lowpass"; lp.frequency.value = 320; lp.Q.value = 0.7;
-
-        const lfo = audioCtx.createOscillator();
-        const lfoGain = audioCtx.createGain();
-        lfo.frequency.value = 0.11; // gentle 9-second wave swell
-        lfoGain.gain.value = 170;
-        lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
-
-        surfGain = audioCtx.createGain();
-        surfGain.gain.value = 0.0001;
-        src.connect(lp); lp.connect(surfGain); surfGain.connect(audioCtx.destination);
-        src.start(); lfo.start();
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-    };
-
-    const playNote = (freq, dur = 1.6, vol = 0.03) => {
-      if (!soundOn || !audioCtx) return;
-      const t = audioCtx.currentTime;
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(t); o.stop(t + dur + 0.05);
-    };
-
-    const playJetFlyby = () => {
-      if (!soundOn || !audioCtx || !noiseBuf) return;
-      const t = audioCtx.currentTime;
-      const src = audioCtx.createBufferSource();
-      src.buffer = noiseBuf; src.loop = true;
-
-      const bp = audioCtx.createBiquadFilter();
-      bp.type = "bandpass"; bp.Q.value = 1.9;
-      bp.frequency.setValueAtTime(1150, t);
-      bp.frequency.exponentialRampToValueAtTime(220, t + 1.5);
-
-      const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.16, t + 0.45);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.65);
-
-      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
-      src.start(t); src.stop(t + 1.7);
-    };
-
-    const sndBtn = document.getElementById("toggleSound");
-    sndBtn.addEventListener("click", () => {
-      soundOn = !soundOn;
-      sndBtn.textContent = soundOn ? "♪ ON" : "♪ OFF";
-      sndBtn.classList.toggle("snd-on", soundOn);
-      if (soundOn) {
-        ensureAudio();
-        if (surfGain) surfGain.gain.setTargetAtTime(0.28, audioCtx.currentTime, 0.4);
-        playNote(523.25, 1.4, 0.035); // C5
-        setTimeout(() => playNote(659.25, 1.6, 0.028), 180); // E5
-        chimeLoop = setInterval(() => {
-          const scale = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
-          playNote(scale[Math.floor(Math.random() * scale.length)], 2.2, 0.02);
-        }, 5200);
+    rPlayBtn.addEventListener("click", () => {
+      if (radioPlaying) {
+        radioAudio.pause(); radioPlaying = false;
+        rPlayBtn.textContent = "▶ PLAY"; rPlayBtn.classList.remove("playing");
+        rStatusEl.textContent = "PAUSED";
       } else {
-        clearInterval(chimeLoop);
-        if (surfGain && audioCtx) surfGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
+        playCurrentStation();
       }
     });
+    document.getElementById("rNext").addEventListener("click", () => {
+      stIdx = (stIdx + 1) % STATIONS.length; renderStation();
+      if (radioPlaying) playCurrentStation();
+    });
+    document.getElementById("rPrev").addEventListener("click", () => {
+      stIdx = (stIdx - 1 + STATIONS.length) % STATIONS.length; renderStation();
+      if (radioPlaying) playCurrentStation();
+    });
+    document.getElementById("rVol").addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      radioAudio.volume = v / 100;
+      document.getElementById("rVolLbl").textContent = `${v}%`;
+    });
+
+    // Pull additional verified HTTPS stations from Radio Browser API silently
+    fetch("https://de1.api.radio-browser.info/json/stations/bytag/lofi?limit=15&hidebroken=true&order=votes&reverse=true")
+      .then((r) => r.json())
+      .then((list) => {
+        if (!Array.isArray(list)) return;
+        list.filter((x) => x.url_resolved && x.url_resolved.startsWith("https://") && x.codec === "MP3").slice(0, 6).forEach((x) => {
+          STATIONS.push({ name: x.name.trim(), meta: `${x.country || "Global"} · ${x.bitrate || 128}k MP3`, url: x.url_resolved });
+        });
+      }).catch(() => {});
+
+    // Subtle crisp UI click + jet flyby sound (ZERO buzzing hum!)
+    let fxCtx = null;
+    const playJetSwoosh = () => {
+      if (!radioPlaying) return; // gentle whoosh only when audio is wanted
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!fxCtx) fxCtx = new AC();
+        if (fxCtx.state === "suspended") fxCtx.resume();
+        const t = fxCtx.currentTime;
+        const len = fxCtx.sampleRate * 1.4;
+        const buf = fxCtx.createBuffer(1, len, fxCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.12;
+        const src = fxCtx.createBufferSource(); src.buffer = buf;
+        const bp = fxCtx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2.0;
+        bp.frequency.setValueAtTime(950, t); bp.frequency.exponentialRampToValueAtTime(220, t + 1.3);
+        const g = fxCtx.createGain();
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.12, t + 0.35); g.gain.exponentialRampToValueAtTime(0.001, t + 1.35);
+        src.connect(bp); bp.connect(g); g.connect(fxCtx.destination);
+        src.start(t); src.stop(t + 1.4);
+      } catch {}
+    };
 
     window.addEventListener("load", () => {
       const nav = performance.getEntriesByType("navigation")[0];
@@ -1204,7 +1242,7 @@
       document.getElementById("loadTime").textContent = `${Math.max(12, ms)} ms`;
     });
 
-    // Great-circle geometry + Aviation bearing + Slerp for flying airplane
+    // Great-circle math
     const toRad = (d) => (d * Math.PI) / 180;
     const toDeg = (r) => (r * 180) / Math.PI;
     const haversineKm = (a1, o1, a2, o2) => {
@@ -1234,17 +1272,17 @@
       satellite: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#38bdf8", arc: ["#38bdf8", "#e8c170"], city: "#e8c170", label: "#f0f9ff"
+        atmo: "#38bdf8", path: "#e8c170", city: "#e8c170", label: "#f0f9ff"
       },
       night: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#5eead4", arc: ["#dfba74", "#5eead4"], city: "#dfba74", label: "#f5f2eb"
+        atmo: "#5eead4", path: "#5eead4", city: "#dfba74", label: "#f5f2eb"
       },
       light: {
         img: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-day.jpg",
         bump: "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png",
-        atmo: "#0f766e", arc: ["#9a6b19", "#0f766e"], city: "#0f766e", label: "#0f172a"
+        atmo: "#0f766e", path: "#9a6b19", city: "#0f766e", label: "#0f172a"
       }
     };
 
@@ -1255,16 +1293,16 @@
     };
 
     const CITIES = [
-      { id: "jhb", iata: "JNB", label: "Joburg", title: "Johannesburg, SA", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", qTop: "Johannesburg", qTech: "Johannesburg AI OR fintech OR startup", story: "Home base. Rebuilt Tier-1 bank databases with zero downtime." },
-      { id: "cpt", iata: "CPT", label: "Cape Town", title: "Cape Town, SA", lat: -33.9249, lng: 18.4241, tz: "Africa/Johannesburg", code: "SAST", qTop: "Cape Town", qTech: "Cape Town tech OR startup OR AI", story: "Where engineering meets the ocean—and big ideas stay sharp." },
-      { id: "ldn", iata: "LHR", label: "London", title: "London, UK", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", qTop: "London news", qTech: "London AI OR fintech startup", story: "Making LangGraph & MCP agents safe enough for real companies." },
-      { id: "sha", iata: "PVG", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", qTop: "Shanghai news", qTech: "Shanghai AI OR tech", story: "Keeping event pipes calm when markets go vertical." },
-      { id: "sel", iata: "ICN", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", qTop: "Seoul news", qTech: "Seoul AI OR semiconductor tech", story: "Where I learned under 5ms still feels slow when order books swing." }
+      { id: "jhb", iata: "JNB", icao: "FAOR", label: "Joburg", title: "Johannesburg, SA", lat: -26.2041, lng: 28.0473, tz: "Africa/Johannesburg", code: "SAST", qTop: "Johannesburg", qTech: "Johannesburg AI OR fintech OR startup", story: "Home base. Rebuilt Tier-1 bank databases with zero downtime." },
+      { id: "cpt", iata: "CPT", icao: "FACT", label: "Cape Town", title: "Cape Town, SA", lat: -33.9249, lng: 18.4241, tz: "Africa/Johannesburg", code: "SAST", qTop: "Cape Town", qTech: "Cape Town tech OR startup OR AI", story: "Where engineering meets the ocean—and big ideas stay sharp." },
+      { id: "ldn", iata: "LHR", icao: "EGLL", label: "London", title: "London, UK", lat: 51.5072, lng: -0.1276, tz: "Europe/London", code: "UK", qTop: "London news", qTech: "London AI OR fintech startup", story: "Making LangGraph & MCP agents safe enough for real companies." },
+      { id: "sha", iata: "PVG", icao: "ZSPD", label: "Shanghai", title: "Shanghai, China", lat: 31.2304, lng: 121.4737, tz: "Asia/Shanghai", code: "CST", qTop: "Shanghai news", qTech: "Shanghai AI OR tech", story: "Keeping event pipes calm when markets go vertical." },
+      { id: "sel", iata: "ICN", icao: "RKSI", label: "Seoul", title: "Seoul, South Korea", lat: 37.5665, lng: 126.9780, tz: "Asia/Seoul", code: "KST", qTop: "Seoul news", qTech: "Seoul AI OR semiconductor tech", story: "Where I learned under 5ms still feels slow when order books swing." }
     ];
 
     let activeCity = CITIES[0], feedKind = "top", currentMode = "satellite";
-    const layerOn = { cities: true, quakes: true, iss: true };
-    let quakePoints = [], issPoint = null, liveTickerItems = [];
+    const layerOn = { cities: true, quakes: true, iss: true, air: true };
+    let quakePoints = [], issPoint = null, airPoints = [], liveTickerItems = [];
 
     const fmtClock = (tz) => {
       try { return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()); }
@@ -1280,34 +1318,40 @@
     }, { passive: true });
     const toast = document.getElementById("toast");
     const showToast = (m) => { toast.textContent = m; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
-    const copyEmail = async () => { const a = getEmail(); try { await navigator.clipboard.writeText(a); } catch {} showToast(`Copied ${a}`); playNote(659.25, 0.35, 0.03); };
+    const copyEmail = async () => { const a = getEmail(); try { await navigator.clipboard.writeText(a); } catch {} showToast(`Copied ${a}`); };
     document.getElementById("copyEmail").addEventListener("click", copyEmail);
     document.getElementById("tldrCopy").addEventListener("click", copyEmail);
 
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
+    // Right Panel Tabs ([ City Intel ] | [ Cockpit & Air ])
+    const switchRightPane = (id) => {
+      document.querySelectorAll(".pt-btn").forEach((b) => b.classList.toggle("active", b.dataset.pane === id));
+      document.querySelectorAll(".rp-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${id}`));
+    };
+    document.querySelectorAll(".pt-btn").forEach((b) => b.addEventListener("click", () => switchRightPane(b.dataset.pane)));
+
     // Live World Feed Pill rotation
     let feedTickIdx = 0;
     const rotateWorldFeed = () => {
       const pill = document.getElementById("worldFeedPill");
       if (!liveTickerItems.length || !pill) return;
-      const item = liveTickerItems[feedTickIdx % liveTickerItems.length];
+      pill.innerHTML = `<b>● LIVE</b><span>${esc(liveTickerItems[feedTickIdx % liveTickerItems.length])}</span>`;
       feedTickIdx++;
-      pill.innerHTML = `<b>● LIVE</b><span>${esc(item)}</span>`;
     };
     setInterval(rotateWorldFeed, 4200);
 
-    // ================= 3D GLOBE + FLYING ✈ AIRPLANE + USGS + ISS =================
-    let world = null, currentAlt = 2.35, arcTimer = null, planeRaf = null;
+    // ================= 3D GLOBE + SCREEN-LOCKED ✈ AIRPLANE + OPENSKY + USGS + ISS =================
+    let world = null, currentAlt = 2.35, pathTimer = null, planeRaf = null;
     const stage = document.getElementById("globeStage");
     const mount = document.getElementById("globeMount");
-    const flightHud = document.getElementById("flightHud");
+    const hudCoords = document.getElementById("hudCoords");
 
-    // Reusable SVG Airplane Marker (zero GC churn!)
+    // Clean top-down airplane SVG pointing straight UP (0 deg)
     const planeEl = document.createElement("div");
-    planeEl.style.cssText = "width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 0 8px #e8c170);";
-    planeEl.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;fill:#f5f2eb;stroke:#e8c170;stroke-width:0.8;"><path d="M12 2L14.2 9.2L21.5 13.4L21.5 15.6L14.2 13.4L14.2 18.6L17.4 20.8L17.4 22.5L12 21L6.6 22.5L6.6 20.8L9.8 18.6L9.8 13.4L2.5 15.6L2.5 13.4L9.8 9.2Z"/></svg>`;
+    planeEl.style.cssText = "width:28px;height:28px;pointer-events:none;filter:drop-shadow(0 0 8px #e8c170);";
+    planeEl.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;fill:#ffffff;stroke:#e8c170;stroke-width:0.75;transform-origin:center;"><path d="M12 2L14 9L21 13L21 15L14 13L14 18.5L17 20.5L17 22L12 20.5L7 22L7 20.5L10 18.5L10 13L3 15L3 13L10 9Z"/></svg>`;
 
     const syncGlobeLayers = () => {
       if (!world) return;
@@ -1327,6 +1371,9 @@
           if (q.mag >= 4.5) rings.push({ lat: q.lat, lng: q.lng, kind: "quake", maxR: q.mag * 1.1, spd: 2.5 });
         });
       }
+      if (layerOn.air) {
+        airPoints.forEach((a) => pts.push(a));
+      }
       if (layerOn.iss && issPoint) {
         pts.push(issPoint);
         rings.push({ lat: issPoint.lat, lng: issPoint.lng, kind: "iss", maxR: 5.5, spd: 3.0 });
@@ -1345,58 +1392,132 @@
     const applyGlobeTheme = (mode) => {
       if (!world) return;
       const t = TEXTURES[mode] || TEXTURES.satellite;
-      world.globeImageUrl(t.img).bumpImageUrl(t.bump).atmosphereColor(t.atmo).arcColor(() => t.arc);
+      world.globeImageUrl(t.img).bumpImageUrl(t.bump).atmosphereColor(t.atmo).pathColor(() => t.path);
       syncGlobeLayers();
     };
 
-    // Launch Animated Airplane + Arc + Real Flight Telemetry
+    // Exact synchronized flight path (pathsData) + screen-projected airplane nose!
     const launchFlight = (from, to) => {
       if (!world || !from || !to || from.id === to.id) return;
       cancelAnimationFrame(planeRaf);
-      clearTimeout(arcTimer);
+      clearTimeout(pathTimer);
 
       const km = haversineKm(from.lat, from.lng, to.lat, to.lng);
       const nm = Math.round(km * 0.539957);
       const mins = Math.round((km / 860) * 60 + 25);
       const hh = Math.floor(mins / 60), mm = mins % 60;
       const hdg = Math.round(bearingDeg(from.lat, from.lng, to.lat, to.lng));
+      const peakAlt = Math.min(0.22, Math.max(0.06, km / 52000));
 
-      flightHud.innerHTML = `✈ <b>${from.iata} → ${to.iata}</b> · ${km.toLocaleString()} km (${nm.toLocaleString()} NM) · ~${hh}h ${String(mm).padStart(2, "0")}m · FL390 · HDG ${hdg}°`;
-      flightHud.classList.add("show");
-      playJetFlyby();
+      // Populate Cockpit Panel
+      document.getElementById("fbRoute").textContent = `RV2027 · ${from.icao} → ${to.icao}`;
+      document.getElementById("fbDist").textContent = `${nm.toLocaleString()} NM`;
+      document.getElementById("fbEte").textContent = `${hh}h ${String(mm).padStart(2, "0")}m`;
+      document.getElementById("fbHdg").textContent = `${hdg}°`;
+      document.getElementById("fbState").textContent = "IN FLIGHT";
 
-      world.arcsData([{ startLat: from.lat, startLng: from.lng, endLat: to.lat, endLng: to.lng }]);
+      playJetSwoosh();
+
+      // Build exact 80-point 3D spline matching plane altitude formula
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const t = i / 80;
+        const p = slerpPoint(from.lat, from.lng, to.lat, to.lng, t);
+        const a = 0.02 + Math.sin(t * Math.PI) * peakAlt;
+        pts.push([p.lat, p.lng, a]);
+      }
+      world.pathsData([{ coords: pts }]);
 
       const start = performance.now();
-      const dur = 3400;
-      const planeData = [{ lat: from.lat, lng: from.lng, alt: 0.04 }];
+      const dur = 4200;
+      const planeData = [{ lat: from.lat, lng: from.lng, alt: 0.02 }];
       let lastPush = 0;
 
       const flyStep = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        const pos = slerpPoint(from.lat, from.lng, to.lat, to.lng, eased);
-        const nextPos = slerpPoint(from.lat, from.lng, to.lat, to.lng, Math.min(1, eased + 0.02));
-        const liveHdg = Math.round(bearingDeg(pos.lat, pos.lng, nextPos.lat, nextPos.lng));
-        planeEl.firstChild.style.transform = `rotate(${liveHdg}deg)`;
+        const raw = Math.min(1, (now - start) / dur);
+        const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
 
-        planeData[0].lat = pos.lat;
-        planeData[0].lng = pos.lng;
-        planeData[0].alt = 0.03 + Math.sin(eased * Math.PI) * 0.14;
+        const t1 = Math.min(0.97, eased);
+        const t2 = Math.min(1, t1 + 0.025);
+        const p1 = slerpPoint(from.lat, from.lng, to.lat, to.lng, t1);
+        const p2 = slerpPoint(from.lat, from.lng, to.lat, to.lng, t2);
+        const a1 = 0.02 + Math.sin(t1 * Math.PI) * peakAlt;
+        const a2 = 0.02 + Math.sin(t2 * Math.PI) * peakAlt;
 
-        if (now - lastPush > 28) {
+        // Exact 2D screen direction so nose NEVER points backwards or snaps on landing!
+        const s1 = world.getScreenCoords(p1.lat, p1.lng, a1);
+        const s2 = world.getScreenCoords(p2.lat, p2.lng, a2);
+        if (s1 && s2 && Math.hypot(s2.x - s1.x, s2.y - s1.y) > 0.2) {
+          const deg = Math.atan2(s2.y - s1.y, s2.x - s1.x) * (180 / Math.PI) + 90;
+          planeEl.firstChild.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+        }
+
+        const curPos = slerpPoint(from.lat, from.lng, to.lat, to.lng, eased);
+        const curAlt = 0.02 + Math.sin(eased * Math.PI) * peakAlt;
+        planeData[0].lat = curPos.lat;
+        planeData[0].lng = curPos.lng;
+        planeData[0].alt = curAlt;
+
+        const fl = Math.round(Math.sin(eased * Math.PI) * 390);
+        const kts = raw < 0.98 ? Math.round(280 + Math.sin(eased * Math.PI) * 205) : 0;
+        document.getElementById("fbAlt").textContent = fl > 10 ? `FL${fl}` : "APP";
+        document.getElementById("fbSpd").textContent = `${kts} kts`;
+        document.getElementById("fbBar").style.width = `${Math.round(eased * 100)}%`;
+
+        if (now - lastPush > 24) {
           world.htmlElementsData(planeData);
           lastPush = now;
         }
-        if (t < 1) {
+        if (raw < 1) {
           planeRaf = requestAnimationFrame(flyStep);
         } else {
-          arcTimer = setTimeout(() => {
-            if (world) { world.arcsData([]); world.htmlElementsData([]); }
-          }, 1200);
+          document.getElementById("fbAlt").textContent = "ARRIVED";
+          document.getElementById("fbSpd").textContent = "0 kts";
+          document.getElementById("fbState").textContent = `AT ${to.iata}`;
+          pathTimer = setTimeout(() => {
+            if (world) { world.pathsData([]); world.htmlElementsData([]); }
+          }, 1800);
         }
       };
       planeRaf = requestAnimationFrame(flyStep);
+    };
+
+    // Fetch Real Live OpenSky Network Airspace around active city (free anonymous CORS API)
+    const fetchOpenSky = async (city) => {
+      const airEl = document.getElementById("airList");
+      const cntEl = document.getElementById("airCount");
+      cntEl.textContent = "scanning…";
+      const d = 2.2;
+      const url = `https://opensky-network.org/api/states/all?lamin=${(city.lat - d).toFixed(2)}&lomin=${(city.lng - d).toFixed(2)}&lamax=${(city.lat + d).toFixed(2)}&lomax=${(city.lng + d).toFixed(2)}`;
+      try {
+        const res = await fetch(url).then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        });
+        const states = (res.states || []).filter((s) => s[5] && s[6]).slice(0, 18);
+        if (states.length) {
+          airPoints = states.map((s) => ({
+            kind: "air", lng: s[5], lat: s[6],
+            callsign: (s[1] || "UNKN").trim() || "UNKN",
+            country: s[2] || "",
+            fl: s[7] ? Math.round((s[7] * 3.28084) / 100) : 0,
+            kts: s[9] ? Math.round(s[9] * 1.94384) : 0,
+            alt: 0.035, r: 0.25, color: "#f8fafc"
+          }));
+          cntEl.textContent = `${states.length} live`;
+          airEl.innerHTML = airPoints.slice(0, 8).map((a) =>
+            `<div class="air-row"><b>${esc(a.callsign)} · ${esc(a.country)}</b><span>FL${a.fl} · ${a.kts} kts</span></div>`
+          ).join("");
+          syncGlobeLayers();
+          return;
+        }
+        throw new Error("empty");
+      } catch {
+        airPoints = [];
+        syncGlobeLayers();
+        cntEl.textContent = "throttled";
+        airEl.innerHTML = `<div class="air-row"><span>OpenSky anonymous feed busy right now — retry in 60s</span></div>`;
+      }
     };
 
     let cityReqToken = 0, cityCtrl = null;
@@ -1448,6 +1569,12 @@
       }
     };
 
+    const updateHudCoords = () => {
+      const issTxt = issPoint ? `ISS ${issPoint.lat.toFixed(1)}°, ${issPoint.lng.toFixed(1)}° · ${issPoint.altKm} KM · ${issPoint.spd.toLocaleString()} KM/H` : "ISS SYNCING…";
+      const qTxt = quakePoints.length ? `USGS 24H · ${quakePoints.length} M2.5+` : "USGS SYNCING…";
+      hudCoords.innerHTML = `${issTxt}<br/>${qTxt}`;
+    };
+
     const fetchQuakes = async () => {
       try {
         const res = await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then((r) => r.json());
@@ -1463,13 +1590,13 @@
             color: mag >= 4.8 ? "#f43f5e" : "#fb923c"
           };
         });
-        document.getElementById("quakeCount").textContent = `${feats.length} M2.5+`;
         document.getElementById("monQuakes").textContent = `${feats.length} M2.5+`;
         liveTickerItems = quakePoints.slice(0, 6).map((q) => `M${q.mag.toFixed(1)} Quake · ${q.place} (${q.mins}m ago)`);
         if (issPoint) liveTickerItems.unshift(`ISS Live · ${issPoint.altKm} km alt · ${issPoint.spd.toLocaleString()} km/h`);
         rotateWorldFeed();
+        updateHudCoords();
         syncGlobeLayers();
-      } catch { document.getElementById("quakeCount").textContent = "offline"; }
+      } catch {}
     };
 
     const fetchIss = async () => {
@@ -1478,13 +1605,11 @@
         if (typeof d.latitude !== "number") return;
         issPoint = {
           kind: "iss", lat: d.latitude, lng: d.longitude,
-          alt: 0.06, r: 0.48, color: "#38bdf8",
+          alt: 0.055, r: 0.45, color: "#38bdf8",
           altKm: Math.round(d.altitude), spd: Math.round(d.velocity)
         };
-        document.getElementById("issAlt").textContent = `${issPoint.altKm} km`;
-        document.getElementById("issSpd").textContent = `${issPoint.spd.toLocaleString()} km/h`;
-        document.getElementById("issPos").textContent = `${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°`;
         document.getElementById("monIss").textContent = `${issPoint.altKm} km · ${issPoint.spd.toLocaleString()} km/h`;
+        updateHudCoords();
         syncGlobeLayers();
       } catch {}
     };
@@ -1494,14 +1619,15 @@
       activeCity = city;
       document.getElementById("cityTitle").textContent = city.title;
       document.getElementById("cityStory").textContent = city.story;
-      if (city.id === "jhb") document.getElementById("cityTelemetry").textContent = `${city.iata} · Home Base · UTC+2`;
+      if (city.id === "jhb") document.getElementById("cityTelemetry").textContent = `${city.iata} (${city.icao}) · Home Base · UTC+2`;
       else {
         const km = haversineKm(CITIES[0].lat, CITIES[0].lng, city.lat, city.lng);
-        document.getElementById("cityTelemetry").textContent = `${city.iata} · ${km.toLocaleString()} km from JNB · ~${Math.round(km / 100)}ms fiber`;
+        document.getElementById("cityTelemetry").textContent = `${city.iata} (${city.icao}) · ${km.toLocaleString()} km · ~${Math.round(km / 100)}ms fiber`;
       }
       document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.id === city.id));
       tickClocks();
       loadCityLive(city);
+      fetchOpenSky(city);
       if (fly && world) {
         launchFlight(prev, city);
         currentAlt = 2.05;
@@ -1521,7 +1647,7 @@
     document.querySelectorAll(".ft-btn").forEach((b) => b.addEventListener("click", () => {
       feedKind = b.dataset.feed;
       document.querySelectorAll(".ft-btn").forEach((x) => x.classList.toggle("active", x === b));
-      loadCityLive(activeCity); playNote(587.33, 0.25, 0.02);
+      loadCityLive(activeCity);
     }));
 
     const bindLayerBtn = (id, key) => {
@@ -1530,21 +1656,22 @@
         layerOn[key] = !layerOn[key];
         el.classList.toggle("on", layerOn[key]);
         el.querySelector(".layer-sw").textContent = layerOn[key] ? "ON" : "OFF";
-        syncGlobeLayers(); playNote(layerOn[key] ? 659 : 392, 0.25, 0.02);
+        syncGlobeLayers();
       });
     };
     bindLayerBtn("layerCities", "cities");
     bindLayerBtn("layerQuakes", "quakes");
     bindLayerBtn("layerIss", "iss");
+    bindLayerBtn("layerAir", "air");
 
     try {
       world = new Globe(mount, { animateIn: true })
-        .width(stage.clientWidth || 680).height(stage.clientHeight || 508)
+        .width(stage.clientWidth || 680).height(stage.clientHeight || 530)
         .backgroundColor("rgba(0,0,0,0)")
         .showAtmosphere(true).atmosphereAltitude(0.18)
-        .arcsData([])
-        .arcStartLat("startLat").arcStartLng("startLng").arcEndLat("endLat").arcEndLng("endLng")
-        .arcDashLength(0.55).arcDashGap(0.4).arcDashAnimateTime(1800).arcStroke(0.9).arcAltitudeAutoScale(0.36)
+        .pathsData([])
+        .pathPoints("coords").pathPointLat((p) => p[0]).pathPointLng((p) => p[1]).pathPointAlt((p) => p[2])
+        .pathStroke(1.6).pathDashLength(0.08).pathDashGap(0.03).pathDashAnimateTime(1400)
         .ringRepeatPeriod(1700)
         .htmlElementsData([])
         .htmlLat((d) => d.lat).htmlLng((d) => d.lng).htmlAltitude((d) => d.alt)
@@ -1553,6 +1680,7 @@
         .pointLabel((d) => {
           if (d.kind === "quake") return `<b>M${d.mag.toFixed(1)} Earthquake</b><br/>${esc(d.place)}<br/>Depth ${d.depth} km · ${d.mins}m ago`;
           if (d.kind === "iss") return `<b>ISS Live</b><br/>${d.altKm} km · ${d.spd.toLocaleString()} km/h`;
+          if (d.kind === "air") return `<b>${esc(d.callsign)}</b> (${esc(d.country)})<br/>FL${d.fl} · ${d.kts} kts`;
           return `<b>${esc(d.title)} (${d.iata})</b><br/>${fmtClock(d.tz)} ${esc(d.code)}`;
         })
         .onPointClick((d) => { if (d.kind === "city") selectCity(d, true); })
@@ -1582,8 +1710,7 @@
         const p = world.pointOfView(); world.pointOfView({ lat: p.lat, lng: p.lng, altitude: currentAlt }, 350);
       });
       document.getElementById("resetGlobe").addEventListener("click", () => {
-        currentAlt = 2.35; world.arcsData([]); world.htmlElementsData([]);
-        flightHud.classList.remove("show");
+        currentAlt = 2.35; world.pathsData([]); world.htmlElementsData([]);
         world.pointOfView({ lat: 8, lng: 22, altitude: currentAlt }, 850);
         ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.4;
       });
@@ -1592,6 +1719,7 @@
     }
 
     loadCityLive(CITIES[0]);
+    fetchOpenSky(CITIES[0]);
     fetchQuakes();
     fetchIss();
     setInterval(fetchIss, 6500);
@@ -1601,25 +1729,33 @@
       currentMode = mode;
       document.documentElement.setAttribute("data-theme", mode);
       document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-      applyGlobeTheme(mode); playNote(523.25, 0.25, 0.02);
+      applyGlobeTheme(mode);
     };
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-    // ================= 5-SQUAD AGENT SWARM WITH LABELLED HANDOFF PACKETS =================
+    // ================= 5-SQUAD AGENT SWARM + LOGS / METRICS / TRACES + HUMAN-GATE PACKET =================
     const swCanvas = document.getElementById("swarmCanvas");
     const swCtx = swCanvas.getContext("2d");
-    const swLog = document.getElementById("swLog");
+    const swLog = document.getElementById("obs-logs");
+    const swAvatar = document.getElementById("swAvatar");
     const btnApprove = document.getElementById("btnApprove");
     const btnReject = document.getElementById("btnReject");
     const gateMsg = document.getElementById("gateMsg");
     const swGateState = document.getElementById("swGateState");
+
+    document.querySelectorAll(".obs-tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".obs-tab").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".obs-pane").forEach((p) => p.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("obs-" + b.dataset.obs).classList.add("active");
+    }));
 
     const SQUADS = [
       { label: "1. PLAN",   handoff: "task spec",   color: "#818cf8", angle: -Math.PI / 2 },
       { label: "2. BUILD",  handoff: "git branch",  color: "#fb923c", angle: -Math.PI / 2 + (Math.PI * 2) / 5 },
       { label: "3. TEST",   handoff: "142 checks",  color: "#34d399", angle: -Math.PI / 2 + (Math.PI * 4) / 5 },
       { label: "4. REVIEW", handoff: "fresh diff",  color: "#38bdf8", angle: -Math.PI / 2 + (Math.PI * 6) / 5 },
-      { label: "5. SHIP",   handoff: "human yes?",  color: "#f43f5e", angle: -Math.PI / 2 + (Math.PI * 8) / 5 }
+      { label: "5. SHIP",   handoff: "to human",    color: "#f43f5e", angle: -Math.PI / 2 + (Math.PI * 8) / 5 }
     ];
 
     const agents = [];
@@ -1629,7 +1765,7 @@
       }
     });
 
-    let activeStage = -1, awaitingYes = false, doneRuns = 0, swTimers = [], swPulse = 0, currentTask = "";
+    let activeStage = -1, awaitingYes = false, doneRuns = 0, swTimers = [], swPulse = 0, currentTask = "", gatePacketT = 0;
 
     const addLog = (cls, tag, msg) => {
       const now = fmtClock("Africa/Johannesburg");
@@ -1638,25 +1774,41 @@
       swLog.appendChild(line); swLog.scrollTop = swLog.scrollHeight;
     };
 
+    const setSpan = (idx, widthPct, msLabel) => {
+      document.getElementById(`tr${idx}`).style.width = `${widthPct}%`;
+      document.getElementById(`trt${idx}`).textContent = msLabel;
+    };
+
+    const resetTraces = () => {
+      for (let i = 0; i < 5; i++) setSpan(i, 0, "—");
+      document.getElementById("omChecks").textContent = "0 / 142";
+      document.getElementById("omTokens").textContent = "$0.00";
+      document.getElementById("omTime").textContent = "0.0s";
+      document.getElementById("omMain").textContent = "LOCKED";
+      swAvatar.classList.remove("awaiting");
+    };
+
     const clearSwTimers = () => { swTimers.forEach(clearTimeout); swTimers = []; };
     const startSwarm = (startAt = 0) => {
       clearSwTimers();
+      if (startAt === 0) resetTraces();
       currentTask = document.getElementById("swTask").value.trim() || "Ship production change";
       awaitingYes = false; btnApprove.disabled = true; btnReject.disabled = true;
       swGateState.textContent = "RUNNING"; swGateState.style.color = "var(--cyan)";
 
       const seq = [
-        [0, () => { activeStage = 0; playNote(392, 0.35, 0.025); addLog("s-plan", "PLAN", `split "${currentTask}" into 6 owned tasks`); gateMsg.innerHTML = `Squad <b>1. PLAN</b> is breaking the task into small owned steps…`; }],
-        [1, () => { activeStage = 1; playNote(440, 0.35, 0.025); addLog("s-build", "BUILD", "opened isolated branch (main untouched)"); gateMsg.innerHTML = `Squad <b>2. BUILD</b> is writing code on a clean branch—<code>main</code> stays safe…`; }],
-        [2, () => { activeStage = 2; playNote(523.25, 0.35, 0.025); addLog("s-test", "TEST", "running 142 automated checks & failure simulations"); gateMsg.innerHTML = `Squad <b>3. TEST</b> is trying to break the build before you ever look at it…`; }],
-        [3, () => { activeStage = 3; playNote(587.33, 0.35, 0.025); addLog("s-rev", "REVIEW", "fresh session reading full diff like a stranger"); gateMsg.innerHTML = `Squad <b>4. REVIEW</b> is checking security, speed, and simplicity with fresh eyes…`; }],
+        [0, () => { activeStage = 0; setSpan(0, 16, "420ms"); document.getElementById("omTokens").textContent = "$0.04"; document.getElementById("omTime").textContent = "0.4s"; addLog("s-plan", "PLAN", `split "${currentTask}" into 6 owned tasks`); gateMsg.innerHTML = `Squad <b>1. PLAN</b> is breaking the task into small owned steps…`; }],
+        [1, () => { activeStage = 1; setSpan(1, 20, "1,120ms"); document.getElementById("omTokens").textContent = "$0.18"; document.getElementById("omTime").textContent = "1.5s"; addLog("s-build", "BUILD", "opened isolated branch (main untouched)"); gateMsg.innerHTML = `Squad <b>2. BUILD</b> is writing code on a clean branch—<code>main</code> stays safe…`; }],
+        [2, () => { activeStage = 2; setSpan(2, 24, "1,480ms"); document.getElementById("omChecks").textContent = "142 / 142"; document.getElementById("omTokens").textContent = "$0.21"; document.getElementById("omTime").textContent = "3.0s"; addLog("s-test", "TEST", "142/142 checks passed on isolated branch"); gateMsg.innerHTML = `Squad <b>3. TEST</b> verified all 142 checks before interrupting you…`; }],
+        [3, () => { activeStage = 3; setSpan(3, 20, "640ms"); document.getElementById("omTokens").textContent = "$0.26"; document.getElementById("omTime").textContent = "3.6s"; addLog("s-rev", "REVIEW", "fresh session read diff like a stranger (0 issues)"); gateMsg.innerHTML = `Squad <b>4. REVIEW</b> inspected security, latency, and schema contracts…`; }],
         [4, () => {
-          activeStage = 4; awaitingYes = true;
+          activeStage = 4; awaitingYes = true; gatePacketT = 0;
           btnApprove.disabled = false; btnReject.disabled = false;
+          swAvatar.classList.add("awaiting");
+          setSpan(4, 18, "WAITING");
           swGateState.textContent = "WAITING YES"; swGateState.style.color = "var(--gold)";
-          playNote(659.25, 0.55, 0.03);
-          addLog("s-ship", "SHIP", "PAUSED — waiting for human approval");
-          gateMsg.innerHTML = `<b>Paused at the door.</b> Review is green. Click <b>Approve &amp; Ship</b> or <b>Reject &amp; Rebuild</b>.`;
+          addLog("s-ship", "SHIP", "approval packet delivered to RIHAD · HUMAN GATE");
+          gateMsg.innerHTML = `<b>Approval packet hit the center gate.</b> Click <b>Approve &amp; Ship</b> or <b>Reject &amp; Rebuild</b>.`;
         }]
       ];
 
@@ -1671,16 +1823,19 @@
     btnApprove.addEventListener("click", () => {
       if (!awaitingYes) return;
       awaitingYes = false; btnApprove.disabled = true; btnReject.disabled = true;
+      swAvatar.classList.remove("awaiting");
       doneRuns += 1; document.getElementById("swDone").textContent = doneRuns;
       swGateState.textContent = "SHIPPED ✓"; swGateState.style.color = "var(--cyan)";
-      activeStage = -1; playNote(783.99, 0.7, 0.035);
+      setSpan(4, 20, "APPROVED ✓");
+      document.getElementById("omMain").textContent = "DEPLOYED ✓";
+      activeStage = -1;
       addLog("s-test", "DEPLOY", `APPROVED by Rihad — "${currentTask}" merged cleanly`);
       gateMsg.innerHTML = `<b>Shipped to production.</b> Main branch updated cleanly after your approval.`;
       showToast("Approved & shipped!");
     });
     btnReject.addEventListener("click", () => {
       if (!awaitingYes) return;
-      playNote(293.66, 0.4, 0.03);
+      swAvatar.classList.remove("awaiting");
       addLog("s-ship", "REJECT", "human rejected diff — returning to BUILD squad");
       startSwarm(1);
     });
@@ -1699,47 +1854,52 @@
         const isLight = currentMode === "light";
         const positions = SQUADS.map((sq) => ({ x: cx + Math.cos(sq.angle) * orbitRx, y: cy + Math.sin(sq.angle) * orbitRy }));
 
-        // Connections + Moving API Handoff Packets + Labels
         positions.forEach((p, i) => {
           const isAct = i === activeStage;
-          // Center -> Squad API call line
           swCtx.strokeStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.09)");
           swCtx.lineWidth = isAct ? 2.2 : 1;
           swCtx.beginPath(); swCtx.moveTo(cx, cy); swCtx.lineTo(p.x, p.y); swCtx.stroke();
 
-          if (isAct) {
-            const pt = (swPulse * 0.7) % 1;
+          // Notice: only draw chain edge 0→1→2→3→4, and from 5. SHIP (i===4) draw explicit "YES GATE →" back to HUMAN CENTER!
+          if (i < 4) {
+            const next = positions[i + 1];
+            swCtx.strokeStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.09)");
+            swCtx.lineWidth = isAct ? 1.6 : 1; swCtx.setLineDash([4, 5]);
+            swCtx.beginPath(); swCtx.moveTo(p.x, p.y); swCtx.lineTo(next.x, next.y); swCtx.stroke();
+            swCtx.setLineDash([]);
+
+            const hp = (swPulse * 0.45 + i * 0.2) % 1;
             swCtx.fillStyle = SQUADS[i].color;
-            swCtx.beginPath();
-            swCtx.arc(cx + (p.x - cx) * pt, cy + (p.y - cy) * pt, 4, 0, Math.PI * 2);
-            swCtx.fill();
+            swCtx.globalAlpha = isAct ? 0.95 : 0.45;
+            swCtx.beginPath(); swCtx.arc(p.x + (next.x - p.x) * hp, p.y + (next.y - p.y) * hp, isAct ? 3.5 : 2.2, 0, Math.PI * 2); swCtx.fill();
+            swCtx.globalAlpha = 1;
+
+            const mx = (p.x + next.x) / 2, my = (p.y + next.y) / 2;
+            swCtx.fillStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.55)" : "rgba(240,249,255,0.5)");
+            swCtx.font = '500 9.5px "JetBrains Mono", monospace';
+            swCtx.textAlign = "center"; swCtx.fillText(SQUADS[i].handoff, mx, my - 4);
+          } else {
+            // 5. SHIP -> RIHAD CENTER APPROVAL LINE
+            const shipPos = positions[4];
+            swCtx.strokeStyle = awaitingYes ? "#e8c170" : (isLight ? "rgba(15,23,42,0.15)" : "rgba(232,193,112,0.28)");
+            swCtx.lineWidth = awaitingYes ? 2.4 : 1.2;
+            swCtx.beginPath(); swCtx.moveTo(shipPos.x, shipPos.y); swCtx.lineTo(cx, cy); swCtx.stroke();
+
+            const mx = (shipPos.x + cx) / 2, my = (shipPos.y + cy) / 2;
+            swCtx.fillStyle = awaitingYes ? "#e8c170" : (isLight ? "rgba(15,23,42,0.6)" : "rgba(232,193,112,0.75)");
+            swCtx.font = '600 9.5px "JetBrains Mono", monospace';
+            swCtx.textAlign = "center"; swCtx.fillText("approval req →", mx, my - 8);
+
+            if (awaitingYes) {
+              gatePacketT = Math.min(0.76, gatePacketT + 0.025);
+              const px = shipPos.x + (cx - shipPos.x) * gatePacketT;
+              const py = shipPos.y + (cy - shipPos.y) * gatePacketT;
+              swCtx.fillStyle = "#e8c170";
+              swCtx.beginPath(); swCtx.arc(px, py, 5.5 + Math.sin(swPulse * 4) * 1.2, 0, Math.PI * 2); swCtx.fill();
+            }
           }
-
-          // Squad -> Next Squad handoff line
-          const next = positions[(i + 1) % positions.length];
-          swCtx.strokeStyle = (i === activeStage) ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.09)");
-          swCtx.lineWidth = (i === activeStage) ? 1.6 : 1;
-          swCtx.setLineDash([4, 5]);
-          swCtx.beginPath(); swCtx.moveTo(p.x, p.y); swCtx.lineTo(next.x, next.y); swCtx.stroke();
-          swCtx.setLineDash([]);
-
-          // Handoff packet dot + label
-          const hp = (swPulse * 0.45 + i * 0.2) % 1;
-          swCtx.fillStyle = SQUADS[i].color;
-          swCtx.globalAlpha = isAct ? 0.95 : 0.45;
-          swCtx.beginPath();
-          swCtx.arc(p.x + (next.x - p.x) * hp, p.y + (next.y - p.y) * hp, isAct ? 3.5 : 2.2, 0, Math.PI * 2);
-          swCtx.fill();
-          swCtx.globalAlpha = 1;
-
-          const mx = (p.x + next.x) / 2, my = (p.y + next.y) / 2;
-          swCtx.fillStyle = isAct ? SQUADS[i].color : (isLight ? "rgba(15,23,42,0.5)" : "rgba(240,249,255,0.45)");
-          swCtx.font = '500 9.5px "JetBrains Mono", monospace';
-          swCtx.textAlign = "center";
-          swCtx.fillText(SQUADS[i].handoff, mx, my - 4);
         });
 
-        // Squad clusters
         positions.forEach((p, i) => {
           const isAct = i === activeStage;
           const rad = isAct ? 42 + Math.sin(swPulse * 2) * 3 : 35;
@@ -1777,9 +1937,10 @@
     const tldrBackdrop = document.getElementById("tldrBackdrop");
 
     const ACTIONS = [
-      { label: "Open System Design Lab (Interactive Walkthroughs)", hint: "lab.html", url: "lab.html", sameTab: true },
+      { label: "Open 5 Real-World System Labs", hint: "lab.html", url: "lab.html", sameTab: true },
       { label: "20-Second Summary (TL;DR)", hint: "Brief", run: () => tldrBackdrop.classList.add("open") },
-      { label: "Toggle Earth Ambient Sound & Jet Flyby", hint: "Audio", run: () => sndBtn.click() },
+      { label: "Play / Pause Live Radio", hint: "Radio", run: () => rPlayBtn.click() },
+      { label: "Open Cockpit & Nearby Flights Panel", hint: "Radar", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); switchRightPane("cockpit"); } },
       { label: "Launch 5-Squad Agent Swarm", hint: "01", href: "#swarm" },
       { label: "How I Think", hint: "02", href: "#about" },
       { label: "Track Record", hint: "03", href: "#experience" },

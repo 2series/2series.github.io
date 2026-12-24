@@ -3,54 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Production Systems Lab — Rihad Variawa</title>
-  <meta name="description" content="Five real-world production systems built by Rihad Variawa: interactive walkthroughs of failures, trade-offs, and fixes." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='32' fill='%2322c55e'%3ESD%3C/text%3E%3C/svg%3E" />
+  <title>Event Router Architecture Lab — Interactive 3D Playground</title>
+  <meta name="description" content="Public educational 3D lab exploring event-driven ingestion, buffering, idempotency, dead-letter queues, double-entry ledgers, and failover." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%235eead4'%3ELAB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root, [data-theme="dark"] {
-      --bg: #0b0d10;
-      --panel: #101318;
-      --stage: #0d1014;
-      --card: #151921;
+      --bg: #070b14;
+      --panel: #0c121f;
+      --stage-bg: #080d18;
+      --card: #121a2b;
       --line: rgba(255, 255, 255, 0.085);
-      --line-strong: rgba(255, 255, 255, 0.16);
-      --ink: #f3f4f6;
-      --text: #b7c0cd;
-      --muted: #707c8e;
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.13);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.13);
+      --line-strong: rgba(255, 255, 255, 0.17);
+      --ink: #f4f1ea;
+      --text: #bcc6d6;
+      --muted: #76849a;
+      --gold: #e0b56c;
+      --gold-soft: rgba(224, 181, 108, 0.13);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.13);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.13);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.13);
-      --blue: #60a5fa;
-      --grid: rgba(255, 255, 255, 0.045);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --purple: #a78bfa;
+      --floor-dot: rgba(255, 255, 255, 0.075);
+      --wire: rgba(226, 232, 240, 0.65);
     }
     [data-theme="light"] {
-      --bg: #f4f5f7;
+      --bg: #f4f2ec;
       --panel: #ffffff;
-      --stage: #f8fafc;
-      --card: #f1f5f9;
+      --stage-bg: #ebe9e2;
+      --card: #f2f0ea;
       --line: rgba(15, 23, 42, 0.1);
       --line-strong: rgba(15, 23, 42, 0.2);
       --ink: #0f172a;
       --text: #334155;
       --muted: #64748b;
-      --green: #15803d;
-      --green-soft: rgba(21, 128, 61, 0.1);
-      --purple: #6d28d9;
-      --purple-soft: rgba(109, 40, 217, 0.09);
+      --gold: #9a6b19;
+      --gold-soft: rgba(154, 107, 25, 0.1);
+      --green: #0f766e;
+      --green-soft: rgba(15, 118, 110, 0.1);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
       --amber: #b45309;
       --amber-soft: rgba(180, 83, 9, 0.1);
-      --red: #b91c1c;
-      --red-soft: rgba(185, 28, 28, 0.09);
-      --blue: #1d4ed8;
-      --grid: rgba(15, 23, 42, 0.06);
+      --red: #be123c;
+      --red-soft: rgba(190, 18, 60, 0.1);
+      --purple: #6d28d9;
+      --floor-dot: rgba(15, 23, 42, 0.1);
+      --wire: rgba(15, 23, 42, 0.52);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,981 +65,721 @@
     button { font-family: inherit; cursor: pointer; }
 
     .topbar {
-      height: 54px; padding: 0 18px;
+      height: 54px; padding: 0 20px;
       border-bottom: 1px solid var(--line); background: var(--panel);
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 60;
     }
-    .tb-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
-    .logo {
-      display: flex; align-items: center; gap: 8px;
-      font-family: "JetBrains Mono", monospace; font-size: 13.5px; font-weight: 700; color: var(--ink);
-      white-space: nowrap;
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
     }
-    .logo span { color: var(--green); }
-    .logo-ico {
-      width: 24px; height: 24px; border-radius: 6px;
-      background: var(--green-soft); border: 1px solid var(--green);
-      display: grid; place-items: center; font-size: 12px; color: var(--green);
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      border: 1px solid var(--green); background: var(--green-soft); color: var(--green); font-size: 11px;
     }
-    .tb-tabs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
-    .tb-tabs::-webkit-scrollbar { display: none; }
-    .tb-tab {
-      border: 1px solid transparent; background: transparent; color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500;
-      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
-    }
-    .tb-tab.active { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
-    .tb-tab:hover { color: var(--ink); }
-
-    .tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand span { color: var(--green); }
+    .tb-mid { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
+    .tb-right { display: flex; align-items: center; gap: 8px; }
     .tb-btn {
       border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 11px;
-      padding: 6px 11px; border-radius: 8px; white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 11px; border-radius: 8px; white-space: nowrap;
     }
-    .tb-btn:hover { border-color: var(--green); color: var(--green); }
-    .tb-icon {
+    .tb-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .tb-ico {
       width: 32px; height: 32px; border-radius: 8px;
-      border: 1px solid var(--green); background: var(--green-soft); color: var(--green);
+      border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold);
       display: grid; place-items: center; font-size: 14px;
     }
 
-    .shell { display: grid; grid-template-columns: 260px 1fr 345px; min-height: calc(100vh - 54px); }
-
-    /* Left Sidebar */
-    .side {
-      border-right: 1px solid var(--line); background: var(--panel);
-      padding: 16px 12px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .side-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0 6px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted);
-    }
-    .side-head strong { color: var(--ink); font-size: 12px; }
-    .folder-title {
-      padding: 6px 8px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      color: var(--muted); display: flex; justify-content: space-between;
-    }
-    .lesson-list { display: grid; gap: 5px; }
-    .lesson-btn {
-      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
-      color: var(--text); font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.35;
-      padding: 9px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px;
-      transition: all 0.15s ease;
-    }
-    .lesson-btn:hover { background: var(--card); color: var(--ink); }
-    .lesson-btn.active { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.55); color: var(--ink); }
-    .l-chk {
-      width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong);
-      display: grid; place-items: center; font-size: 9px; flex-shrink: 0; color: var(--green);
-    }
-    .lesson-btn.done .l-chk { border-color: var(--green); background: var(--green-soft); }
-
-    .side-progress {
-      margin-top: auto; border: 1px solid var(--line); border-radius: 10px;
-      padding: 11px 12px; background: var(--card);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-    }
-    .sp-top { display: flex; justify-content: space-between; margin-bottom: 7px; color: var(--muted); }
-    .sp-top b { color: var(--ink); }
-    .sp-track { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
-    .sp-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.3s ease; }
+    .app { display: grid; grid-template-columns: 1fr 390px; height: calc(100vh - 54px); }
 
     /* Center Stage */
-    .center { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .crumb { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
-    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-    .title-row h1 { font-family: "JetBrains Mono", monospace; font-size: clamp(1.25rem, 2.1vw, 1.75rem); color: var(--ink); letter-spacing: -0.02em; }
-    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .m-pill {
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
-    }
-    .m-pill.amber { border-color: rgba(245, 158, 11, 0.5); color: var(--amber); background: var(--amber-soft); }
-    .m-pill.green { border-color: rgba(34, 197, 94, 0.5); color: var(--green); background: var(--green-soft); }
-    .m-pill.purple { border-color: rgba(167, 139, 250, 0.5); color: var(--purple); background: var(--purple-soft); }
-    .subtitle { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-top: -6px; }
+    .stage-col { display: flex; flex-direction: column; padding: 14px 18px 16px; gap: 12px; min-width: 0; min-height: 0; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .head-row h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.18rem, 2vw, 1.55rem); color: var(--ink); letter-spacing: -0.02em; }
+    .head-row p { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ctrl-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .diagram-box {
-      flex: 1; min-height: 410px; border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background-color: var(--stage);
-      background-image:
-        linear-gradient(30deg, var(--grid) 1px, transparent 1px),
-        linear-gradient(-30deg, var(--grid) 1px, transparent 1px);
-      background-size: 36px 21px;
-      position: relative; display: flex; flex-direction: column; overflow: hidden;
-    }
-
-    .hud-row {
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
-      position: relative; z-index: 4;
-    }
-    .stat-tiles { display: flex; gap: 8px; flex-wrap: wrap; }
-    .st-tile {
-      min-width: 96px; padding: 7px 11px; border-radius: 8px;
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 10px;
       border: 1px solid var(--line-strong); background: var(--panel);
-      font-family: "JetBrains Mono", monospace;
     }
-    .st-tile .sl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .st-tile .sv { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
-    .st-tile .sv.bad { color: var(--red); }
-    .st-tile .sv.good { color: var(--green); }
-    .st-tile .sv.warn { color: var(--amber); }
+    .seg button {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
+      padding: 5px 10px; border-radius: 7px;
+    }
+    .seg button.active { background: var(--card); color: var(--green); }
+    .seg button.fault-on { background: var(--red-soft); color: var(--red); }
 
-    .play-btns { display: flex; gap: 6px; }
+    /* TRUE CSS 3D PERSPECTIVE VIEWPORT */
+    .viewport3d {
+      flex: 1; min-height: 360px; border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(ellipse 65% 60% at 50% 48%, rgba(56, 189, 248, 0.1), transparent 72%),
+        var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: grid; place-items: center;
+      perspective: 1150px;
+    }
+    .hud-label {
+      position: absolute; top: 13px; left: 16px; z-index: 20;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+      background: var(--panel); border: 1px solid var(--line-strong);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .hud-label b { color: var(--gold); }
+    .hud-right {
+      position: absolute; top: 13px; right: 16px; z-index: 20;
+      display: flex; gap: 6px;
+    }
     .p-btn {
       border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 11px; border-radius: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 5px 10px; border-radius: 8px;
     }
-    .p-btn:hover { border-color: var(--green); color: var(--green); }
+    .p-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-    .svg-wrap { flex: 1; display: grid; place-items: center; padding: 0 12px; }
-    #stageSvg { width: 100%; height: 320px; max-width: 760px; overflow: visible; }
+    /* The Actual 3D Rotated Floor Board */
+    .board3d {
+      width: 780px;
+      height: 380px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .floor-plate {
+      position: absolute; inset: 0;
+      border-radius: 24px;
+      background-color: rgba(14, 22, 38, 0.82);
+      background-image:
+        linear-gradient(var(--floor-dot) 1px, transparent 1px),
+        linear-gradient(90deg, var(--floor-dot) 1px, transparent 1px);
+      background-size: 38px 38px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+      transform: translateZ(0px);
+    }
+    [data-theme="light"] .floor-plate {
+      background-color: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.16);
+    }
+
+    .floor-rim {
+      position: absolute; left: 10px; right: 10px; bottom: -14px; height: 14px;
+      background: linear-gradient(180deg, rgba(20, 31, 52, 0.95), rgba(7, 11, 20, 0.98));
+      border-radius: 0 0 18px 18px;
+      border: 1px solid var(--line);
+      transform-origin: top;
+      transform: rotateX(-90deg);
+    }
+    [data-theme="light"] .floor-rim { background: linear-gradient(180deg, #cbd5e1, #94a3b8); }
+
+    /* Wires Layer on Floor */
+    .wire-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform: translateZ(2px);
+      pointer-events: none;
+    }
+
+    /* TRUE 3D ELEVATED ROUNDED COMPONENT BLOCKS */
+    .node-3d {
+      position: absolute;
+      width: 118px; height: 74px;
+      margin-left: -59px; margin-top: -37px;
+      transform-style: preserve-3d;
+      transform: translateZ(26px);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+    }
+    .node-3d:hover { transform: translateZ(40px); }
+    .node-3d.dim { opacity: 0.34; }
+    .node-3d.is-outage .n-face { border-color: var(--red) !important; box-shadow: 0 0 26px rgba(244, 63, 94, 0.55) !important; }
+
+    /* Soft cast shadow on the floor below */
+    .n-shadow {
+      position: absolute; inset: 6px; border-radius: 16px;
+      background: rgba(0, 0, 0, 0.52);
+      filter: blur(10px);
+      transform: translateZ(-24px) translateY(8px);
+      pointer-events: none;
+    }
+    /* Solid rounded 3D extruded plinth walls */
+    .n-depth-1, .n-depth-2 {
+      position: absolute; inset: 0; border-radius: 16px;
+      pointer-events: none;
+    }
+    .n-depth-1 { transform: translateZ(-12px); opacity: 0.92; }
+    .n-depth-2 { transform: translateZ(-20px); opacity: 0.72; }
+
+    /* Lit top rounded face */
+    .n-face {
+      position: absolute; inset: 0; border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      color: #07101d;
+    }
+    .n-ico { font-size: 16px; line-height: 1; margin-bottom: 4px; }
+    .n-title { font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 700; line-height: 1.1; }
+    .n-sub { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 600; opacity: 0.8; margin-top: 2px; }
+
+    /* Floating elevated status badge */
+    .n-badge {
+      position: absolute; left: 50%; top: -24px;
+      transform: translateX(-50%) translateZ(20px);
+      padding: 2px 8px; border-radius: 999px;
+      font-family: "JetBrains Mono", monospace; font-size: 8.8px; font-weight: 700;
+      background: #0c121f; border: 1.2px solid currentColor; white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Color Themes for 3D Blocks */
+    .c-blue .n-face { background: linear-gradient(135deg, #93c5fd, #3b82f6); border-color: #bfdbfe; }
+    .c-blue .n-depth-1, .c-blue .n-depth-2 { background: #1e40af; }
+
+    .c-gold .n-face { background: linear-gradient(135deg, #fde68a, #d9a036); border-color: #fef3c7; }
+    .c-gold .n-depth-1, .c-gold .n-depth-2 { background: #854d0e; }
+
+    .c-green .n-face { background: linear-gradient(135deg, #86efac, #10b981); border-color: #bbf7d0; }
+    .c-green .n-depth-1, .c-green .n-depth-2 { background: #065f46; }
+
+    .c-purple .n-face { background: linear-gradient(135deg, #ddd6fe, #8b5cf6); border-color: #ede9fe; }
+    .c-purple .n-depth-1, .c-purple .n-depth-2 { background: #4c1d95; }
+
+    .c-orange .n-face { background: linear-gradient(135deg, #fed7aa, #f97316); border-color: #ffedd5; }
+    .c-orange .n-depth-1, .c-orange .n-depth-2 { background: #9a3412; }
+
+    .c-red .n-face { background: linear-gradient(135deg, #fecdd3, #f43f5e); border-color: #ffe4e6; }
+    .c-red .n-depth-1, .c-red .n-depth-2 { background: #9f1239; }
+
+    .c-slate .n-face { background: linear-gradient(135deg, #cbd5e1, #64748b); border-color: #e2e8f0; }
+    .c-slate .n-depth-1, .c-slate .n-depth-2 { background: #334155; }
+
+    /* Node Inspector Popover */
+    .inspector {
+      position: absolute; left: 16px; bottom: 44px; z-index: 25;
+      max-width: 340px; border-radius: 14px; padding: 13px 15px;
+      border: 1px solid var(--gold); background: var(--panel);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55); display: none;
+    }
+    .inspector.show { display: block; }
+    .ins-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .ins-head strong { font-family: "Space Grotesk", sans-serif; font-size: 13.5px; color: var(--gold); }
+    .ins-x { border: none; background: transparent; color: var(--muted); font-size: 13px; }
+    .ins-text { font-size: 12.2px; line-height: 1.5; color: var(--ink); }
+    .ins-note { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--sky); }
 
     .legend {
-      padding: 8px 14px 10px; border-top: 1px solid var(--line); background: var(--panel);
-      display: flex; gap: 14px; flex-wrap: wrap;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 18;
+      padding: 8px 16px; border-top: 1px solid var(--line);
+      background: rgba(12, 18, 31, 0.85); backdrop-filter: blur(8px);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace; font-size: 9.8px; color: var(--muted);
     }
-    .lg { display: inline-flex; align-items: center; gap: 6px; }
-    .lg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    [data-theme="light"] .legend { background: rgba(255, 255, 255, 0.9); }
+    .lg-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .lg { display: inline-flex; align-items: center; gap: 5px; }
+    .lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    .stepper { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 16px; }
-    .step-top {
-      display: flex; justify-content: space-between; margin-bottom: 10px;
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
+    /* 7-Stage Progress Bar */
+    .timeline {
+      border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel);
+      padding: 9px 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
     }
-    .step-top strong { color: var(--ink); }
-    .step-nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-    .step-node {
-      border: 1px solid transparent; background: transparent; padding: 6px 4px; border-radius: 8px;
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+    .tl-btn {
+      border: 1px solid transparent; background: transparent; padding: 7px 4px; border-radius: 9px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted);
     }
-    .step-node .circ {
-      width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-strong);
-      display: grid; place-items: center; font-weight: 600; color: var(--muted); background: var(--card);
+    .tl-btn:hover { background: var(--card); color: var(--ink); }
+    .tl-btn .num {
+      width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong);
+      display: grid; place-items: center; font-weight: 700;
     }
-    .step-node.seen .circ { border-color: var(--green); color: var(--green); }
-    .step-node.active { border-color: var(--green); background: var(--green-soft); color: var(--ink); }
-    .step-node.active .circ { border-color: var(--green); background: var(--green); color: #051109; }
+    .tl-btn.seen .num { border-color: var(--green); color: var(--green); }
+    .tl-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--ink); font-weight: 600; }
+    .tl-btn.active .num { border-color: var(--green); background: var(--green); color: #05110d; }
 
-    /* Right Narrative Panel */
-    .right {
-      border-left: 1px solid var(--line); background: var(--panel);
-      padding: 18px 16px; display: flex; flex-direction: column; gap: 13px;
+    /* Right Documentation Rail */
+    .rail { border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .rail-tabs { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .rtab {
+      border: 1px solid var(--line); background: var(--card); color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
+      padding: 8px 10px; border-radius: 9px;
     }
-    .r-top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
-    .kind-pill {
-      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 10px; letter-spacing: 0.06em;
-      border: 1px solid var(--amber); color: var(--amber); background: var(--amber-soft);
+    .rtab.active { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+
+    .rail-scroll { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 13px; }
+    .pane { display: none; flex-direction: column; gap: 13px; }
+    .pane.active { display: flex; }
+
+    .kicker { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+    .k-pill {
+      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 9.5px;
+      border: 1px solid var(--sky); color: var(--sky); background: var(--sky-soft);
     }
-    .kind-pill.problem { border-color: var(--red); color: var(--red); background: var(--red-soft); }
-    .kind-pill.solution { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    .k-pill.bad { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .k-pill.good { border-color: var(--green); color: var(--green); background: var(--green-soft); }
 
-    .right h2 { font-family: "JetBrains Mono", monospace; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
-    .r-body { font-size: 0.88rem; line-height: 1.62; color: var(--text); }
-    .r-body strong { color: var(--ink); }
+    .rail h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.24rem; line-height: 1.22; color: var(--ink); }
+    .r-text { font-size: 0.9rem; line-height: 1.62; color: var(--text); }
+    .r-text strong { color: var(--ink); }
 
-    .callout {
-      border-radius: 10px; padding: 11px 13px; font-family: "JetBrains Mono", monospace;
-      font-size: 10.8px; line-height: 1.55;
+    .doc-box {
+      border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card);
+      padding: 12px 14px; font-size: 0.85rem; line-height: 1.56; color: var(--ink);
     }
-    .callout .ct { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .callout.idea { border: 1px solid rgba(167, 139, 250, 0.45); background: var(--purple-soft); color: var(--ink); }
-    .callout.idea .ct { color: var(--purple); }
-    .callout.warn { border: 1px solid rgba(239, 68, 68, 0.45); background: var(--red-soft); color: var(--ink); }
-    .callout.warn .ct { color: var(--red); }
+    .doc-box .dt {
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.08em; margin-bottom: 5px;
+    }
+    .doc-box.why { border-color: rgba(56, 189, 248, 0.42); background: var(--sky-soft); }
+    .doc-box.why .dt { color: var(--sky); }
+    .doc-box.warn { border-color: rgba(244, 63, 94, 0.42); background: var(--red-soft); }
+    .doc-box.warn .dt { color: var(--red); }
+    .doc-box.trade { border-color: rgba(224, 181, 108, 0.42); background: var(--gold-soft); }
+    .doc-box.trade .dt { color: var(--gold); }
 
-    .changes { font-family: "JetBrains Mono", monospace; font-size: 10.8px; display: grid; gap: 5px; }
-    .ch-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
-    .ch-plus { color: var(--green); }
-    .ch-minus { color: var(--red); }
-    .ch-tilde { color: var(--amber); }
+    .ref-card {
+      border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card);
+      padding: 12px 14px; display: grid; gap: 5px;
+    }
+    .ref-card strong { font-family: "Space Grotesk", sans-serif; font-size: 0.92rem; color: var(--gold); }
+    .ref-card p { font-size: 0.84rem; line-height: 1.52; color: var(--text); }
 
-    .nav-btns { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
-    .nb { padding: 10px 12px; border-radius: 9px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600; }
+    .rail-foot { padding: 12px 18px 14px; border-top: 1px solid var(--line); background: var(--panel); display: grid; gap: 7px; }
+    .nav-btns { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+    .nb { padding: 10px 12px; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; }
     .nb.back { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
     .nb.back:disabled { opacity: 0.35; cursor: not-allowed; }
     .nb.next { border: 1px solid var(--green); background: var(--green-soft); color: var(--green); }
-    .nb.next:hover { background: var(--green); color: #051109; }
-    .kb-hint { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); }
+    .nb.next:hover { background: var(--green); color: #05110d; }
+    .kb { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); }
 
-    .learn-box {
-      border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card);
-      font-family: "JetBrains Mono", monospace; font-size: 10.2px; display: grid; gap: 6px;
-    }
-    .learn-box .lt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
-    .lk { display: flex; gap: 7px; color: var(--muted); }
-    .lk.checked { color: var(--ink); }
-    .lk.checked b { color: var(--green); }
-
-    @media (max-width: 1140px) {
-      .shell { grid-template-columns: 1fr; }
-      .side { border-right: none; border-bottom: 1px solid var(--line); }
-      .right { border-left: none; border-top: 1px solid var(--line); }
-      .step-nodes { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1120px) {
+      .app { grid-template-columns: 1fr; height: auto; }
+      .tb-mid { display: none; }
+      .board3d { transform: scale(0.75) rotateX(18deg) !important; }
+      .rail { border-left: none; border-top: 1px solid var(--line); }
+      .timeline { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="tb-left">
-      <a class="logo" href="index.html"><span class="logo-ico">⚡</span>Production <span>Systems Lab</span></a>
-      <div class="tb-tabs" id="topTabs"></div>
-    </div>
+    <a class="brand" href="index.html"><span class="brand-mark">3D</span>Event Router <span>Lab</span></a>
+    <div class="tb-mid">PUBLIC EDUCATIONAL LAB · AWS KINESIS · REDIS · DYNAMODB</div>
     <div class="tb-right">
       <a class="tb-btn" href="index.html">← Portfolio</a>
-      <button class="tb-icon" id="themeBtn" type="button" title="Toggle Light / Dark">☀</button>
+      <button class="tb-ico" id="themeBtn" type="button" title="Toggle Light / Dark">☀</button>
     </div>
   </header>
 
-  <div class="shell">
-    <aside class="side">
-      <div class="side-head"><strong>5 Real Systems</strong><span>30 steps</span></div>
-      <div>
-        <div class="folder-title"><span>My Actual Builds</span><span id="doneLabel">0/5</span></div>
-        <div class="lesson-list" id="lessonList"></div>
-      </div>
-      <div class="side-progress">
-        <div class="sp-top"><span>PROGRESS</span><b id="progText">1 / 30 steps</b></div>
-        <div class="sp-track"><div class="sp-fill" id="progFill"></div></div>
-      </div>
-    </aside>
-
-    <main class="center">
-      <div class="crumb" id="crumb"></div>
-      <div class="title-row">
-        <h1 id="lessonTitle"></h1>
-        <div class="meta-pills">
-          <span class="m-pill amber" id="pillTime"></span>
-          <span class="m-pill green" id="pillLevel"></span>
-          <span class="m-pill purple" id="pillSteps"></span>
+  <div class="app">
+    <main class="stage-col">
+      <div class="head-row">
+        <div>
+          <h1>Reliable Event-Driven Order Router</h1>
+          <p>Explore how buffering, caching, idempotency, dead-letter queues, double-entry ledgers, and failover fit together.</p>
         </div>
-      </div>
-      <div class="subtitle" id="lessonSub"></div>
-
-      <div class="diagram-box">
-        <div class="hud-row">
-          <div class="stat-tiles" id="statTiles"></div>
-          <div class="play-btns">
-            <button class="p-btn" id="btnReplay" type="button">↻ Replay</button>
-            <button class="p-btn" id="btnPause" type="button">⏸ Pause</button>
+        <div class="ctrl-strip">
+          <div class="seg" role="group" aria-label="Simulation fault mode">
+            <button id="fmNormal" class="active" type="button">Normal</button>
+            <button id="fmRetry" type="button">Duplicate Retry</button>
+            <button id="fmOutage" type="button">Zone Outage</button>
+          </div>
+          <div class="seg" role="group" aria-label="3D view angle">
+            <button id="vFlat" type="button">Flat</button>
+            <button id="vIso" class="active" type="button">3D</button>
+            <button id="vDeep" type="button">Deep 3D</button>
           </div>
         </div>
-        <div class="svg-wrap">
-          <svg id="stageSvg" viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="viewport3d" id="viewport3d">
+        <div class="hud-label" id="hudStatus">MODE: <b>NORMAL FLOW</b> · Click any 3D block to read its docs</div>
+        <div class="hud-right">
+          <button class="p-btn" id="btnReplay" type="button">↻ Replay</button>
+          <button class="p-btn" id="btnPause" type="button">⏸ Pause</button>
         </div>
+
+        <div class="board3d" id="board3d">
+          <div class="floor-plate"></div>
+          <div class="floor-rim"></div>
+          <svg class="wire-svg" id="wireSvg" viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="nodesLayer"></div>
+        </div>
+
+        <div class="inspector" id="inspector">
+          <div class="ins-head"><strong id="insTitle"></strong><button class="ins-x" id="insClose" type="button">✕</button></div>
+          <div class="ins-text" id="insText"></div>
+          <div class="ins-note" id="insNote"></div>
+        </div>
+
         <div class="legend">
-          <span class="lg"><i style="background:#c4b5fd"></i>data / payload</span>
-          <span class="lg"><i style="background:#f59e0b"></i>queue / trade-off</span>
-          <span class="lg"><i style="background:#22c55e"></i>verified / live</span>
-          <span class="lg"><i style="background:#ef4444"></i>broken / blocked</span>
+          <div class="lg-row">
+            <span class="lg"><i style="background:#fb923c"></i>request</span>
+            <span class="lg"><i style="background:#34d399"></i>confirmed / safe</span>
+            <span class="lg"><i style="background:#e0b56c"></i>event stream</span>
+            <span class="lg"><i style="background:#a78bfa"></i>state write</span>
+            <span class="lg"><i style="background:#f43f5e"></i>blocked / failed</span>
+          </div>
+          <span>Drag cursor to tilt 3D board · ← → stage · Space pause</span>
         </div>
       </div>
 
-      <div class="stepper">
-        <div class="step-top"><strong>WALKTHROUGH</strong><span id="stepCount">Step 1 of 6</span></div>
-        <div class="step-nodes" id="stepNodes"></div>
-      </div>
+      <div class="timeline" id="timeline"></div>
     </main>
 
-    <aside class="right">
-      <div class="r-top"><span id="rStepNum">STEP 1 / 6</span><span class="kind-pill" id="kindPill">SETUP</span></div>
-      <h2 id="rTitle"></h2>
-      <div class="r-body" id="rBody"></div>
-      <div id="rCallout"></div>
-      <div class="changes" id="rChanges"></div>
-      <div class="nav-btns">
-        <button class="nb back" id="btnBack" type="button">← Back</button>
-        <button class="nb next" id="btnNext" type="button">Next →</button>
+    <aside class="rail">
+      <div class="rail-tabs">
+        <button class="rtab active" data-tab="guide" type="button">Stage Guide</button>
+        <button class="rtab" data-tab="docs" type="button">Pattern Docs</button>
       </div>
-      <div class="kb-hint">← → step · R replay · Space pause</div>
-      <div class="learn-box">
-        <div class="lt">INTERVIEW TAKEAWAYS</div>
-        <div id="learnList"></div>
+
+      <div class="rail-scroll" id="railScroll">
+        <div class="pane active" id="pane-guide">
+          <div class="kicker"><span id="stNum">STAGE 1 / 7</span><span class="k-pill" id="stKind">BASELINE</span></div>
+          <h2 id="stTitle"></h2>
+          <div class="r-text" id="stDesc"></div>
+          <div class="doc-box why"><div class="dt">WHY ADD THIS LAYER</div><div id="stWhy"></div></div>
+          <div class="doc-box warn"><div class="dt">WHAT BREAKS WITHOUT IT</div><div id="stBreak"></div></div>
+          <div class="doc-box trade"><div class="dt">DESIGN TRADE-OFF</div><div id="stTrade"></div></div>
+        </div>
+
+        <div class="pane" id="pane-docs">
+          <div class="ref-card">
+            <strong>Partitioned Event Streaming (AWS Kinesis)</strong>
+            <p>Incoming events are keyed (for example by account ID) so related updates land on the same shard in strict arrival order while independent accounts scale in parallel.</p>
+          </div>
+          <div class="ref-card">
+            <strong>At-Least-Once Delivery &amp; Idempotency</strong>
+            <p>Distributed networks drop acknowledgments. Clients safely retry when every command carries a unique idempotency key checked atomically (such as a DynamoDB conditional write) before side effects occur.</p>
+          </div>
+          <div class="ref-card">
+            <strong>Redis Buffering &amp; Hot Reads</strong>
+            <p>Keeping hot lookups, short-lived coordination locks, and rate counters in memory removes repetitive pressure from transactional databases.</p>
+          </div>
+          <div class="ref-card">
+            <strong>Dead-Letter Queues (DLQ)</strong>
+            <p>After bounded retries with exponential backoff, malformed events move to a separate queue for inspection and replay instead of blocking valid events behind them.</p>
+          </div>
+          <div class="ref-card">
+            <strong>Append-Only Double-Entry Ledgers</strong>
+            <p>Balances are derived from immutable debit/credit entries rather than overwriting a single mutable balance column—making corrections auditable and reconciliation continuous.</p>
+          </div>
+          <div class="ref-card">
+            <strong>Multi-Zone Failover (Redis Sentinel)</strong>
+            <p>Health probes monitor the active primary node across availability zones and promote a replica automatically when connectivity degrades.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-foot">
+        <div class="nav-btns">
+          <button class="nb back" id="btnBack" type="button">← Back</button>
+          <button class="nb next" id="btnNext" type="button">Next Stage →</button>
+        </div>
+        <div class="kb">← → stage · R replay · Space pause</div>
       </div>
     </aside>
   </div>
 
   <script>
-    const dbCyl = (x, y, label, badge = "", bCol = "#22c55e") => `
-      <g transform="translate(${x},${y})">
-        <ellipse cx="0" cy="24" rx="34" ry="11" fill="#6d5ea8" stroke="#c4b5fd" stroke-width="1.2"/>
-        <rect x="-34" y="-16" width="68" height="40" fill="#7c6bc4"/>
-        <line x1="-34" y1="-16" x2="-34" y2="24" stroke="#c4b5fd" stroke-width="1.2"/>
-        <line x1="34" y1="-16" x2="34" y2="24" stroke="#c4b5fd" stroke-width="1.2"/>
-        <ellipse cx="0" cy="-16" rx="34" ry="11" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
-        <line x1="-18" y1="2" x2="18" y2="2" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
-        <line x1="-18" y1="11" x2="18" y2="11" stroke="#ddd6fe" stroke-width="2" opacity="0.6"/>
-        <rect x="40" y="-4" width="${Math.max(66, label.length * 7.5 + 16)}" height="22" rx="11" fill="#101318" stroke="rgba(255,255,255,0.2)"/>
-        <text x="${48 + Math.max(50, label.length * 7.5) / 2}" y="11" fill="#f3f4f6" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">${label}</text>
-        ${badge ? `<rect x="-56" y="-46" width="${Math.max(92, badge.length * 6.8 + 18)}" height="22" rx="11" fill="#101318" stroke="${bCol}" stroke-width="1.3"/><text x="${-56 + Math.max(92, badge.length * 6.8 + 18)/2}" y="-31" fill="${bCol}" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle">${badge}</text>` : ""}
-      </g>`;
+    const DOCS = {
+      clients:  ["Clients & Producers", "External callers submitting commands or orders over HTTPS.", "Try toggling Duplicate Retry or Zone Outage above to see how the architecture responds."],
+      api:      ["Ingestion API Gateway", "Validates payload shape, checks authentication, assigns correlation IDs, and returns fast acknowledgments.", "Keep request handlers thin so bursts never starve web worker threads."],
+      kinesis:  ["AWS Kinesis Stream", "Durable append-only log split into shards. Partitioning by account ID keeps ordering consistent per account.", "Trade-off: Consumers run asynchronously, so downstream state catches up moments later."],
+      redis:    ["Redis Cache & Locks", "In-memory tier absorbing hot read lookups, short-lived locks, and burst rate limits.", "Note: Treat cached values as rebuildable—never the sole durable source of financial records."],
+      dynamo:   ["DynamoDB Idempotency", "Stores unique request keys using conditional puts so repeated retries return the first outcome without running twice.", "Without this, network timeouts turn harmless retries into duplicate actions."],
+      worker:   ["Consumer Workers", "Pull batches from Kinesis shards, validate business rules, and commit ledger entries.", "Use bounded retries with backoff; route persistent failures to the DLQ."],
+      dlq:      ["Dead-Letter Queue (DLQ)", "Quarantines malformed or repeatedly failing messages so healthy traffic keeps flowing uninterrupted.", "Always add alerting and a safe replay tool so quarantined events aren't forgotten."],
+      ledger:   ["Double-Entry Ledger", "Append-only debit and credit journal. Corrections append offsetting entries instead of deleting history.", "Guarantees full auditability and simplifies continuous reconciliation."],
+      zonea:    ["Primary Zone (AZ-A)", "Handles active traffic under normal conditions while replicating state to Zone B.", "Toggle Zone Outage above to watch routing shift cleanly."],
+      zoneb:    ["Standby Zone (AZ-B)", "Warm secondary node monitored by Sentinel health checks, ready to accept traffic automatically.", "Test failover regularly—untested recovery plans often fail during real incidents."]
+    };
 
-    const appHex = (x, y, line1, line2 = "", col = "#60a5fa") => `
-      <g transform="translate(${x},${y})">
-        <polygon points="0,-34 36,-17 36,19 0,36 -36,19 -36,-17" fill="#3b5e8c" stroke="${col}" stroke-width="1.6"/>
-        <polygon points="0,-34 36,-17 0,0 -36,-17" fill="#60a5fa" opacity="0.35"/>
-        <text x="0" y="${line2 ? -2 : 4}" fill="#f8fafc" font-family="JetBrains Mono" font-size="10.8" font-weight="700" text-anchor="middle">${line1}</text>
-        ${line2 ? `<text x="0" y="13" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" text-anchor="middle">${line2}</text>` : ""}
-      </g>`;
-
-    const pkt = (pathId, color, dur = "2.0s", begin = "0s", r = 4.5) =>
-      `<circle r="${r}" fill="${color}"><animateMotion dur="${dur}" begin="${begin}" repeatCount="indefinite"><mpath href="#${pathId}"/></animateMotion></circle>`;
-
-    const tagBox = (x, y, text, col) => `
-      <g transform="translate(${x},${y})">
-        <rect x="0" y="0" width="${Math.max(84, text.length * 6.7 + 18)}" height="22" rx="11" fill="#101318" stroke="${col}" stroke-width="1.2"/>
-        <text x="${Math.max(84, text.length * 6.7 + 18)/2}" y="14.5" fill="${col}" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle">${text}</text>
-      </g>`;
-
-    const LESSONS = [
-      // SYSTEM 1: SUB-5MS TRADING ENGINE
+    const STAGES = [
       {
-        id: "trading",
-        tab: "1. Sub-5ms Trading Engine",
-        crumb: "System 01 / APAC Prop Trading (Shanghai & Seoul)",
-        title: "Sub-5ms Algorithmic Pricing Engine",
-        sub: "Why standard HTTP loses money in $50M+/day trading—and how we tuned Linux sockets down below 5ms.",
-        time: "5 min",
-        level: "Systems / Low-Latency",
-        learns: [
-          "Why REST polling misses fast order-book moves",
-          "How TCP_NODELAY & epoll eliminate kernel buffering lag",
-          "Normalizing FIX & binary exchange feeds without GC pauses",
-          "Why deterministic circuit breakers stop runaway quote loops"
-        ],
-        steps: [
-          {
-            label: "Slow REST", kind: "PROBLEM", kCls: "problem",
-            title: "What broke: standard HTTP polling took 180ms",
-            body: "At open, exchange prices shift every millisecond. Polling a REST endpoint means waiting on TLS handshakes, TCP slow-start, and kernel buffering—by the time our engine priced a quote, the market had already moved.",
-            callout: { t: "warn", h: "INTERVIEW QUESTION", p: "Why did standard HTTP fail here? Request/response headers + Nagle's algorithm batch small packets and add 40–180ms of dead air." },
-            changes: [["-", "180ms round-trip latency"], ["-", "Stale quotes rejected by exchanges"]],
-            stats: [["LATENCY", "180ms", "bad"], ["DROPPED", "14%", "bad"], ["VOLUME", "$50M+", ""], ["UPTIME", "88%", "bad"]],
-            svg: `
-              <path id="t1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
-              ${pkt("t1","#ef4444","2.8s")}
-              ${appHex(125,165,"Exchange","FIX Feed","#f59e0b")}
-              ${appHex(300,165,"HTTP","TLS+Wait","#ef4444")}
-              ${appHex(475,165,"Pricing","STALE!","#ef4444")}
-              ${tagBox(220,104,"× 180ms handshake overhead","#ef4444")}`
-          },
-          {
-            label: "Kernel Tune", kind: "SOLUTION", kCls: "solution",
-            title: "How we fixed it: TCP_NODELAY + epoll loops",
-            body: "We switched to persistent raw sockets, disabled Nagle’s packet-batching delay with <strong>TCP_NODELAY</strong>, resized socket receive buffers, and drove the engine with non-blocking <strong>epoll</strong> event loops.",
-            callout: { t: "idea", h: "TRADE-OFF WE CHOSE", p: "Turning off Nagle increases packet count slightly in exchange for zero artificial wait—a clear win on low-latency co-located links." },
-            changes: [["+", "TCP_NODELAY disables batch wait"], ["+", "epoll handles live streams cleanly"]],
-            stats: [["LATENCY", "4.1ms", "good"], ["DROPPED", "0.01%", "good"], ["SOCKETS", "epoll", "good"], ["FEED", "99.99%", "good"]],
-            svg: `
-              <path id="t2" d="M 155 165 L 475 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("t2","#22c55e","0.9s")}${pkt("t2","#22c55e","0.9s","0.3s")}${pkt("t2","#22c55e","0.9s","0.6s")}
-              ${appHex(125,165,"Exchange","Live","#22c55e")}
-              ${appHex(315,165,"epoll","NODELAY","#22c55e")}
-              ${appHex(500,165,"Engine","<5ms","#22c55e")}
-              ${tagBox(235,104,"persistent non-blocking socket","#22c55e")}`
-          },
-          {
-            label: "Normalize", kind: "SETUP", kCls: "",
-            title: "Taming multiple exchange protocols",
-            body: "One Asian venue spoke ASCII <strong>FIX</strong>, another sent packed <strong>proprietary binary</strong> frames. Creating heavy objects per tick triggered Python garbage-collection spikes—so we parsed into flat pre-allocated structs.",
-            callout: { t: "idea", h: "WHY IT MATTERED", p: "Avoided unpredictable GC pauses during morning bell spikes when message volume jumps 10×." },
-            changes: [["+", "Unified internal tick struct"], ["+", "Minimal heap allocation per tick"]],
-            stats: [["FEEDS", "FIX + Bin", ""], ["GC PAUSE", "~0ms", "good"], ["LATENCY", "4.2ms", "good"], ["NORM", "unified", "good"]],
-            svg: `
-              <path id="n1" d="M 150 110 L 315 160" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
-              <path id="n2" d="M 150 220 L 315 170" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              <path id="n3" d="M 355 165 L 515 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("n1","#c4b5fd","1.4s")}${pkt("n2","#f59e0b","1.4s","0.3s")}${pkt("n3","#22c55e","1.1s")}
-              ${appHex(120,108,"Venue A","FIX","#c4b5fd")}
-              ${appHex(120,222,"Venue B","Binary","#f59e0b")}
-              ${appHex(335,165,"Parser","Flat","#22c55e")}
-              ${appHex(535,165,"Strategy","Unified","#22c55e")}`
-          },
-          {
-            label: "Spike Crash", kind: "PROBLEM", kCls: "problem",
-            title: "What broke next: cascading quote loops",
-            body: "During sudden geopolitical news spikes, noisy tick bursts caused our pricing engine to emit rapid overlapping cancel/replace orders—threatening to blow risk limits in seconds.",
-            callout: { t: "warn", h: "NEVER IGNORE THIS", p: "Speed without brakes just lets you lose money faster when bad data arrives." },
-            changes: [["-", "Runaway quote burst on volatility"], ["-", "Risk threshold approached in <2s"]],
-            stats: [["RATE", "12,000/s", "bad"], ["LIMIT", "BREACH!", "bad"], ["BRAKES", "OFF", "bad"], ["STATE", "CRITICAL", "bad"]],
-            svg: `
-              <path id="c1" d="M 150 165 L 495 165" stroke="#ef4444" stroke-width="2.4" fill="none"/>
-              ${pkt("c1","#ef4444","0.6s")}${pkt("c1","#ef4444","0.6s","0.2s")}${pkt("c1","#ef4444","0.6s","0.4s")}
-              ${appHex(120,165,"Spike","News!","#ef4444")}
-              ${appHex(310,165,"Engine","LOOP!","#ef4444")}
-              ${appHex(515,165,"Market","EXPOSED","#ef4444")}
-              ${tagBox(245,98,"× runaway quote loop","#ef4444")}`
-          },
-          {
-            label: "Safety Gate", kind: "SOLUTION", kCls: "solution",
-            title: "Deterministic boundary switches saved the desk",
-            body: "We placed an inline <strong>circuit breaker + rate limiter</strong> right before socket write: zero external DB calls, pure in-memory counters that trip instantaneously if quote velocity or spread jumps outside safe bounds.",
-            callout: { t: "idea", h: "DESIGN TRADE-OFF", p: "In-memory safety checks cost microseconds instead of milliseconds—keeping the <5ms budget intact." },
-            changes: [["+", "Inline rate-limit boundary switch"], ["+", "Halts runaway loops in <0.1ms"]],
-            stats: [["CHECK", "0.05ms", "good"], ["LOOP", "BLOCKED", "good"], ["LATENCY", "4.4ms", "good"], ["SAFETY", "LOCKED", "good"]],
-            svg: `
-              <path id="g1" d="M 150 165 L 300 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              <path d="M 355 165 L 495 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
-              ${pkt("g1","#f59e0b","1.1s")}
-              ${appHex(120,165,"Engine","Burst","#f59e0b")}
-              ${appHex(325,165,"Breaker","TRIPPED","#22c55e")}
-              ${appHex(520,165,"Market","SAFE","#22c55e")}
-              ${tagBox(370,114,"halted before exposure","#22c55e")}`
-          },
-          {
-            label: "Outcome", kind: "RECAP", kCls: "solution",
-            title: "Production result: $50M+/day under 5ms",
-            body: "Tuned kernel sockets + flat protocol parsing + inline deterministic circuit breakers delivered <strong>sub-5ms response times</strong> and <strong>99.99% feed availability</strong> across institutional APAC desks.",
-            callout: { t: "idea", h: "WHAT THIS TAUGHT ME", p: "Every millisecond matters—and safety rules must run at the speed of the system they protect." },
-            changes: [["+", "$50M+/day quoting volume"], ["+", "99.99% live feed availability"]],
-            stats: [["SPEED", "<5ms", "good"], ["VOLUME", "$50M+/d", "good"], ["UPTIME", "99.99%", "good"], ["LESSON", "PROVEN", "good"]],
-            svg: `
-              <path id="ok1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("ok1","#22c55e","1.5s")}${pkt("ok1","#c4b5fd","1.5s","0.5s")}${pkt("ok1","#f59e0b","1.5s","1.0s")}
-              ${appHex(115,165,"Feeds","99.99%","#22c55e")}
-              ${appHex(265,165,"epoll","<5ms","#22c55e")}
-              ${appHex(415,165,"Breaker","Armed","#22c55e")}
-              ${appHex(565,165,"Desk","$50M+/d","#22c55e")}`
-          }
-        ]
+        short: "Sync",
+        kind: "BASELINE", kCls: "bad",
+        title: "Starting point: direct request-response",
+        desc: "Every caller connects straight to the API, which waits synchronously for the database to commit before replying.",
+        why: "It is the simplest design to build first when traffic is low and predictable.",
+        brk: "When traffic spikes suddenly, slow database writes tie up API threads. Callers see timeouts and cannot tell whether their request succeeded.",
+        trade: "Simple to read and debug, but tightly couples frontend availability to database latency."
       },
-
-      // SYSTEM 2: 1B-ROW ZERO-DOWNTIME BANK MIGRATION
       {
-        id: "bankdb",
-        tab: "2. 1B-Row Bank Migration",
-        crumb: "System 02 / Tier-1 Banking (Systemiclogic)",
-        title: "Zero-Downtime 1B-Row Database Rescue",
-        sub: "How we migrated a deadlock-prone 1B+ row banking monolith to TimescaleDB with zero downtime.",
-        time: "5 min",
-        level: "Database / Reliability",
-        learns: [
-          "Why monolithic tables lock up past 1B rows",
-          "Why weekend downtime ('Big Bang') wasn't allowed",
-          "How Dual-Write + Shadow Reads verify 100% parity",
-          "How time-chunk partitioning speeds queries 3×"
-        ],
-        steps: [
-          {
-            label: "Deadlocks", kind: "PROBLEM", kCls: "problem",
-            title: "What broke: 1B+ rows in one locked monolith",
-            body: "Every banking audit query had to scan a single massive PostgreSQL table holding over <strong>1 billion transactions</strong>. Heavy reads collided with live payments, causing row locks and deadlocks.",
-            callout: { t: "warn", h: "INTERVIEW QUESTION", p: "Why didn't adding read replicas fix everything? Write contention, bloated B-tree indexes, and vacuum lag still choked primary throughput." },
-            changes: [["-", "Bloated 1B+ row single table"], ["-", "Payment APIs hitting deadlock timeouts"]],
-            stats: [["ROWS", "1B+", ""], ["LOCKS", "SEVERE", "bad"], ["QUERY", "4,800ms", "bad"], ["MTTR", "Slow", "bad"]],
-            svg: `
-              <path id="b1" d="M 155 135 L 365 160" stroke="#ef4444" stroke-width="2" fill="none"/>
-              <path id="b2" d="M 155 205 L 365 172" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              ${pkt("b1","#ef4444","2s")}${pkt("b2","#f59e0b","2.5s")}
-              ${appHex(125,130,"Payments","Writes","#ef4444")}
-              ${appHex(125,210,"Audits","Heavy","#f59e0b")}
-              ${dbCyl(410,164,"Monolith DB","DEADLOCKED!","#ef4444")}`
-          },
-          {
-            label: "No Downtime", kind: "PROBLEM", kCls: "problem",
-            title: "Why we rejected 'Big Bang' migration",
-            body: "Stopping a Tier-1 bank for 6 hours on Sunday night to dump-and-restore 1 billion rows was off the table—and if anything broke at hour 5, rolling back would lose live money.",
-            callout: { t: "idea", h: "CORE CONSTRAINT", p: "We had to change the engine while the plane stayed in mid-air—with an instant kill-switch back to old Postgres." },
-            changes: [["-", "Offline maintenance window rejected"], ["+", "Requirement: incremental zero-downtime"]],
-            stats: [["DOWNTIME", "0s allowed", "warn"], ["RISK", "Tier-1 Bank", "warn"], ["ROLLBACK", "Instant req", ""], ["STRATEGY", "Dual-Write", "good"]],
-            svg: `
-              <path d="M 165 165 L 430 165" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-              ${appHex(135,165,"Traffic","Live 24/7","#22c55e")}
-              ${dbCyl(460,160,"Maintenance","NOT ALLOWED","#ef4444")}
-              ${tagBox(235,112,"× cannot shut down bank","#ef4444")}`
-          },
-          {
-            label: "Dual-Write", kind: "SETUP", kCls: "",
-            title: "Step 1: Dual-write + background backfill",
-            body: "Every new payment wrote synchronously to old Postgres and asynchronously to partitioned <strong>TimescaleDB hypertables</strong>, while a throttled worker backfilled historical rows from 2018–2021 safely.",
-            callout: { t: "idea", h: "WHY THROTTLE BACKFILL?", p: "Uncapped backfill jobs starve production I/O. We throttled chunk copies during off-peak seconds." },
-            changes: [["+", "Live writes mirrored to TimescaleDB"], ["+", "Historical 1B rows copied in slices"]],
-            stats: [["OLD DB", "Primary", ""], ["NEW DB", "Syncing", "warn"], ["DOWNTIME", "0s", "good"], ["I/O LOAD", "Throttled", "good"]],
-            svg: `
-              <path id="dw1" d="M 160 165 L 395 105" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="dw2" d="M 160 170 L 395 225" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
-              ${pkt("dw1","#22c55e","1.4s")}${pkt("dw2","#f59e0b","1.8s","0.3s")}
-              ${appHex(130,165,"API","Dual-Write","#22c55e")}
-              ${dbCyl(425,100,"Old Postgres","live reads","#22c55e")}
-              ${dbCyl(425,225,"TimescaleDB","catching up","#f59e0b")}`
-          },
-          {
-            label: "Hypertables", kind: "SOLUTION", kCls: "solution",
-            title: "Why TimescaleDB became 3× faster",
-            body: "TimescaleDB automatically splits data into small <strong>time chunks</strong>. Asking for <em>“last week's transactions”</em> skips 98% of dead history straight to one tiny hot index that stays in RAM.",
-            callout: { t: "idea", h: "RESULT", p: "Index sizes dropped dramatically—tripling query throughput across 1B+ records without bigger servers." },
-            changes: [["+", "Time-chunk pruning skips dead years"], ["+", "3× query throughput achieved"]],
-            stats: [["THROUGHPUT", "3× FASTER", "good"], ["SCAN", "1 chunk", "good"], ["RAM FIT", "HOT", "good"], ["LOCKS", "GONE", "good"]],
-            svg: `
-              <path id="ht1" d="M 160 165 L 415 225" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("ht1","#22c55e","1.1s")}
-              ${appHex(130,165,"Query","Last 7d","#22c55e")}
-              ${dbCyl(445,88,"2018–2020","SKIPPED","#64748b")}
-              ${dbCyl(445,225,"This Week","3× FASTER!","#22c55e")}
-              ${tagBox(215,100,"× ignores 98% cold chunks","#64748b")}`
-          },
-          {
-            label: "Shadow Read", kind: "SOLUTION", kCls: "solution",
-            title: "Shadow reads proved parity before cutover",
-            body: "Before trusting the new database, the API queried old Postgres for the user while asynchronously firing the same read to TimescaleDB and asserting exact row-by-row parity.",
-            callout: { t: "idea", h: "SAFETY NET", p: "Zero guesswork at cutover: when shadow parity hit 100.000% over 7 days, we flipped traffic cleanly." },
-            changes: [["+", "Automated shadow parity verification"], ["+", "Zero-downtime traffic flip"]],
-            stats: [["PARITY", "100.0%", "good"], ["CUTOVER", "0s drop", "good"], ["ROLLBACK", "1 flag", "good"], ["AUDIT", "PASSED", "good"]],
-            svg: `
-              <path id="sr1" d="M 160 165 L 385 110" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="sr2" d="M 160 170 L 385 225" stroke="#60a5fa" stroke-width="1.8" fill="none"/>
-              ${pkt("sr1","#22c55e","1.3s")}${pkt("sr2","#60a5fa","1.3s","0.2s")}
-              ${appHex(130,165,"Compare","100% Match","#22c55e")}
-              ${dbCyl(415,105,"Old DB","verified","#94a3b8")}
-              ${dbCyl(415,225,"TimescaleDB","PRIMARY ✓","#22c55e")}`
-          },
-          {
-            label: "Resilience", kind: "RECAP", kCls: "solution",
-            title: "Cut MTTR by 55% with circuit breakers + DLQ",
-            body: "Beyond the migration, we added connection pooling, circuit breakers, DLQ replay workers, and statutory RBAC/PII masking—standardizing APIs across <strong>4 engineering squads</strong> via ADRs.",
-            callout: { t: "idea", h: "LONG-TERM IMPACT", p: "Not just a faster database—a resilient platform any squad could operate safely under audit rules." },
-            changes: [["+", "3× throughput across 1B+ rows"], ["+", "55% lower Mean Time to Recovery"]],
-            stats: [["SPEED", "3×", "good"], ["MTTR", "-55%", "good"], ["SQUADS", "4 aligned", "good"], ["AUDIT", "RBAC/PII", "good"]],
-            svg: `
-              <path id="br1" d="M 140 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("br1","#22c55e","1.8s")}${pkt("br1","#c4b5fd","1.8s","0.6s")}
-              ${appHex(115,165,"4 Squads","ADRs","#22c55e")}
-              ${appHex(280,165,"Breaker","Pool+DLQ","#22c55e")}
-              ${dbCyl(445,160,"TimescaleDB","1B+ rows","#22c55e")}`
-          }
-        ]
+        short: "Kinesis",
+        kind: "INGESTION", kCls: "",
+        title: "Add AWS Kinesis to absorb traffic bursts",
+        desc: "The API validates the command, appends it durably to a partitioned <strong>AWS Kinesis</strong> stream, and acknowledges immediately while workers process behind it.",
+        why: "Decouples sudden input spikes from downstream database capacity and preserves per-account order inside shards.",
+        brk: "Without a durable buffer, any traffic spike faster than database write speed drops commands or cascades into timeouts.",
+        trade: "Callers receive acceptance before final processing completes (eventual consistency)."
       },
-
-      // SYSTEM 3: ZERO-LOSS FINTECH EVENT ROUTER
       {
-        id: "fintech",
-        tab: "3. FinTech Event Router",
-        crumb: "System 03 / Digital Asset Brokerage (Malastare / Sino HK)",
-        title: "Zero-Loss Multi-Region Event Router",
-        sub: "Handling 2,000+ RPS spikes across AWS with strict idempotency and double-entry ledger reconciliation.",
-        time: "5 min",
-        level: "Distributed / FinTech",
-        learns: [
-          "Decoupling brittle sync APIs with Kinesis + Redis",
-          "Enforcing strict DynamoDB idempotency on retries",
-          "Surviving regional AWS degradation at 99.95% SLA",
-          "Cutting nightly ledger settlement windows by 60%"
-        ],
-        steps: [
-          {
-            label: "Dropped Req", kind: "PROBLEM", kCls: "problem",
-            title: "What broke: market surges dropped live orders",
-            body: "Synchronous pipelines failed whenever market volatility spiked past 2,000 orders/second—timeouts left customers unsure whether orders executed or vanished.",
-            callout: { t: "warn", h: "THE WORST BUG IN FINTECH", p: "Timeout ambiguity: a customer thinks an order failed, retries, and accidentally executes twice." },
-            changes: [["-", "Timeout spikes under surge"], ["-", "Dropped events & uncertainty"]],
-            stats: [["SURGE", "2,000+ RPS", "bad"], ["LOSS", "dropped", "bad"], ["TIMEOUT", "45% high", "bad"], ["STATE", "FRAGILE", "bad"]],
-            svg: `
-              <path id="ft1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
-              ${pkt("ft1","#ef4444","1.5s")}
-              ${appHex(125,165,"Orders","2k+ RPS","#ef4444")}
-              ${appHex(305,165,"Sync API","TIMED OUT","#ef4444")}
-              ${dbCyl(470,160,"Broker","DROPPED!","#ef4444")}`
-          },
-          {
-            label: "Kinesis Tier", kind: "SOLUTION", kCls: "solution",
-            title: "Decoupled ingestion: AWS Kinesis + Redis",
-            body: "We replaced synchronous chains with an <strong>AWS Kinesis stream + Redis buffering tier</strong>. Orders land durably in partitioned shards first—eliminating message loss at 2,000+ RPS.",
-            callout: { t: "idea", h: "WHY KINESIS SHARDS?", p: "Partitioning by account ID keeps every user's order sequence strictly ordered while scaling horizontally." },
-            changes: [["+", "Durable Kinesis + Redis buffering"], ["+", "Zero dropped messages at 2,000+ RPS"]],
-            stats: [["RPS", "2,000+", "good"], ["LOSS", "0%", "good"], ["ORDER", "per-acct", "good"], ["QUEUE", "buffered", "good"]],
-            svg: `
-              <path id="kn1" d="M 145 165 L 540 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("kn1","#22c55e","1.6s")}${pkt("kn1","#f59e0b","1.6s","0.5s")}
-              ${appHex(115,165,"Orders","2k+ RPS","#22c55e")}
-              ${dbCyl(290,160,"Kinesis","partitioned","#f59e0b")}
-              ${dbCyl(465,160,"Redis","fast cache","#22c55e")}`
-          },
-          {
-            label: "Idempotency", kind: "SOLUTION", kCls: "solution",
-            title: "Stopping duplicate orders with DynamoDB",
-            body: "Mobile & client retries hit the API constantly. Using <strong>conditional writes in DynamoDB + Redis locking</strong>, any duplicate transaction key returns the original receipt—cutting timeouts by <strong>45%</strong>.",
-            callout: { t: "idea", h: "ATOMIC CONDITIONAL PUT", p: "AttributeNotExists(tx_id) turns duplicate race conditions into a deterministic single execution." },
-            changes: [["+", "Strict DynamoDB idempotency keys"], ["+", "45% fewer API timeout errors"]],
-            stats: [["DUPES", "0", "good"], ["TIMEOUTS", "-45%", "good"], ["WRITE", "atomic", "good"], ["LOCK", "Redis", "good"]],
-            svg: `
-              <path id="id1" d="M 145 150 L 300 158" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              <path id="id2" d="M 145 182 L 300 172" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="id3" d="M 340 165 L 495 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("id1","#f59e0b","1.4s")}${pkt("id2","#22c55e","1.4s","0.4s")}${pkt("id3","#22c55e","1.6s")}
-              ${appHex(115,165,"Retry","2× hit","#f59e0b")}
-              ${appHex(320,165,"Idemp","Once!","#22c55e")}
-              ${dbCyl(520,160,"DynamoDB","1× state","#22c55e")}`
-          },
-          {
-            label: "Failover", kind: "SOLUTION", kCls: "solution",
-            title: "Surviving AWS regional degradation (99.95%)",
-            body: "When cross-regional network jitter hit one AWS zone, <strong>Redis Sentinel clusters</strong> and automated multi-region failover shifted live routing without breaking open sessions.",
-            callout: { t: "idea", h: "AUTOMATIC NOT MANUAL", p: "Health checks trigger failover automatically—no waiting for an engineer to SSH in during a spike." },
-            changes: [["+", "Multi-region automated failover"], ["+", "Redis Sentinel high availability"]],
-            stats: [["UPTIME", "99.95%", "good"], ["FAILOVER", "Auto", "good"], ["SENTINEL", "Armed", "good"], ["REGIONS", "Multi-AZ", "good"]],
-            svg: `
-              <path d="M 145 155 L 360 102" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
-              <path id="fl1" d="M 145 170 L 360 220" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("fl1","#22c55e","1.3s")}
-              ${appHex(115,165,"Router","Auto","#22c55e")}
-              ${dbCyl(395,98,"Zone A","DEGRADED","#ef4444")}
-              ${dbCyl(395,222,"Zone B","ACTIVE ✓","#22c55e")}`
-          },
-          {
-            label: "Reconcile", kind: "SOLUTION", kCls: "solution",
-            title: "Double-entry ledger cut settlement by 60%",
-            body: "End-of-day reconciliation used to take hours in giant batches. Moving to <strong>async double-entry verification workers</strong> kept accounts continuously balanced—shrinking settlement windows by <strong>60%</strong>.",
-            callout: { t: "idea", h: "ACCOUNTING + ENGINEERING", p: "Every debit matches a credit continuously—discrepancies surface in seconds instead of midnight." },
-            changes: [["+", "Async double-entry verification"], ["+", "60% shorter settlement batch"]],
-            stats: [["BATCH", "-60% time", "good"], ["LEDGER", "Balanced", "good"], ["MODE", "Async", "good"], ["UI", "React+TS", "good"]],
-            svg: `
-              <path id="rg1" d="M 155 165 L 495 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("rg1","#c4b5fd","1.6s")}${pkt("rg1","#22c55e","1.6s","0.5s")}
-              ${appHex(125,165,"Workers","Verify","#22c55e")}
-              ${dbCyl(315,160,"Double-Entry","D=C ✓","#22c55e")}
-              ${appHex(520,165,"Ops UI","Sub-sec","#60a5fa")}`
-          },
-          {
-            label: "Outcome", kind: "RECAP", kCls: "solution",
-            title: "Result: Zero lost orders, 99.95% uptime",
-            body: "Combining Kinesis streaming, Redis caching, DynamoDB idempotency, multi-region failover, and React/TypeScript live ops visibility scaled transaction routing cleanly for 6 years.",
-            callout: { t: "idea", h: "KEY PRINCIPLE", p: "Never trust synchronous paths with money—buffer, verify idempotently, reconcile asynchronously." },
-            changes: [["+", "Zero message loss at 2,000+ RPS"], ["+", "60% faster settlement · 99.95% SLA"]],
-            stats: [["RPS", "2,000+", "good"], ["LOSS", "0%", "good"], ["TIMEOUT", "-45%", "good"], ["SLA", "99.95%", "good"]],
-            svg: `
-              <path id="fok" d="M 125 165 L 575 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("fok","#22c55e","2s")}${pkt("fok","#f59e0b","2s","0.7s")}${pkt("fok","#c4b5fd","2s","1.3s")}
-              ${appHex(105,165,"Ingest","Kinesis","#22c55e")}
-              ${appHex(255,165,"State","DynamoDB","#22c55e")}
-              ${appHex(405,165,"Failover","99.95%","#22c55e")}
-              ${appHex(560,165,"Ledger","-60%","#22c55e")}`
-          }
-        ]
+        short: "Redis",
+        kind: "BUFFERING", kCls: "",
+        title: "Layer Redis for hot reads & fast coordination",
+        desc: "Adding <strong>Redis</strong> beside the API serves repeated status lookups, rate-limit counters, and short-lived locks straight from memory.",
+        why: "Shields the primary store from read amplification and gives workers a fast coordination layer.",
+        brk: "Without caching, frequent status polling multiplies load on transactional storage during busy moments.",
+        trade: "Adds cache invalidation rules and memory sizing—always pair keys with explicit TTL expiration."
       },
-
-      // SYSTEM 4: SUB-5MS ASYNC ML INFERENCE & DEVSECOPS
       {
-        id: "mlops",
-        tab: "4. Async ML & Zero-Trust CI",
-        crumb: "System 04 / Open Source Flagships (2series)",
-        title: "Sub-5ms ML Gateway & Zero-Trust Pipeline",
-        sub: "Keeping heavy ML models from freezing web APIs while blocking leaked secrets & schema drift in CI.",
-        time: "5 min",
-        level: "MLOps / Security",
-        learns: [
-          "Why synchronous ML endpoints fail under concurrency",
-          "HTTP 202 UUID tokenization + Redis TTL auto-cleanup",
-          "Why static .env secrets in Git are a ticking bomb",
-          "Blocking pull requests on schema drift via Great Expectations"
-        ],
-        steps: [
-          {
-            label: "API Freeze", kind: "PROBLEM", kCls: "problem",
-            title: "What broke: ML predictions froze the API",
-            body: "Running heavy model inference inside a web request ties up Python workers for 500–2,000ms. Just 30 concurrent users exhaust the worker pool and freeze the whole website.",
-            callout: { t: "warn", h: "WORKER STARVATION", p: "Web servers are built for millisecond routing—never CPU/GPU-heavy matrix math." },
-            changes: [["-", "Web workers blocked on model math"], ["-", "Cascading 504 timeouts"]],
-            stats: [["API", "1,400ms", "bad"], ["WORKERS", "STARVED", "bad"], ["RAM", "LEAKING", "bad"], ["STATE", "FROZEN", "bad"]],
-            svg: `
-              <path id="ml1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
-              ${pkt("ml1","#ef4444","2.4s")}
-              ${appHex(125,165,"Clients","30+ reqs","#ef4444")}
-              ${appHex(305,165,"FastAPI","BLOCKED","#ef4444")}
-              ${dbCyl(470,160,"Model","1.4s/req","#ef4444")}`
-          },
-          {
-            label: "HTTP 202", kind: "SOLUTION", kCls: "solution",
-            title: "Instant ticket pattern (<5ms gateway)",
-            body: "The gateway validates inputs, mints a <strong>UUID task_id</strong>, pushes the job to background workers, and immediately returns <strong>HTTP 202 Accepted</strong> in <strong>under 5ms</strong>.",
-            callout: { t: "idea", h: "CLEAN SEPARATION", p: "The client gets an instant receipt; heavy GPU/CPU inference scales independently in workers." },
-            changes: [["+", "API returns UUID in <5ms"], ["+", "Zero web worker starvation"]],
-            stats: [["API ACK", "<5ms", "good"], ["STATUS", "HTTP 202", "good"], ["WORKERS", "Decoupled", "good"], ["CONCUR", "HIGH", "good"]],
-            svg: `
-              <path id="ml2" d="M 145 155 L 300 155" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="ml3" d="M 335 165 L 515 215" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              ${pkt("ml2","#22c55e","0.9s")}${pkt("ml3","#f59e0b","1.7s","0.2s")}
-              ${appHex(115,160,"Client","<5ms!","#22c55e")}
-              ${appHex(315,160,"202 API","UUID","#22c55e")}
-              ${appHex(535,215,"Worker","Compute","#f59e0b")}`
-          },
-          {
-            label: "Redis TTL", kind: "SOLUTION", kCls: "solution",
-            title: "Stateless polling + automatic RAM cleanup",
-            body: "Workers write predictions to <code>result:&lt;task_id&gt;</code> in Redis with an automatic 10-minute expiration (<code>ex=600</code>). Any web server node can answer <code>GET /result/&lt;task_id&gt;</code> without leaking RAM.",
-            callout: { t: "idea", h: "TRADE-OFF: POLLING VS SOCKETS", p: "Stateless Redis polling eliminates sticky-session complexity across load-balanced nodes—with built-in TTL cleanup." },
-            changes: [["+", "Redis TTL (ex=600) stops RAM leaks"], ["+", "Any node serves GET /result/<id>"]],
-            stats: [["TTL", "600s auto", "good"], ["RAM LEAK", "0", "good"], ["STATE", "Stateless", "good"], ["POLL", "2ms", "good"]],
-            svg: `
-              <path id="rd1" d="M 150 140 L 325 160" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="rd2" d="M 505 210 L 360 170" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              ${pkt("rd1","#22c55e","1.3s")}${pkt("rd2","#f59e0b","1.5s")}
-              ${appHex(120,135,"GET","/result/id","#22c55e")}
-              ${dbCyl(340,164,"Redis","ex=600 TTL","#22c55e")}
-              ${appHex(530,210,"Worker","Writes","#f59e0b")}`
-          },
-          {
-            label: "Vault Secrets", kind: "SOLUTION", kCls: "solution",
-            title: "Killing .env files with HashiCorp Vault",
-            body: "Hardcoded keys in Git repos get scraped in minutes. In our DevSecOps pipeline, secrets never live on disk—CI pulls ephemeral credentials live at runtime from <strong>HashiCorp Vault (KV v2)</strong>.",
-            callout: { t: "warn", h: "SECURITY FIRST", p: "No plaintext API keys in repo history, Docker layers, or build logs." },
-            changes: [["+", "Zero static .env credentials"], ["+", "Runtime Vault KV v2 injection"]],
-            stats: [["SECRETS", "Runtime", "good"], ["GIT LEAKS", "0", "good"], ["VAULT", "KV v2", "good"], ["STAGE", "1 of 3", "good"]],
-            svg: `
-              <path id="vt1" d="M 155 165 L 330 165" stroke="#e8c170" stroke-width="2" fill="none"/>
-              <path id="vt2" d="M 370 165 L 525 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              ${pkt("vt1","#e8c170","1.4s")}${pkt("vt2","#22c55e","1.4s","0.3s")}
-              ${dbCyl(125,160,"Vault KV v2","Encrypted","#e8c170")}
-              ${appHex(350,165,"CI Runner","Injected","#22c55e")}
-              ${tagBox(505,152,"0 .env files","#22c55e")}`
-          },
-          {
-            label: "Data Gate", kind: "SOLUTION", kCls: "solution",
-            title: "Blocking bad data before models break prod",
-            body: "Silent schema drift ruins models quietly. Our CI pipeline runs a non-swallowing <strong>Great Expectations gate</strong> that automatically blocks Pull Requests if types, nulls, or column ranges drift.",
-            callout: { t: "idea", h: "FAIL LOUD IN CI", p: "A broken PR blocked in 30 seconds is 100× cheaper than debugging poisoned predictions next week." },
-            changes: [["+", "Non-swallowing PR schema gate"], ["+", "Bad data halted pre-merge"]],
-            stats: [["GATE", "BLOCKING", "good"], ["DRIFT", "CAUGHT", "good"], ["STAGE", "2 of 3", "good"], ["CI", "STRICT", "good"]],
-            svg: `
-              <path id="ge1" d="M 150 165 L 320 165" stroke="#f59e0b" stroke-width="2" fill="none"/>
-              <path d="M 370 165 L 520 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
-              ${pkt("ge1","#f59e0b","1.5s")}
-              ${appHex(120,165,"PR","Bad Data","#f59e0b")}
-              ${appHex(345,165,"GE Gate","BLOCKED!","#ef4444")}
-              ${dbCyl(545,160,"Prod","PROTECTED","#22c55e")}`
-          },
-          {
-            label: "Promote S3", kind: "RECAP", kCls: "solution",
-            title: "Stage 3: Auditable MLflow + SeaweedFS (S3)",
-            body: "Only builds passing Vault + Great Expectations promote to <strong>MLflow</strong> (backed by PostgreSQL + SeaweedFS S3), automatically tagging the winning artifact with <code>@production</code>.",
-            callout: { t: "idea", h: "OPEN SOURCE RECEIPTS", p: "Both repos are live on github.com/2series so engineers can inspect the exact implementation." },
-            changes: [["+", "Full lineage: Git → Data → @production"], ["+", "<5ms async gateway ready"]],
-            stats: [["GATEWAY", "<5ms", "good"], ["SECRETS", "Vault", "good"], ["REGISTRY", "MLflow+S3", "good"], ["ALIAS", "@prod", "good"]],
-            svg: `
-              <path id="mp1" d="M 135 165 L 545 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("mp1","#e8c170","2.2s")}${pkt("mp1","#22c55e","2.2s","0.7s")}${pkt("mp1","#60a5fa","2.2s","1.4s")}
-              ${dbCyl(115,160,"Vault","Stage 1","#e8c170")}
-              ${appHex(280,165,"GE Gate","Stage 2","#22c55e")}
-              ${dbCyl(445,160,"MLflow+S3","@prod","#22c55e")}`
-          }
-        ]
+        short: "Idempotency",
+        kind: "SAFETY", kCls: "good",
+        title: "Prevent duplicate execution with DynamoDB",
+        desc: "Every incoming command carries a unique request ID. Workers check <strong>DynamoDB</strong> conditional writes before committing so retries execute exactly once.",
+        why: "Networks drop responses. With at-least-once streaming, duplicate delivery is normal and must be harmless.",
+        brk: "Try <strong>Duplicate Retry</strong> above: without an idempotency gate, a retried request executes a second time.",
+        trade: "Adds one fast key lookup per command and requires a retention policy (TTL) for old request keys."
       },
-
-      // SYSTEM 5: SAFE ENTERPRISE AI AGENT SWARM & TELEMETRY
       {
-        id: "agentops",
-        tab: "5. Safe AI Agents & OTel",
-        crumb: "System 05 / Applied Systems Lab (2023 — Present)",
-        title: "Deterministic Agent Runtimes & Telemetry",
-        sub: "Stopping LLM hallucinations, token burn, and blind failures with LangGraph, MCP, Pydantic, and OpenTelemetry.",
-        time: "5 min",
-        level: "Principal / AI Infra",
-        learns: [
-          "Why unvalidated AI tool calls fail silently",
-          "Enforcing Pydantic I/O contracts across MCP servers",
-          "Cutting inference spend 28% with hybrid retrieval",
-          "Full-stack observability: Logs, Metrics & Traces"
-        ],
-        steps: [
-          {
-            label: "Blind Agents", kind: "PROBLEM", kCls: "problem",
-            title: "What broke: rogue agents & exploding token bills",
-            body: "Giving an LLM direct tools without strict checks leads to hallucinated parameters, infinite retry loops, silent failures, and runaway token bills—while nobody can trace what went wrong.",
-            callout: { t: "warn", h: "REALITY CHECK", p: "Prompting 'please return valid JSON' is a wish, not an engineering guarantee." },
-            changes: [["-", "Unhandled tool-call crashes"], ["-", "Unmonitored token spend"]],
-            stats: [["DRIFT", "HIGH", "bad"], ["COST", "SPIKING", "bad"], ["TRACES", "NONE", "bad"], ["STATE", "UNSAFE", "bad"]],
-            svg: `
-              <path id="ag1" d="M 155 165 L 430 165" stroke="#ef4444" stroke-width="2" fill="none"/>
-              ${pkt("ag1","#ef4444","1.3s")}${pkt("ag1","#f59e0b","1.3s","0.5s")}
-              ${appHex(125,165,"LLM","Hallucinating","#ef4444")}
-              ${appHex(305,165,"No Gate","Blind!","#ef4444")}
-              ${dbCyl(470,160,"Prod API","CRASHED","#ef4444")}`
-          },
-          {
-            label: "Pydantic Gate", kind: "SOLUTION", kCls: "solution",
-            title: "Strict Pydantic contracts on every MCP tool",
-            body: "Every custom <strong>Model Context Protocol (MCP)</strong> tool call passes a strict <strong>Pydantic schema</strong>. Wrong types, missing idempotency keys, or sneaky inputs are stopped cleanly (`422`) before execution.",
-            callout: { t: "idea", h: "DETERMINISTIC BOUNDARY", p: "The LLM is probabilistic; the tool boundary around it must be 100% deterministic." },
-            changes: [["+", "Zero unhandled tool-call crashes"], ["+", "Bad payloads caught at boundary"]],
-            stats: [["SCHEMA", "STRICT", "good"], ["CRASHES", "0", "good"], ["LATENCY", "0.4ms", "good"], ["MCP", "VALIDATED", "good"]],
-            svg: `
-              <path id="pg1" d="M 150 155 L 300 162" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              <path d="M 355 165 L 505 165" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
-              ${pkt("pg1","#f59e0b","1.3s")}
-              ${appHex(120,155,"LLM","Bad JSON","#f59e0b")}
-              ${appHex(325,165,"Pydantic","422 STOP","#ef4444")}
-              ${dbCyl(535,160,"MCP Tool","UNTOUCHED","#22c55e")}`
-          },
-          {
-            label: "Hybrid RAG", kind: "SOLUTION", kCls: "solution",
-            title: "Cutting compute burn 28% with hybrid search",
-            body: "Stuffing huge unranked context into prompts wastes money and hurts accuracy. Combining <strong>pgvector + Pinecone hybrid retrieval</strong> fetched only exact relevant chunks—cutting inference compute overhead by <strong>28%</strong>.",
-            callout: { t: "idea", h: "WHY HYBRID RETRIEVAL?", p: "Dense vectors capture meaning; keyword/BM25 catches exact IDs, codes, and error strings." },
-            changes: [["+", "pgvector + Pinecone hybrid layer"], ["+", "28% lower inference compute cost"]],
-            stats: [["COST", "-28%", "good"], ["CONTEXT", "Targeted", "good"], ["VECTORS", "pgvector", "good"], ["LATENCY", "Low", "good"]],
-            svg: `
-              <path id="hr1" d="M 155 165 L 315 165" stroke="#22c55e" stroke-width="2" fill="none"/>
-              <path id="hr2" d="M 355 165 L 515 165" stroke="#c4b5fd" stroke-width="2" fill="none"/>
-              ${pkt("hr1","#22c55e","1.4s")}${pkt("hr2","#c4b5fd","1.4s","0.4s")}
-              ${appHex(125,165,"Query","Context","#22c55e")}
-              ${dbCyl(335,160,"Hybrid RAG","Top-K","#22c55e")}
-              ${appHex(535,165,"LLM","-28% burn","#22c55e")}`
-          },
-          {
-            label: "5-Squad Flow", kind: "SETUP", kCls: "",
-            title: "Human-in-the-loop checkpoints",
-            body: "Using <strong>LangGraph state machines</strong>, agents run in scoped squads (Plan → Build on branch → Test → Fresh Review) and pause cleanly at human-in-the-loop checkpoints before mutating production.",
-            callout: { t: "idea", h: "GOVERNANCE AT SCALE", p: "Fast autonomous execution with human sign-off right before anything touches customers." },
-            changes: [["+", "LangGraph stateful checkpoints"], ["+", "Human approval gate on prod writes"]],
-            stats: [["ENGINE", "LangGraph", "good"], ["BRANCH", "Isolated", "good"], ["CHECKPT", "Stateful", "good"], ["GATE", "Human YES", "warn"]],
-            svg: `
-              <path id="lg1" d="M 110 165 L 560 165" stroke="#60a5fa" stroke-width="2" fill="none"/>
-              ${pkt("lg1","#a78bfa","2.5s")}${pkt("lg1","#22c55e","2.5s","0.8s")}${pkt("lg1","#f59e0b","2.5s","1.6s")}
-              ${tagBox(75,154,"PLAN","#a78bfa")}
-              ${tagBox(185,154,"BUILD","#f59e0b")}
-              ${tagBox(295,154,"TEST","#22c55e")}
-              ${tagBox(405,154,"REVIEW","#60a5fa")}
-              ${tagBox(515,154,"HUMAN YES","#e8c170")}`
-          },
-          {
-            label: "Observability", kind: "SOLUTION", kCls: "solution",
-            title: "Logs, metrics & traces across every span",
-            body: "We instrumented <strong>OpenTelemetry + Datadog</strong> end-to-end—capturing span latencies, token spend per user, retrieval precision, and safety flags across live <strong>2 TB/hr</strong> telemetry pipelines.",
-            callout: { t: "idea", h: "THREE PILLARS", p: "Metrics tell you *something* slowed down; Traces show *which span*; Logs explain *why*." },
-            changes: [["+", "End-to-end OTel distributed traces"], ["+", "Real-time token & latency budgets"]],
-            stats: [["TELEMETRY", "2 TB/hr", "good"], ["TRACING", "OTel+DD", "good"], ["TOKENS", "Metered", "good"], ["TEST COV", "90%", "good"]],
-            svg: `
-              <path id="ot1" d="M 150 165 L 320 110" stroke="#22c55e" stroke-width="1.8" fill="none"/>
-              <path id="ot2" d="M 150 165 L 320 165" stroke="#60a5fa" stroke-width="1.8" fill="none"/>
-              <path id="ot3" d="M 150 165 L 320 220" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
-              ${pkt("ot1","#22c55e","1.5s")}${pkt("ot2","#60a5fa","1.5s","0.3s")}${pkt("ot3","#f59e0b","1.5s","0.6s")}
-              ${appHex(120,165,"Runtime","OTel","#22c55e")}
-              ${tagBox(325,98,"Metrics · p99 / tokens","#22c55e")}
-              ${tagBox(325,154,"Traces · span waterfall","#60a5fa")}
-              ${tagBox(325,210,"Logs · structured events","#f59e0b")}`
-          },
-          {
-            label: "Outcome", kind: "RECAP", kCls: "solution",
-            title: "Production result: fast, bounded, observable",
-            body: "2M+ daily requests, 2 TB/hr telemetry at sub-15ms DB writes, 28% lower AI compute cost, and hardened Docker containers 45% smaller on Kubernetes (EKS/AKS).",
-            callout: { t: "idea", h: "THE FULL PICTURE", p: "AI gets to move fast because deterministic contracts, queues, and telemetry guard every edge." },
-            changes: [["+", "2M+ daily requests · 90% coverage"], ["+", "-28% compute burn · -45% image size"]],
-            stats: [["REQS", "2M+/day", "good"], ["DB p99", "<15ms", "good"], ["COMPUTE", "-28%", "good"], ["PROD", "SAFE", "good"]],
-            svg: `
-              <path id="ao1" d="M 135 165 L 555 165" stroke="#22c55e" stroke-width="2.2" fill="none"/>
-              ${pkt("ao1","#22c55e","1.8s")}${pkt("ao1","#c4b5fd","1.8s","0.6s")}${pkt("ao1","#60a5fa","1.8s","1.2s")}
-              ${appHex(115,165,"FastAPI","2M+/d","#22c55e")}
-              ${appHex(265,165,"Pydantic","Strict","#22c55e")}
-              ${dbCyl(415,160,"Hybrid RAG","-28%","#22c55e")}
-              ${appHex(560,165,"OTel+K8s","90% cov","#22c55e")}`
-          }
-        ]
+        short: "DLQ",
+        kind: "RESILIENCE", kCls: "good",
+        title: "Isolate poison messages with a Dead-Letter Queue",
+        desc: "If a single corrupted event fails after bounded retries, the worker moves it into a <strong>DLQ</strong> for inspection instead of retrying it forever.",
+        why: "Stops one bad payload from stalling an entire shard and blocking healthy users behind it.",
+        brk: "Without a DLQ, poison messages loop infinitely, stall consumer lag, and eventually risk losing data past stream retention.",
+        trade: "Requires monitoring alerts on DLQ depth and an intentional replay workflow once fixed."
+      },
+      {
+        short: "Ledger",
+        kind: "CORRECTNESS", kCls: "good",
+        title: "Record state in an append-only double-entry ledger",
+        desc: "Instead of overwriting a balance column, workers append balanced debit and credit entries to an immutable <strong>double-entry ledger</strong>.",
+        why: "Every change is traceable, auditable, and reconcilable continuously instead of hunting bugs in giant nightly batches.",
+        brk: "Mutable balance overwrites erase history—making concurrency bugs and partial failures hard to prove or fix.",
+        trade: "Uses more storage and requires materialized summaries for instant balance reads."
+      },
+      {
+        short: "Failover",
+        kind: "AVAILABILITY", kCls: "good",
+        title: "Survive zone failures with multi-AZ failover",
+        desc: "<strong>Zone A</strong> and <strong>Zone B</strong> replicate state with automated health checks (Redis Sentinel + multi-AZ routing) so traffic shifts smoothly on degradation.",
+        why: "Individual cloud zones experience outages and network jitter; automated failover removes slow manual intervention.",
+        brk: "Try <strong>Zone Outage</strong> above: a single-zone setup stays down until operators rebuild or repoint traffic by hand.",
+        trade: "Higher cloud cost and strict requirements for testing split-brain protection and failover drills."
       }
     ];
 
-    let lessonIdx = 0, stepIdx = 0, paused = false;
-    const seen = new Set(["trading:0"]);
+    let stageIdx = 0, fault = "normal", paused = false, tiltBase = 24, hoverRx = 0, hoverRy = 0;
+    const seen = new Set([0]);
+    const board = document.getElementById("board3d");
+    const viewport = document.getElementById("viewport3d");
 
-    const renderAll = () => {
-      const L = LESSONS[lessonIdx];
-      const S = L.steps[stepIdx];
-      seen.add(`${L.id}:${stepIdx}`);
-
-      document.getElementById("topTabs").innerHTML = LESSONS.map((x, i) =>
-        `<button class="tb-tab ${i === lessonIdx ? "active" : ""}" onclick="goLesson(${i})">${x.tab}</button>`
-      ).join("");
-
-      const doneLessons = LESSONS.filter((x) => x.steps.every((_, si) => seen.has(`${x.id}:${si}`))).length;
-      document.getElementById("doneLabel").textContent = `${doneLessons}/${LESSONS.length}`;
-      document.getElementById("lessonList").innerHTML = LESSONS.map((x, i) => {
-        const isDone = x.steps.every((_, si) => seen.has(`${x.id}:${si}`));
-        return `<button class="lesson-btn ${i === lessonIdx ? "active" : ""} ${isDone ? "done" : ""}" onclick="goLesson(${i})"><span class="l-chk">${isDone ? "✓" : ""}</span><span>${x.tab}</span></button>`;
-      }).join("");
-
-      const totalSteps = LESSONS.reduce((n, x) => n + x.steps.length, 0);
-      document.getElementById("progText").textContent = `${seen.size} / ${totalSteps} steps`;
-      document.getElementById("progFill").style.width = `${Math.round((seen.size / totalSteps) * 100)}%`;
-
-      document.getElementById("crumb").textContent = L.crumb;
-      document.getElementById("lessonTitle").textContent = L.title;
-      document.getElementById("lessonSub").textContent = L.sub;
-      document.getElementById("pillTime").textContent = `⏱ ${L.time}`;
-      document.getElementById("pillLevel").textContent = L.level;
-      document.getElementById("pillSteps").textContent = `${L.steps.length} steps`;
-
-      document.getElementById("statTiles").innerHTML = S.stats.map(([k, v, cls]) =>
-        `<div class="st-tile"><div class="sl">${k}</div><div class="sv ${cls}">${v}</div></div>`
-      ).join("");
-
-      const svg = document.getElementById("stageSvg");
-      svg.innerHTML = S.svg;
-      if (paused && svg.pauseAnimations) svg.pauseAnimations();
-
-      document.getElementById("stepCount").textContent = `Step ${stepIdx + 1} of ${L.steps.length}`;
-      document.getElementById("stepNodes").innerHTML = L.steps.map((st, i) =>
-        `<button class="step-node ${i === stepIdx ? "active" : ""} ${seen.has(`${L.id}:${i}`) ? "seen" : ""}" onclick="goStep(${i})"><span class="circ">${i + 1}</span><span>${st.label}</span></button>`
-      ).join("");
-
-      document.getElementById("rStepNum").textContent = `STEP ${stepIdx + 1} / ${L.steps.length}`;
-      const kp = document.getElementById("kindPill");
-      kp.textContent = S.kind; kp.className = "kind-pill" + (S.kCls ? " " + S.kCls : "");
-      document.getElementById("rTitle").textContent = S.title;
-      document.getElementById("rBody").innerHTML = S.body;
-      document.getElementById("rCallout").innerHTML = S.callout
-        ? `<div class="callout ${S.callout.t}"><div class="ct">${S.callout.h}</div><div>${S.callout.p}</div></div>`
-        : "";
-      document.getElementById("rChanges").innerHTML = S.changes.length
-        ? `<div class="ch-title">WHAT CHANGED</div>` + S.changes.map(([sym, txt]) =>
-            `<div class="${sym === "+" ? "ch-plus" : sym === "-" ? "ch-minus" : "ch-tilde"}">${sym} ${txt}</div>`
-          ).join("")
-        : "";
-
-      const back = document.getElementById("btnBack");
-      const next = document.getElementById("btnNext");
-      back.disabled = stepIdx === 0 && lessonIdx === 0;
-      if (stepIdx < L.steps.length - 1) next.textContent = `Next: ${L.steps[stepIdx + 1].label} →`;
-      else if (lessonIdx < LESSONS.length - 1) next.textContent = `Next System →`;
-      else next.textContent = "Back to Portfolio ↗";
-
-      document.getElementById("learnList").innerHTML = L.learns.map((txt, i) => {
-        const ck = stepIdx >= Math.floor((i * (L.steps.length - 1)) / L.learns.length);
-        return `<div class="lk ${ck ? "checked" : ""}"><b>${ck ? "☑" : "☐"}</b><span>${txt}</span></div>`;
-      }).join("");
+    const applyTransform = () => {
+      board.style.transform = `rotateX(${(tiltBase + hoverRx).toFixed(2)}deg) rotateY(${hoverRy.toFixed(2)}deg)`;
     };
 
-    window.goLesson = (i) => { lessonIdx = i; stepIdx = 0; paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); };
-    window.goStep = (i) => { stepIdx = i; paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); };
+    const nodeHtml = (id, x, y, color, ico, title, sub, opts = {}) => {
+      const cls = `node-3d c-${color}${opts.dim ? " dim" : ""}${opts.outage ? " is-outage" : ""}`;
+      const badge = opts.badge ? `<div class="n-badge" style="color:${opts.bCol || "#34d399"};">${opts.badge}</div>` : "";
+      return `
+        <div class="${cls}" data-node="${id}" style="left:${x}px;top:${y}px;">
+          <div class="n-shadow"></div>
+          <div class="n-depth-2"></div>
+          <div class="n-depth-1"></div>
+          <div class="n-face">
+            <div class="n-ico">${ico}</div>
+            <div class="n-title">${title}</div>
+            <div class="n-sub">${sub}</div>
+          </div>
+          ${badge}
+        </div>`;
+    };
 
-    document.getElementById("btnBack").addEventListener("click", () => {
-      if (stepIdx > 0) stepIdx--;
-      else if (lessonIdx > 0) { lessonIdx--; stepIdx = LESSONS[lessonIdx].steps.length - 1; }
-      renderAll();
-    });
+    const wireSvg = (id, d, color, pkts = [], dash = "") => {
+      const ds = dash ? `stroke-dasharray="${dash}"` : "";
+      const dots = pkts.map(([c, dur, beg]) =>
+        `<circle r="4.5" fill="${c}"><animateMotion dur="${dur}" begin="${beg || "0s"}" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`
+      ).join("");
+      return `<path id="${id}" d="${d}" fill="none" stroke="${color}" stroke-width="2.2" ${ds} stroke-linecap="round"/>${dots}`;
+    };
+
+    const renderScene = () => {
+      const nodes = [];
+      const wires = [];
+      const isRetry = fault === "retry";
+      const isOutage = fault === "outage";
+
+      // Stage 0: Sync Baseline
+      if (stageIdx === 0) {
+        nodes.push(
+          nodeHtml("clients", 110, 195, "orange", "◉", "Clients", "Commands"),
+          nodeHtml("api", 390, 195, isOutage ? "red" : "blue", "⬡", "API Server", "Synchronous", isOutage ? { outage: true, badge: "STALLED", bCol: "#f43f5e" } : {}),
+          nodeHtml("ledger", 665, 195, isOutage ? "red" : "purple", "⛁", "Database", "Direct write", isOutage ? { outage: true, badge: "DOWN", bCol: "#f43f5e" } : { badge: isRetry ? "DUPLICATE RISK" : "", bCol: "#f43f5e" })
+        );
+        wires.push(
+          wireSvg("s0a", "M 110 195 L 390 195", isOutage ? "#f43f5e" : "var(--wire)", [[isOutage ? "#f43f5e" : "#fb923c", "1.4s", "0s"], isRetry ? ["#f43f5e", "1.4s", "0.5s"] : ["#34d399", "1.6s", "0.7s"]]),
+          wireSvg("s0b", "M 390 195 L 665 195", isOutage ? "#f43f5e" : "var(--wire)", isOutage ? [] : [[isRetry ? "#f43f5e" : "#a78bfa", "1.7s", "0.2s"]], isOutage ? "6 5" : "")
+        );
+      } else {
+        // Progressive Full Architecture
+        nodes.push(
+          nodeHtml("clients", 92, 190, "orange", "◉", "Clients", isRetry ? "Retrying!" : "HTTPS"),
+          nodeHtml("api", 245, 190, "blue", "⬡", "API Gateway", "Fast ACK")
+        );
+        wires.push(
+          wireSvg("w_ca", "M 92 190 L 245 190", isRetry ? "#f59e0b" : "var(--wire)", [["#fb923c", "1.2s", "0s"], isRetry ? ["#f43f5e", "1.2s", "0.45s"] : ["#34d399", "1.2s", "0.6s"]])
+        );
+
+        // Redis (Stage >= 2)
+        if (stageIdx >= 2) {
+          nodes.push(nodeHtml("redis", 245, 74, "green", "⚡", "Redis", "Hot cache / locks"));
+          wires.push(wireSvg("w_ar", "M 245 190 L 245 74", "#34d399", [["#34d399", "1.4s", "0.1s"]]));
+        }
+
+        // Kinesis (Stage >= 1)
+        nodes.push(nodeHtml("kinesis", 408, 190, "gold", "≈", "AWS Kinesis", "Sharded log", { badge: "ORDERED", bCol: "#e0b56c" }));
+        wires.push(wireSvg("w_ak", "M 245 190 L 408 190", "#e0b56c", [["#e0b56c", "1.3s", "0s"], ["#e0b56c", "1.3s", "0.5s"]]));
+
+        // Worker (Stage >= 1)
+        nodes.push(nodeHtml("worker", 552, 190, stageIdx >= 6 && isOutage ? "amber" : "green", "⚙", "Workers", stageIdx >= 6 ? "Multi-AZ" : "Batch pull"));
+        wires.push(wireSvg("w_kw", "M 408 190 L 552 190", "var(--wire)", [["#e0b56c", "1.3s", "0.2s"]]));
+
+        // DynamoDB Idempotency (Stage >= 3)
+        if (stageIdx >= 3) {
+          nodes.push(nodeHtml("dynamo", 408, 308, isRetry ? "red" : "blue", "⛨", "DynamoDB", "Idempotency", isRetry ? { badge: "DUP BLOCKED ✓", bCol: "#34d399" } : { badge: "ONCE ONLY", bCol: "#38bdf8" }));
+          wires.push(wireSvg("w_wd", "M 552 190 L 408 308", isRetry ? "#f43f5e" : "#38bdf8", [[isRetry ? "#f43f5e" : "#38bdf8", "1.2s", "0s"]]));
+        }
+
+        // DLQ (Stage >= 4)
+        if (stageIdx >= 4) {
+          nodes.push(nodeHtml("dlq", 552, 308, "orange", "✉", "DLQ", "Poison replay", { badge: "ISOLATED", bCol: "#f59e0b" }));
+          wires.push(wireSvg("w_wq", "M 552 190 L 552 308", "#f59e0b", [["#f59e0b", "1.9s", "0.3s"]], "5 4"));
+        }
+
+        // Ledger / Zones (Stage >= 5 / 6)
+        if (stageIdx >= 6) {
+          nodes.push(
+            nodeHtml("zonea", 694, 112, isOutage ? "red" : "purple", "⛁", "Zone A", isOutage ? "Degraded" : "Primary DB", isOutage ? { outage: true, dim: true, badge: "OUTAGE", bCol: "#f43f5e" } : { badge: "ACTIVE", bCol: "#34d399" }),
+            nodeHtml("zoneb", 694, 266, isOutage ? "green" : "slate", "⛁", "Zone B", isOutage ? "Promoted!" : "Standby", isOutage ? { badge: "FAILOVER ✓", bCol: "#34d399" } : {})
+          );
+          wires.push(
+            wireSvg("w_za", "M 552 190 L 694 112", isOutage ? "#f43f5e" : "#a78bfa", isOutage ? [] : [["#a78bfa", "1.5s", "0s"]], isOutage ? "6 5" : ""),
+            wireSvg("w_zb", "M 552 190 L 694 266", isOutage ? "#34d399" : "rgba(148,163,184,0.45)", isOutage ? [["#34d399", "1.0s", "0s"], ["#34d399", "1.0s", "0.5s"]] : [], isOutage ? "" : "5 5"),
+            wireSvg("w_rep", "M 694 112 L 694 266", isOutage ? "#f43f5e" : "#34d399", isOutage ? [] : [["#34d399", "2.1s", "0s"]], "4 4")
+          );
+        } else {
+          nodes.push(nodeHtml("ledger", 694, 190, "purple", "⛁", stageIdx >= 5 ? "Ledger" : "Storage", stageIdx >= 5 ? "Append-only" : "Mutable DB", stageIdx >= 5 ? { badge: "D = C ✓", bCol: "#34d399" } : {}));
+          wires.push(wireSvg("w_wl", "M 552 190 L 694 190", "#a78bfa", [["#a78bfa", "1.4s", "0.2s"]]));
+        }
+      }
+
+      document.getElementById("wireSvg").innerHTML = wires.join("");
+      document.getElementById("nodesLayer").innerHTML = nodes.join("");
+      const svg = document.getElementById("wireSvg");
+      if (paused && svg.pauseAnimations) svg.pauseAnimations();
+
+      document.querySelectorAll(".node-3d").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const info = DOCS[el.dataset.node];
+          if (!info) return;
+          document.getElementById("insTitle").textContent = info[0];
+          document.getElementById("insText").textContent = info[1];
+          document.getElementById("insNote").textContent = info[2];
+          document.getElementById("inspector").classList.add("show");
+        });
+      });
+    };
+
+    const renderUI = () => {
+      const S = STAGES[stageIdx];
+      seen.add(stageIdx);
+      document.getElementById("inspector").classList.remove("show");
+
+      document.getElementById("timeline").innerHTML = STAGES.map((st, i) =>
+        `<button class="tl-btn ${i === stageIdx ? "active" : ""} ${seen.has(i) ? "seen" : ""}" onclick="goStage(${i})"><span class="num">${i + 1}</span><span>${st.short}</span></button>`
+      ).join("");
+
+      document.getElementById("stNum").textContent = `STAGE ${stageIdx + 1} / ${STAGES.length}`;
+      const kp = document.getElementById("stKind");
+      kp.textContent = S.kind; kp.className = "k-pill" + (S.kCls ? " " + S.kCls : "");
+      document.getElementById("stTitle").textContent = S.title;
+      document.getElementById("stDesc").innerHTML = S.desc;
+      document.getElementById("stWhy").innerHTML = S.why;
+      document.getElementById("stBreak").innerHTML = S.brk;
+      document.getElementById("stTrade").innerHTML = S.trade;
+      document.getElementById("railScroll").scrollTop = 0;
+
+      document.getElementById("btnBack").disabled = stageIdx === 0;
+      document.getElementById("btnNext").textContent = stageIdx < STAGES.length - 1 ? `Next: ${STAGES[stageIdx + 1].short} →` : "Back to Portfolio ↗";
+
+      const modeText = fault === "normal" ? "NORMAL FLOW" : fault === "retry" ? "DUPLICATE RETRY INJECTED" : "ZONE A OUTAGE SIMULATED";
+      document.getElementById("hudStatus").innerHTML = `MODE: <b>${modeText}</b> · Click any 3D block to read its docs`;
+
+      renderScene();
+    };
+
+    window.goStage = (i) => { stageIdx = i; renderUI(); };
+    document.getElementById("btnBack").addEventListener("click", () => { if (stageIdx > 0) { stageIdx--; renderUI(); } });
     document.getElementById("btnNext").addEventListener("click", () => {
-      const L = LESSONS[lessonIdx];
-      if (stepIdx < L.steps.length - 1) stepIdx++;
-      else if (lessonIdx < LESSONS.length - 1) { lessonIdx++; stepIdx = 0; }
-      else { window.location.href = "index.html"; return; }
-      renderAll();
+      if (stageIdx < STAGES.length - 1) { stageIdx++; renderUI(); }
+      else window.location.href = "index.html";
     });
-    document.getElementById("btnReplay").addEventListener("click", () => { paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderAll(); });
+    document.getElementById("insClose").addEventListener("click", () => document.getElementById("inspector").classList.remove("show"));
+    viewport.addEventListener("click", () => document.getElementById("inspector").classList.remove("show"));
+
+    // Fault simulation buttons
+    const setFault = (f) => {
+      fault = f;
+      document.getElementById("fmNormal").className = f === "normal" ? "active" : "";
+      document.getElementById("fmRetry").className = f === "retry" ? "fault-on" : "";
+      document.getElementById("fmOutage").className = f === "outage" ? "fault-on" : "";
+      renderUI();
+    };
+    document.getElementById("fmNormal").addEventListener("click", () => setFault("normal"));
+    document.getElementById("fmRetry").addEventListener("click", () => setFault("retry"));
+    document.getElementById("fmOutage").addEventListener("click", () => setFault("outage"));
+
+    // 3D Angle Controls + Smooth Pointer Parallax
+    const setView = (deg, btnId) => {
+      tiltBase = deg;
+      ["vFlat", "vIso", "vDeep"].forEach((id) => document.getElementById(id).classList.toggle("active", id === btnId));
+      applyTransform();
+    };
+    document.getElementById("vFlat").addEventListener("click", () => setView(0, "vFlat"));
+    document.getElementById("vIso").addEventListener("click", () => setView(24, "vIso"));
+    document.getElementById("vDeep").addEventListener("click", () => setView(42, "vDeep"));
+
+    viewport.addEventListener("pointermove", (e) => {
+      const r = viewport.getBoundingClientRect();
+      hoverRy = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      hoverRx = -((e.clientY - r.top) / r.height - 0.5) * 10;
+      applyTransform();
+    });
+    viewport.addEventListener("pointerleave", () => { hoverRx = 0; hoverRy = 0; applyTransform(); });
+
+    // Replay / Pause / Theme / Tabs / Keys
+    document.getElementById("btnReplay").addEventListener("click", () => { paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderScene(); });
     document.getElementById("btnPause").addEventListener("click", () => {
-      const svg = document.getElementById("stageSvg");
+      const svg = document.getElementById("wireSvg");
       paused = !paused;
       if (paused && svg.pauseAnimations) svg.pauseAnimations();
       else if (svg.unpauseAnimations) svg.unpauseAnimations();
       document.getElementById("btnPause").textContent = paused ? "▶ Play" : "⏸ Pause";
     });
     document.getElementById("themeBtn").addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      document.getElementById("themeBtn").textContent = next === "dark" ? "☀" : "☾";
+      const h = document.documentElement;
+      const n = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      h.setAttribute("data-theme", n);
+      document.getElementById("themeBtn").textContent = n === "dark" ? "☀" : "☾";
     });
+    document.querySelectorAll(".rtab").forEach((t) => t.addEventListener("click", () => {
+      document.querySelectorAll(".rtab").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach((p) => p.classList.remove("active"));
+      t.classList.add("active");
+      document.getElementById("pane-" + t.dataset.tab).classList.add("active");
+    }));
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") document.getElementById("btnNext").click();
       else if (e.key === "ArrowLeft") document.getElementById("btnBack").click();
@@ -1041,7 +787,8 @@
       else if (e.key === " ") { e.preventDefault(); document.getElementById("btnPause").click(); }
     });
 
-    renderAll();
+    applyTransform();
+    renderUI();
   </script>
 </body>
 </html>

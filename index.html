@@ -29,12 +29,12 @@
     .brand-mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-family:"Instrument Serif",serif;font-style:italic;font-size:17px}
     .nav-links{display:flex;align-items:center;gap:20px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
     .nav-links a:hover{color:var(--ink)}
-    .nav-links a.lab-pill{color:var(--cyan);padding:4px 11px;border-radius:999px;border:1px solid var(--code-line);background:var(--code-bg)}
+    .nav-links a.lab-pill{color:var(--cyan);padding:5px 12px;border-radius:999px;border:1px solid var(--code-line);background:var(--code-bg)}
     .nav-right{display:flex;align-items:center;gap:8px}
     .mode-switch{display:inline-flex;padding:3px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface)}
     .mode-btn{border:none;background:transparent;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:5px 10px;border-radius:6px;cursor:pointer}
     .mode-btn.active{background:var(--btn-pri-bg);color:var(--btn-pri-ink);font-weight:600}
-    .pill-btn{display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10.5px;cursor:pointer}
+    .pill-btn{display:inline-flex;align-items:center;padding:7px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10.5px;cursor:pointer}
     .pill-btn.tldr{border-color:rgba(232,193,112,.45);color:var(--gold)}
     .pill-btn:hover{border-color:var(--cyan);color:var(--cyan)}
     .monitor-bar{border-bottom:1px solid var(--line);background:var(--surface-deep)}
@@ -46,22 +46,21 @@
     .ecg-path{fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:220;stroke-dashoffset:220;animation:ecgSweep 2.4s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
     @keyframes ecgSweep{0%{stroke-dashoffset:220;opacity:.35}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-220;opacity:.2}}
     .mon-meta{display:flex;align-items:center;gap:16px;flex-shrink:0}.mon-meta b{color:var(--ink);font-weight:500}
-    .hero-intro{padding:36px 0 26px;text-align:center}
-    .chapter-tag{display:inline-flex;align-items:center;gap:9px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--text);margin-bottom:16px}
+    .hero-intro{padding:40px 0 28px;text-align:center}
+    .chapter-tag{display:inline-flex;align-items:center;gap:9px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--text);margin-bottom:18px}
     .pulse-dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
     .pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--cyan);animation:ripple 2.2s var(--ease) infinite}
     @keyframes ripple{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.1);opacity:0}}
-    .hero-intro h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:var(--ink);max-width:900px;margin:0 auto}
+    .hero-intro h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.3rem,4.8vw,3.8rem);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:var(--ink);max-width:920px;margin:0 auto}
     .hero-intro h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;color:var(--gold)}
-    .hero-sub{max-width:540px;margin:16px auto 24px;font-size:1.05rem;color:var(--text);line-height:1.7}
-    .hero-sub strong{color:var(--ink);font-weight:500}
-    .hero-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;cursor:pointer;transition:transform .2s var(--ease),opacity .2s,border-color .2s}
-    .btn-primary{background:var(--btn-pri-bg);color:var(--btn-pri-ink);border:1px solid var(--btn-pri-bg)}
-    .btn-primary:hover{transform:translateY(-2px);opacity:.93}
+    .hero-sub{max-width:420px;margin:18px auto 26px;font-size:1.05rem;color:var(--text);line-height:1.7}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;cursor:pointer;transition:transform .2s var(--ease),opacity .2s,border-color .2s,box-shadow .2s}
+    .btn-primary{background:var(--btn-pri-bg);color:var(--btn-pri-ink);border:1px solid var(--btn-pri-bg);box-shadow:0 8px 28px rgba(56,189,248,.25)}
+    .btn-primary:hover{transform:translateY(-2px);opacity:.95}
     .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
     .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
-    .godseye{border-radius:24px;border:1px solid var(--line-strong);background:var(--surface);backdrop-filter:blur(18px);overflow:hidden;box-shadow:0 36px 96px rgba(0,0,0,.44);display:grid;grid-template-columns:230px 1fr 350px}
+    .godseye{border-radius:24px;border:1px solid var(--line-strong);background:var(--surface);backdrop-filter:blur(18px);overflow:hidden;box-shadow:0 36px 96px rgba(0,0,0,.44);display:grid;grid-template-columns:220px 1fr 340px}
     @media(min-width:1041px){.godseye{height:520px}.ge-left,.ge-center,.ge-right{height:520px;min-height:0;overflow:hidden}}
     .ge-left{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surface-deep)}
     .ge-title{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -71,7 +70,6 @@
     .layer-info span{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted)}
     .layer-sw{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:600;padding:3px 7px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);flex-shrink:0}
     .layer-item.on .layer-sw{border-color:var(--cyan);color:var(--cyan);background:var(--code-bg)}
-    .ge-hint{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);line-height:1.5;padding:0 2px}
     .ge-telemetry{margin-top:auto;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);padding:11px 12px;font-family:"JetBrains Mono",monospace;font-size:10px;line-height:1.75;color:var(--muted)}
     [data-theme="light"] .ge-telemetry{background:rgba(15,23,42,.04)}
     .ge-telemetry b{color:var(--cyan);font-weight:500}
@@ -105,7 +103,7 @@
     .event-stat{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface)}
     .event-stat .l{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
     .event-stat .v{font-family:"Space Grotesk",sans-serif;font-size:1.05rem;color:var(--ink);margin-top:4px;font-weight:600}
-    .back-city{align-self:flex-start;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10px;padding:6px 10px;border-radius:8px;cursor:pointer}
+    .back-city{align-self:flex-start;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10px;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:auto}
     .back-city:hover{border-color:var(--gold);color:var(--gold)}
     .city-wx-bar{margin-top:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px}
     .city-wx-bar strong{color:var(--cyan)}
@@ -125,7 +123,7 @@
     .sec-head-clean{text-align:center;margin-bottom:22px}
     .sec-head-clean h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
     .sec-head-clean h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
-    .sec-head-clean p{margin:10px auto 0;max-width:480px;color:var(--text);font-size:.95rem}
+    .sec-head-clean p{margin:10px auto 0;max-width:420px;color:var(--text);font-size:.95rem}
     .work-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
     .w-card{display:flex;flex-direction:column;gap:11px;min-height:240px}
     .w-card.featured{border-color:rgba(56,189,248,.4)}
@@ -142,7 +140,7 @@
     .contact-card{border-radius:24px;border:1px solid var(--line-strong);background:radial-gradient(ellipse 65% 80% at 15% 0%,var(--glow-a),transparent 65%),radial-gradient(ellipse 55% 75% at 88% 100%,var(--glow-b),transparent 65%),var(--surface);padding:48px 36px;text-align:center;box-shadow:0 28px 80px rgba(0,0,0,.34)}
     .contact-title{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:600;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
     .contact-title em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
-    .contact-sub{max-width:480px;margin:14px auto 24px;font-size:1rem;line-height:1.65}
+    .contact-sub{max-width:460px;margin:14px auto 24px;font-size:1rem;line-height:1.65}
     .contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
     .contact-meta{margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
     footer{border-top:1px solid var(--line);padding:24px 0 40px}
@@ -229,13 +227,10 @@
     <section class="hero-intro">
       <div class="chapter-tag"><span class="pulse-dot"></span><span>JOHANNESBURG · LONDON · SHANGHAI · SEOUL</span></div>
       <h1>I build systems that still work<br />when the network <em>lies to you.</em></h1>
-      <p class="hero-sub">
-        <strong>Rihad Variawa</strong>, based in South Africa.
-        Click a city for the work. Click a quake or the ISS for what is happening on the planet right now.
-      </p>
+      <p class="hero-sub">Principal software engineer. Streaming, routing, recovery, agent platforms.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
-        <a class="btn btn-ghost" href="lab.html">Open Router Lab ↗</a>
+        <a class="btn btn-ghost" href="lab.html">Router Lab ↗</a>
         <a class="btn btn-ghost" href="https://github.com/2series" target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
     </section>
@@ -244,7 +239,7 @@
       <aside class="ge-left">
         <div class="ge-title">Layers</div>
         <button class="layer-item on" id="layerCities" type="button">
-          <div class="layer-info"><strong>Cities</strong><span>Where the work was</span></div>
+          <div class="layer-info"><strong>Cities</strong><span>Four places of work</span></div>
           <span class="layer-sw">ON</span>
         </button>
         <button class="layer-item on" id="layerQuakes" type="button">
@@ -255,7 +250,6 @@
           <div class="layer-info"><strong>ISS</strong><span>Live orbit</span></div>
           <span class="layer-sw">ON</span>
         </button>
-        <p class="ge-hint">Click a gold city, an orange or red quake, or the blue ISS. The panel on the right tells you what you clicked.</p>
         <div class="ge-telemetry">
           <div>ISS ALT <b id="issAlt">—</b></div>
           <div>ISS SPD <b id="issSpd">—</b></div>
@@ -291,15 +285,14 @@
             <button class="pulse-open" id="openPulseInline" type="button">Headlines ↗</button>
           </div>
         </div>
-
         <div class="panel-event" id="panelEvent">
           <div class="event-head">
             <strong id="eventTitle">Event</strong>
-            <button class="back-city" id="backCity" type="button">← Cities</button>
           </div>
           <div class="event-meta" id="eventMeta"></div>
           <p class="event-body" id="eventBody"></p>
           <div class="event-stats" id="eventStats"></div>
+          <button class="back-city" id="backCity" type="button">← Back</button>
         </div>
       </aside>
     </section>
@@ -314,7 +307,7 @@
     <section id="builds" class="block perspective-grid">
       <div class="sec-head-clean">
         <h2>Things you can open, not just <em>read about.</em></h2>
-        <p>A lab you can break on purpose, and two public repos.</p>
+        <p>A lab you can break, and two public repos.</p>
       </div>
       <div class="work-grid">
         <article class="card-3d w-card featured" data-tilt>
@@ -323,7 +316,7 @@
             <h3>Event order router</h3>
             <div class="w-sub">Kinesis · Redis · DynamoDB · Ledger</div>
             <div class="mini-flow"><span class="mf-node g">Stream</span><span>→</span><span class="mf-node c">Once</span><span>→</span><span class="mf-node">Multi AZ</span></div>
-            <p>Step through the design. Fire a duplicate retry or kill a zone. See what still holds.</p>
+            <p>Duplicates, lag, zone loss. The design either holds or it does not.</p>
             <div class="w-foot"><a href="lab.html">Launch lab →</a><span style="color:var(--cyan)">LIVE</span></div>
           </div>
         </article>
@@ -352,8 +345,8 @@
       <div class="card-3d contact-card" data-tilt>
         <div class="pop">
           <div class="w-tag" style="margin-bottom:10px">Direct line</div>
-          <h2 class="contact-title">If the system has to hold,<br />let’s <em>talk.</em></h2>
-          <p class="contact-sub">Principal or Staff. Remote UK, EU, US East, or contract. Fifteen minutes is enough to know.</p>
+          <h2 class="contact-title">Reliability under load.<br />That is the <em>conversation.</em></h2>
+          <p class="contact-sub">Principal or Staff. Remote UK, EU, US East, or contract.</p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
             <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
@@ -411,9 +404,8 @@
     <div class="modal-box" role="dialog" aria-modal="true">
       <div class="modal-head"><span>TL;DR</span><button class="modal-close" id="closeTldr" type="button">ESC ✕</button></div>
       <div class="tldr-body">
-        <h3>Rihad Variawa</h3>
-        <p>South African engineer. I build backends that stay honest under retries, lag, and zone loss.</p>
-        <p><strong>In short.</strong> Seoul and Shanghai were speed and “run it once”. Joburg was recovery and moving a billion rows without taking the bank offline. London is throughput, agent contracts, and cost you can measure.</p>
+        <h3>In short</h3>
+        <p>Seoul and Shanghai were speed and “run it once”. Joburg was recovery and moving a billion rows without taking the bank offline. London is throughput, agent contracts, and cost you can measure.</p>
         <p><strong>Available</strong> remote UK, EU, US East. Full time or contract.</p>
         <div class="contact-actions" style="justify-content:flex-start;margin-top:4px">
           <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
@@ -476,27 +468,27 @@
       showEventPanel();
       document.getElementById("eventTitle").textContent=`M${q.mag.toFixed(1)} earthquake`;
       document.getElementById("eventMeta").textContent=`USGS · ${q.mins}m ago`;
-      document.getElementById("eventBody").innerHTML=`<strong>${esc(q.place)}</strong><br/>Something moved under the crust. Magnitude <strong>${q.mag.toFixed(1)}</strong>, depth about <strong>${q.depth} km</strong>. This is live USGS data, same feed seismologists watch.`;
+      document.getElementById("eventBody").innerHTML=`<strong>${esc(q.place)}</strong>`;
       document.getElementById("eventStats").innerHTML=`<div class="event-stat"><div class="l">Magnitude</div><div class="v">${q.mag.toFixed(1)}</div></div><div class="event-stat"><div class="l">Depth</div><div class="v">${q.depth} km</div></div><div class="event-stat"><div class="l">Lat</div><div class="v">${q.lat.toFixed(2)}°</div></div><div class="event-stat"><div class="l">Lng</div><div class="v">${q.lng.toFixed(2)}°</div></div>`;
-      if(world)world.pointOfView({lat:q.lat,lng:q.lng,altitude:1.8},900);
+      if(world){if(globeControls)globeControls.autoRotate=false;world.pointOfView({lat:q.lat,lng:q.lng,altitude:1.7},900);setTimeout(ensureSpin,2500)}
     };
     const openIss=()=>{
       if(!issPoint)return;
       showEventPanel();
-      document.getElementById("eventTitle").textContent="ISS live";
-      document.getElementById("eventMeta").textContent="Where The ISS At · refreshed ~6s";
-      document.getElementById("eventBody").innerHTML=`The International Space Station is overhead somewhere right now. Altitude about <strong>${issPoint.altKm} km</strong>, speed roughly <strong>${issPoint.spd.toLocaleString()} km/h</strong>. Same curiosity as the quakes: the world is moving whether we are watching or not.`;
+      document.getElementById("eventTitle").textContent="ISS";
+      document.getElementById("eventMeta").textContent="Live orbit";
+      document.getElementById("eventBody").innerHTML=`Altitude <strong>${issPoint.altKm} km</strong>. Speed <strong>${issPoint.spd.toLocaleString()} km/h</strong>.`;
       document.getElementById("eventStats").innerHTML=`<div class="event-stat"><div class="l">Altitude</div><div class="v">${issPoint.altKm} km</div></div><div class="event-stat"><div class="l">Speed</div><div class="v">${issPoint.spd.toLocaleString()} km/h</div></div><div class="event-stat"><div class="l">Lat</div><div class="v">${issPoint.lat.toFixed(2)}°</div></div><div class="event-stat"><div class="l">Lng</div><div class="v">${issPoint.lng.toFixed(2)}°</div></div>`;
-      if(world)world.pointOfView({lat:issPoint.lat,lng:issPoint.lng,altitude:2.1},900);
+      if(world){if(globeControls)globeControls.autoRotate=false;world.pointOfView({lat:issPoint.lat,lng:issPoint.lng,altitude:2.0},900);setTimeout(ensureSpin,2500)}
     };
 
     const syncGlobeLayers=()=>{
       if(!world)return;
       const t=TEXTURES[currentMode]||TEXTURES.satellite;
       const pts=[],rings=[],lbls=[];
-      if(layerOn.cities){CITIES.forEach(c=>{pts.push({...c,kind:"city",alt:0.02,r:0.52,color:t.city});rings.push({lat:c.lat,lng:c.lng,kind:"city",maxR:4,spd:1.8});lbls.push({...c,kind:"city",size:1.25,color:t.label})})}
+      if(layerOn.cities){CITIES.forEach(c=>{pts.push({...c,kind:"city",alt:0.025,r:0.72,color:t.city});rings.push({lat:c.lat,lng:c.lng,kind:"city",maxR:4,spd:1.8});lbls.push({...c,kind:"city",size:1.25,color:t.label})})}
       if(layerOn.quakes){quakePoints.forEach(q=>{pts.push(q);if(q.mag>=4.5)rings.push({lat:q.lat,lng:q.lng,kind:"quake",maxR:q.mag*1.1,spd:2.5})})}
-      if(layerOn.iss&&issPoint){pts.push(issPoint);rings.push({lat:issPoint.lat,lng:issPoint.lng,kind:"iss",maxR:5.5,spd:3});lbls.push({lat:issPoint.lat,lng:issPoint.lng,label:"ISS LIVE",kind:"iss",size:1,color:"#38bdf8"})}
+      if(layerOn.iss&&issPoint){pts.push(issPoint);rings.push({lat:issPoint.lat,lng:issPoint.lng,kind:"iss",maxR:5.5,spd:3});lbls.push({lat:issPoint.lat,lng:issPoint.lng,label:"ISS",kind:"iss",size:1.1,color:"#38bdf8"})}
       world.pointsData(pts).pointColor(d=>d.color).pointAltitude(d=>d.alt).pointRadius(d=>d.r)
         .ringsData(rings).ringColor(d=>r=>d.kind==="quake"?`rgba(251,146,60,${Math.sqrt(1-r)})`:d.kind==="iss"?`rgba(56,189,248,${Math.sqrt(1-r)})`:`rgba(232,193,112,${Math.sqrt(1-r)})`)
         .ringMaxRadius(d=>d.maxR).ringPropagationSpeed(d=>d.spd)
@@ -536,8 +528,8 @@
       try{const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;const data=await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`,{signal}).then(r=>r.json());if(token!==cityReqToken)return;const items=(data.items||[]).slice(0,6);if(items.length){newsEl.innerHTML=items.map(it=>{const parts=String(it.title||"").split(" - ");return`<a class="news-item" href="${esc(safeUrl(it.link))}" target="_blank" rel="noreferrer">${esc(parts[0])}<span>${esc(parts[1]||"Live")} ↗</span></a>`}).join("");return}throw new Error("empty")}catch(e){if(e.name==="AbortError"||token!==cityReqToken)return;try{const hn=await fetch(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(city.label)}&tags=story&hitsPerPage=5`,{signal}).then(r=>r.json());if(token!==cityReqToken)return;const hits=hn.hits||[];newsEl.innerHTML=hits.length?hits.map(h=>`<a class="news-item" href="${esc(safeUrl(h.url||`https://news.ycombinator.com/item?id=${h.objectID}`))}" target="_blank" rel="noreferrer">${esc(h.title||"")}<span>HN ↗</span></a>`).join(""):`<div class="news-item">No stories right now.</div>`}catch(err){if(err.name!=="AbortError"&&token===cityReqToken)newsEl.innerHTML=`<div class="news-item">Headlines unavailable.</div>`}}
     };
 
-    const fetchQuakes=async()=>{try{const res=await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then(r=>r.json());const feats=(res.features||[]).slice(0,75);quakePoints=feats.map(f=>{const[lng,lat,depth]=f.geometry.coordinates;const mag=Number(f.properties.mag||2.5);const mins=Math.max(1,Math.round((Date.now()-f.properties.time)/60000));return{kind:"quake",lat,lng,mag,depth:Math.round(depth||0),place:f.properties.place||"Unknown",mins,alt:.012,r:Math.max(.24,Math.min(.62,mag*.1)),color:mag>=4.8?"#f43f5e":"#fb923c"}});document.getElementById("quakeCount").textContent=`${feats.length} M2.5+`;document.getElementById("monQuakes").textContent=`${feats.length}`;liveTickerItems=quakePoints.slice(0,6).map(q=>`M${q.mag.toFixed(1)} · ${q.place} (${q.mins}m)`);if(issPoint)liveTickerItems.unshift(`ISS · ${issPoint.altKm} km`);rotateWorldFeed();syncGlobeLayers()}catch{}};
-    const fetchIss=async()=>{try{const d=await fetch("https://api.wheretheiss.at/v1/satellites/25544").then(r=>r.json());if(typeof d.latitude!=="number")return;issPoint={kind:"iss",lat:d.latitude,lng:d.longitude,alt:.055,r:.45,color:"#38bdf8",altKm:Math.round(d.altitude),spd:Math.round(d.velocity)};document.getElementById("issAlt").textContent=`${issPoint.altKm} km`;document.getElementById("issSpd").textContent=`${issPoint.spd.toLocaleString()} km/h`;document.getElementById("issPos").textContent=`${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°`;document.getElementById("monIss").textContent=`${issPoint.altKm} km`;syncGlobeLayers()}catch{}};
+    const fetchQuakes=async()=>{try{const res=await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then(r=>r.json());const feats=(res.features||[]).slice(0,80);quakePoints=feats.map(f=>{const[lng,lat,depth]=f.geometry.coordinates;const mag=Number(f.properties.mag||2.5);const mins=Math.max(1,Math.round((Date.now()-f.properties.time)/60000));return{kind:"quake",lat,lng,mag,depth:Math.round(depth||0),place:f.properties.place||"Unknown",mins,alt:.015,r:Math.max(.55,Math.min(1.05,mag*.22)),color:mag>=4.8?"#f43f5e":"#fb923c"}});document.getElementById("quakeCount").textContent=`${feats.length} M2.5+`;document.getElementById("monQuakes").textContent=`${feats.length}`;liveTickerItems=quakePoints.slice(0,6).map(q=>`M${q.mag.toFixed(1)} · ${q.place} (${q.mins}m)`);if(issPoint)liveTickerItems.unshift(`ISS · ${issPoint.altKm} km`);rotateWorldFeed();syncGlobeLayers()}catch{}};
+    const fetchIss=async()=>{try{const d=await fetch("https://api.wheretheiss.at/v1/satellites/25544").then(r=>r.json());if(typeof d.latitude!=="number")return;issPoint={kind:"iss",lat:d.latitude,lng:d.longitude,alt:.06,r:.9,color:"#38bdf8",altKm:Math.round(d.altitude),spd:Math.round(d.velocity)};document.getElementById("issAlt").textContent=`${issPoint.altKm} km`;document.getElementById("issSpd").textContent=`${issPoint.spd.toLocaleString()} km/h`;document.getElementById("issPos").textContent=`${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°`;document.getElementById("monIss").textContent=`${issPoint.altKm} km`;syncGlobeLayers()}catch{}};
 
     const renderCityCard=city=>{document.getElementById("cityTitle").textContent=city.title;document.getElementById("cityMeta").textContent=city.meta;document.getElementById("cityRole").textContent=city.role;document.getElementById("cityStory").innerHTML=city.story;document.getElementById("cityChips").innerHTML=city.chips.map(c=>`<span class="c-chip">${esc(c)}</span>`).join("")};
     const selectCity=(city,fly=true)=>{const prev=activeCity;activeCity=city;showCityPanel();renderCityCard(city);document.querySelectorAll(".city-pill").forEach(p=>p.classList.toggle("active",p.dataset.id===city.id));tickClocks();loadCityLive(city);if(fly&&world){launchFlight(prev,city);currentAlt=2.05;world.pointOfView({lat:city.lat,lng:city.lng,altitude:currentAlt},1150)}};
@@ -553,12 +545,17 @@
         .ringRepeatPeriod(1700).htmlElementsData([]).htmlLat(d=>d.lat).htmlLng(d=>d.lng).htmlAltitude(d=>d.alt).htmlElement(()=>planeEl)
         .htmlElementVisibilityModifier((el,vis)=>{el.style.opacity=vis?"1":"0"})
         .pointLabel(d=>{
-          if(d.kind==="quake")return`<b>M${d.mag.toFixed(1)} earthquake</b><br/>${esc(d.place)}<br/>Depth ${d.depth} km · ${d.mins}m ago<br/><i>Click for full panel</i>`;
-          if(d.kind==="iss")return`<b>ISS live</b><br/>${d.altKm} km · ${d.spd.toLocaleString()} km/h<br/><i>Click for full panel</i>`;
-          return`<b>${esc(d.title)} (${d.iata})</b><br/>${fmtClock(d.tz)} ${esc(d.code)}`;
+          if(d.kind==="quake")return`<b>M${d.mag.toFixed(1)}</b><br/>${esc(d.place)}`;
+          if(d.kind==="iss")return`<b>ISS</b><br/>${d.altKm} km`;
+          return`<b>${esc(d.title)}</b>`;
         })
-        .onPointClick(d=>{if(d.kind==="city")selectCity(d,true);if(d.kind==="quake")openQuake(d);if(d.kind==="iss")openIss()})
-        .labelDotRadius(.32).labelResolution(2).onLabelClick(d=>{if(d.kind==="city")selectCity(d,true);if(d.kind==="iss")openIss()});
+        .onPointClick(d=>{
+          if(d.kind==="city")selectCity(d,true);
+          else if(d.kind==="quake")openQuake(d);
+          else if(d.kind==="iss")openIss();
+        })
+        .labelDotRadius(.4).labelResolution(2)
+        .onLabelClick(d=>{if(d.kind==="city")selectCity(d,true);if(d.kind==="iss")openIss()});
       applyGlobeTheme(currentMode);globeControls=world.controls();globeControls.enableZoom=false;ensureSpin();world.pointOfView({lat:12,lng:40,altitude:currentAlt},0);
       let dragTimer=null;
       mount.addEventListener("pointerdown",()=>{if(globeControls)globeControls.autoRotate=false;clearTimeout(dragTimer)});

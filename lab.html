@@ -4,43 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Event Router Architecture Lab — Interactive 3D Playground</title>
-  <meta name="description" content="Public educational 3D lab exploring event-driven ingestion, buffering, idempotency, dead-letter queues, double-entry ledgers, and failover." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%235eead4'%3ELAB%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Public educational 3D lab: event-driven ingestion, buffering, idempotency, dead-letter queues, double-entry ledgers, and multi-AZ failover — built by Rihad Variawa." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2302060c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%2338bdf8'%3ELAB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root, [data-theme="dark"] {
-      --bg: #070b14;
-      --panel: #0c121f;
-      --stage-bg: #080d18;
-      --card: #121a2b;
-      --line: rgba(255, 255, 255, 0.085);
-      --line-strong: rgba(255, 255, 255, 0.17);
-      --ink: #f4f1ea;
-      --text: #bcc6d6;
-      --muted: #76849a;
-      --gold: #e0b56c;
-      --gold-soft: rgba(224, 181, 108, 0.13);
+      --bg: #02060c;
+      --panel: #06111e;
+      --stage-bg: #040a14;
+      --card: #0b1828;
+      --line: rgba(125, 211, 252, 0.1);
+      --line-strong: rgba(125, 211, 252, 0.22);
+      --ink: #f0f9ff;
+      --text: #c1d3e4;
+      --muted: #7694ae;
+      --gold: #e8c170;
+      --gold-soft: rgba(232, 193, 112, 0.12);
       --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.13);
+      --green-soft: rgba(52, 211, 153, 0.12);
       --sky: #38bdf8;
       --sky-soft: rgba(56, 189, 248, 0.12);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.13);
+      --amber-soft: rgba(245, 158, 11, 0.12);
       --red: #f43f5e;
       --red-soft: rgba(244, 63, 94, 0.14);
       --purple: #a78bfa;
-      --floor-dot: rgba(255, 255, 255, 0.075);
-      --wire: rgba(226, 232, 240, 0.65);
+      --floor-dot: rgba(56, 189, 248, 0.07);
+      --wire: rgba(186, 210, 232, 0.55);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     [data-theme="light"] {
       --bg: #f4f2ec;
       --panel: #ffffff;
       --stage-bg: #ebe9e2;
-      --card: #f2f0ea;
+      --card: #f5f3ed;
       --line: rgba(15, 23, 42, 0.1);
-      --line-strong: rgba(15, 23, 42, 0.2);
+      --line-strong: rgba(15, 23, 42, 0.18);
       --ink: #0f172a;
       --text: #334155;
       --muted: #64748b;
@@ -55,8 +56,8 @@
       --red: #be123c;
       --red-soft: rgba(190, 18, 60, 0.1);
       --purple: #6d28d9;
-      --floor-dot: rgba(15, 23, 42, 0.1);
-      --wire: rgba(15, 23, 42, 0.52);
+      --floor-dot: rgba(15, 23, 42, 0.09);
+      --wire: rgba(15, 23, 42, 0.45);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,40 +66,63 @@
     button { font-family: inherit; cursor: pointer; }
 
     .topbar {
-      height: 54px; padding: 0 20px;
-      border-bottom: 1px solid var(--line); background: var(--panel);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      position: sticky; top: 0; z-index: 60;
+      height: 54px; padding: 0 18px;
+      border-bottom: 1px solid var(--line); background: rgba(6, 17, 30, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 80;
     }
+    [data-theme="light"] .topbar { background: rgba(255,255,255,0.92); }
     .brand {
       display: flex; align-items: center; gap: 9px;
-      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap;
     }
     .brand-mark {
-      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-      border: 1px solid var(--green); background: var(--green-soft); color: var(--green); font-size: 11px;
+      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+      border: 1px solid var(--sky); background: var(--sky-soft); color: var(--sky); font-size: 10px; font-weight: 700;
     }
-    .brand span { color: var(--green); }
-    .tb-mid { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
+    .brand em { font-style: normal; color: var(--sky); }
+    .tb-mid {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
+      letter-spacing: 0.04em;
+    }
     .tb-right { display: flex; align-items: center; gap: 8px; }
     .tb-btn {
       border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 11px; border-radius: 8px; white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
     }
     .tb-btn:hover { border-color: var(--gold); color: var(--gold); }
     .tb-ico {
-      width: 32px; height: 32px; border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 9px;
       border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold);
       display: grid; place-items: center; font-size: 14px;
     }
 
-    .app { display: grid; grid-template-columns: 1fr 390px; height: calc(100vh - 54px); }
+    .app {
+      display: grid; grid-template-columns: 1fr minmax(340px, 400px);
+      height: calc(100vh - 54px);
+    }
 
-    /* Center Stage */
-    .stage-col { display: flex; flex-direction: column; padding: 14px 18px 16px; gap: 12px; min-width: 0; min-height: 0; }
-    .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .head-row h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.18rem, 2vw, 1.55rem); color: var(--ink); letter-spacing: -0.02em; }
-    .head-row p { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stage-col {
+      display: flex; flex-direction: column;
+      padding: 14px 16px 14px; gap: 11px; min-width: 0; min-height: 0;
+    }
+    .head-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .head-row h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+      color: var(--ink); letter-spacing: -0.025em; line-height: 1.15;
+    }
+    .head-row h1 em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic; font-weight: 400; color: var(--gold);
+    }
+    .head-row p {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 4px; max-width: 560px;
+    }
     .ctrl-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .seg {
@@ -108,217 +132,257 @@
     .seg button {
       border: none; background: transparent; color: var(--muted);
       font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
-      padding: 5px 10px; border-radius: 7px;
+      padding: 6px 11px; border-radius: 7px; transition: background 0.15s, color 0.15s;
     }
-    .seg button.active { background: var(--card); color: var(--green); }
+    .seg button.active { background: var(--card); color: var(--sky); }
     .seg button.fault-on { background: var(--red-soft); color: var(--red); }
 
-    /* TRUE CSS 3D PERSPECTIVE VIEWPORT */
+    /* Metrics strip */
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .metric {
+      border: 1px solid var(--line); background: var(--panel);
+      border-radius: 12px; padding: 9px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .metric .ml {
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .metric .mv {
+      font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--ink);
+    }
+    .metric .mv.warn { color: var(--amber); }
+    .metric .mv.bad { color: var(--red); }
+    .metric .mv.good { color: var(--green); }
+
+    /* 3D viewport */
     .viewport3d {
-      flex: 1; min-height: 360px; border-radius: 20px;
+      flex: 1; min-height: 320px; border-radius: 18px;
       border: 1px solid var(--line-strong);
       background:
-        radial-gradient(ellipse 65% 60% at 50% 48%, rgba(56, 189, 248, 0.1), transparent 72%),
+        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(56, 189, 248, 0.1), transparent 70%),
         var(--stage-bg);
       position: relative; overflow: hidden;
       display: grid; place-items: center;
-      perspective: 1150px;
+      perspective: 1200px;
     }
     .hud-label {
-      position: absolute; top: 13px; left: 16px; z-index: 20;
+      position: absolute; top: 12px; left: 14px; z-index: 20;
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
       background: var(--panel); border: 1px solid var(--line-strong);
-      padding: 5px 10px; border-radius: 999px;
+      padding: 6px 11px; border-radius: 999px;
+      max-width: min(420px, calc(100% - 160px));
     }
     .hud-label b { color: var(--gold); }
     .hud-right {
-      position: absolute; top: 13px; right: 16px; z-index: 20;
+      position: absolute; top: 12px; right: 14px; z-index: 20;
       display: flex; gap: 6px;
     }
     .p-btn {
       border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 5px 10px; border-radius: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 6px 11px; border-radius: 8px;
+      transition: border-color 0.2s, color 0.2s;
     }
     .p-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* The Actual 3D Rotated Floor Board */
     .board3d {
-      width: 780px;
-      height: 380px;
+      width: 780px; height: 380px;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.28s var(--ease);
     }
-
     .floor-plate {
-      position: absolute; inset: 0;
-      border-radius: 24px;
-      background-color: rgba(14, 22, 38, 0.82);
+      position: absolute; inset: 0; border-radius: 22px;
+      background-color: rgba(8, 18, 32, 0.88);
       background-image:
         linear-gradient(var(--floor-dot) 1px, transparent 1px),
         linear-gradient(90deg, var(--floor-dot) 1px, transparent 1px);
-      background-size: 38px 38px;
+      background-size: 36px 36px;
       border: 1px solid var(--line-strong);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
-      transform: translateZ(0px);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+      transform: translateZ(0);
     }
     [data-theme="light"] .floor-plate {
-      background-color: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.16);
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.14);
     }
-
     .floor-rim {
       position: absolute; left: 10px; right: 10px; bottom: -14px; height: 14px;
-      background: linear-gradient(180deg, rgba(20, 31, 52, 0.95), rgba(7, 11, 20, 0.98));
-      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, rgba(12, 28, 48, 0.95), rgba(2, 6, 12, 0.98));
+      border-radius: 0 0 16px 16px;
       border: 1px solid var(--line);
-      transform-origin: top;
-      transform: rotateX(-90deg);
+      transform-origin: top; transform: rotateX(-90deg);
     }
     [data-theme="light"] .floor-rim { background: linear-gradient(180deg, #cbd5e1, #94a3b8); }
 
-    /* Wires Layer on Floor */
     .wire-svg {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      transform: translateZ(2px);
-      pointer-events: none;
+      transform: translateZ(2px); pointer-events: none;
     }
 
-    /* TRUE 3D ELEVATED ROUNDED COMPONENT BLOCKS */
     .node-3d {
-      position: absolute;
-      width: 118px; height: 74px;
+      position: absolute; width: 118px; height: 74px;
       margin-left: -59px; margin-top: -37px;
       transform-style: preserve-3d;
-      transform: translateZ(26px);
+      transform: translateZ(28px);
       cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+      transition: transform 0.22s var(--ease), opacity 0.25s ease;
     }
-    .node-3d:hover { transform: translateZ(40px); }
-    .node-3d.dim { opacity: 0.34; }
-    .node-3d.is-outage .n-face { border-color: var(--red) !important; box-shadow: 0 0 26px rgba(244, 63, 94, 0.55) !important; }
-
-    /* Soft cast shadow on the floor below */
+    .node-3d:hover { transform: translateZ(44px); }
+    .node-3d.dim { opacity: 0.32; }
+    .node-3d.is-outage .n-face {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 28px rgba(244, 63, 94, 0.5) !important;
+    }
     .n-shadow {
       position: absolute; inset: 6px; border-radius: 16px;
-      background: rgba(0, 0, 0, 0.52);
-      filter: blur(10px);
-      transform: translateZ(-24px) translateY(8px);
-      pointer-events: none;
+      background: rgba(0,0,0,0.5); filter: blur(10px);
+      transform: translateZ(-26px) translateY(8px); pointer-events: none;
     }
-    /* Solid rounded 3D extruded plinth walls */
     .n-depth-1, .n-depth-2 {
-      position: absolute; inset: 0; border-radius: 16px;
-      pointer-events: none;
+      position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
     }
     .n-depth-1 { transform: translateZ(-12px); opacity: 0.92; }
     .n-depth-2 { transform: translateZ(-20px); opacity: 0.72; }
-
-    /* Lit top rounded face */
     .n-face {
       position: absolute; inset: 0; border-radius: 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border: 1.5px solid rgba(255,255,255,0.28);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
       color: #07101d;
     }
-    .n-ico { font-size: 16px; line-height: 1; margin-bottom: 4px; }
+    .n-ico { font-size: 15px; line-height: 1; margin-bottom: 3px; }
     .n-title { font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 700; line-height: 1.1; }
-    .n-sub { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 600; opacity: 0.8; margin-top: 2px; }
-
-    /* Floating elevated status badge */
+    .n-sub { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 600; opacity: 0.82; margin-top: 2px; }
     .n-badge {
-      position: absolute; left: 50%; top: -24px;
-      transform: translateX(-50%) translateZ(20px);
+      position: absolute; left: 50%; top: -22px;
+      transform: translateX(-50%) translateZ(22px);
       padding: 2px 8px; border-radius: 999px;
-      font-family: "JetBrains Mono", monospace; font-size: 8.8px; font-weight: 700;
-      background: #0c121f; border: 1.2px solid currentColor; white-space: nowrap;
+      font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 700;
+      background: #06111e; border: 1.2px solid currentColor; white-space: nowrap;
       pointer-events: none;
     }
 
-    /* Color Themes for 3D Blocks */
     .c-blue .n-face { background: linear-gradient(135deg, #93c5fd, #3b82f6); border-color: #bfdbfe; }
     .c-blue .n-depth-1, .c-blue .n-depth-2 { background: #1e40af; }
-
     .c-gold .n-face { background: linear-gradient(135deg, #fde68a, #d9a036); border-color: #fef3c7; }
     .c-gold .n-depth-1, .c-gold .n-depth-2 { background: #854d0e; }
-
     .c-green .n-face { background: linear-gradient(135deg, #86efac, #10b981); border-color: #bbf7d0; }
     .c-green .n-depth-1, .c-green .n-depth-2 { background: #065f46; }
-
     .c-purple .n-face { background: linear-gradient(135deg, #ddd6fe, #8b5cf6); border-color: #ede9fe; }
     .c-purple .n-depth-1, .c-purple .n-depth-2 { background: #4c1d95; }
-
     .c-orange .n-face { background: linear-gradient(135deg, #fed7aa, #f97316); border-color: #ffedd5; }
     .c-orange .n-depth-1, .c-orange .n-depth-2 { background: #9a3412; }
-
     .c-red .n-face { background: linear-gradient(135deg, #fecdd3, #f43f5e); border-color: #ffe4e6; }
     .c-red .n-depth-1, .c-red .n-depth-2 { background: #9f1239; }
-
     .c-slate .n-face { background: linear-gradient(135deg, #cbd5e1, #64748b); border-color: #e2e8f0; }
     .c-slate .n-depth-1, .c-slate .n-depth-2 { background: #334155; }
+    .c-amber .n-face { background: linear-gradient(135deg, #fde68a, #f59e0b); border-color: #fef3c7; }
+    .c-amber .n-depth-1, .c-amber .n-depth-2 { background: #92400e; }
 
-    /* Node Inspector Popover */
     .inspector {
-      position: absolute; left: 16px; bottom: 44px; z-index: 25;
-      max-width: 340px; border-radius: 14px; padding: 13px 15px;
+      position: absolute; left: 14px; bottom: 48px; z-index: 25;
+      max-width: 360px; border-radius: 14px; padding: 13px 15px;
       border: 1px solid var(--gold); background: var(--panel);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55); display: none;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.5); display: none;
     }
-    .inspector.show { display: block; }
-    .ins-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .inspector.show { display: block; animation: popIn 0.22s var(--ease); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .ins-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .ins-head strong { font-family: "Space Grotesk", sans-serif; font-size: 13.5px; color: var(--gold); }
     .ins-x { border: none; background: transparent; color: var(--muted); font-size: 13px; }
-    .ins-text { font-size: 12.2px; line-height: 1.5; color: var(--ink); }
-    .ins-note { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--sky); }
+    .ins-text { font-size: 12.4px; line-height: 1.55; color: var(--ink); }
+    .ins-note { margin-top: 7px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--sky); line-height: 1.45; }
 
     .legend {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 18;
-      padding: 8px 16px; border-top: 1px solid var(--line);
-      background: rgba(12, 18, 31, 0.85); backdrop-filter: blur(8px);
+      padding: 8px 14px; border-top: 1px solid var(--line);
+      background: rgba(6, 17, 30, 0.88); backdrop-filter: blur(10px);
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      font-family: "JetBrains Mono", monospace; font-size: 9.8px; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 9.6px; color: var(--muted);
     }
-    [data-theme="light"] .legend { background: rgba(255, 255, 255, 0.9); }
+    [data-theme="light"] .legend { background: rgba(255,255,255,0.92); }
     .lg-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .lg { display: inline-flex; align-items: center; gap: 5px; }
     .lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    /* 7-Stage Progress Bar */
+    /* Event log */
+    .event-log {
+      height: 72px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--panel); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .event-log-head {
+      padding: 5px 12px; border-bottom: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      display: flex; justify-content: space-between;
+    }
+    .event-log-body {
+      flex: 1; overflow-y: auto; padding: 4px 0;
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+    }
+    .elog {
+      padding: 3px 12px; display: grid; grid-template-columns: 54px 1fr; gap: 8px;
+      color: var(--muted); border-left: 2px solid transparent;
+    }
+    .elog.info { border-left-color: var(--sky); color: var(--text); }
+    .elog.ok { border-left-color: var(--green); color: var(--green); }
+    .elog.warn { border-left-color: var(--amber); color: var(--amber); }
+    .elog.err { border-left-color: var(--red); color: var(--red); }
+    .elog .ts { color: var(--muted); }
+
     .timeline {
       border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel);
-      padding: 9px 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      padding: 8px 10px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
     }
     .tl-btn {
-      border: 1px solid transparent; background: transparent; padding: 7px 4px; border-radius: 9px;
+      border: 1px solid transparent; background: transparent; padding: 7px 3px; border-radius: 9px;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .tl-btn:hover { background: var(--card); color: var(--ink); }
     .tl-btn .num {
       width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong);
       display: grid; place-items: center; font-weight: 700;
     }
-    .tl-btn.seen .num { border-color: var(--green); color: var(--green); }
-    .tl-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--ink); font-weight: 600; }
-    .tl-btn.active .num { border-color: var(--green); background: var(--green); color: #05110d; }
+    .tl-btn.seen .num { border-color: var(--sky); color: var(--sky); }
+    .tl-btn.active { border-color: var(--sky); background: var(--sky-soft); color: var(--ink); font-weight: 600; }
+    .tl-btn.active .num { border-color: var(--sky); background: var(--sky); color: #02060c; }
 
-    /* Right Documentation Rail */
-    .rail { border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .rail-tabs { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    /* Rail */
+    .rail {
+      border-left: 1px solid var(--line); background: var(--panel);
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    .rail-tabs {
+      padding: 12px 14px; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+    }
     .rtab {
       border: 1px solid var(--line); background: var(--card); color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
-      padding: 8px 10px; border-radius: 9px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
+      padding: 8px 8px; border-radius: 9px; transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
-    .rtab.active { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    .rtab.active { border-color: var(--sky); color: var(--sky); background: var(--sky-soft); }
 
-    .rail-scroll { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 13px; }
-    .pane { display: none; flex-direction: column; gap: 13px; }
+    .rail-scroll {
+      flex: 1; overflow-y: auto; padding: 16px 16px 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .pane { display: none; flex-direction: column; gap: 12px; }
     .pane.active { display: flex; }
 
-    .kicker { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+    .kicker {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted);
+    }
     .k-pill {
       padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 9.5px;
       border: 1px solid var(--sky); color: var(--sky); background: var(--sky-soft);
@@ -326,54 +390,86 @@
     .k-pill.bad { border-color: var(--red); color: var(--red); background: var(--red-soft); }
     .k-pill.good { border-color: var(--green); color: var(--green); background: var(--green-soft); }
 
-    .rail h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.24rem; line-height: 1.22; color: var(--ink); }
+    .rail h2 {
+      font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; line-height: 1.25; color: var(--ink);
+    }
     .r-text { font-size: 0.9rem; line-height: 1.62; color: var(--text); }
     .r-text strong { color: var(--ink); }
 
     .doc-box {
       border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card);
-      padding: 12px 14px; font-size: 0.85rem; line-height: 1.56; color: var(--ink);
+      padding: 11px 13px; font-size: 0.84rem; line-height: 1.55; color: var(--ink);
     }
     .doc-box .dt {
       font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 700;
-      letter-spacing: 0.08em; margin-bottom: 5px;
+      letter-spacing: 0.07em; margin-bottom: 5px;
     }
-    .doc-box.why { border-color: rgba(56, 189, 248, 0.42); background: var(--sky-soft); }
+    .doc-box.why { border-color: rgba(56, 189, 248, 0.4); background: var(--sky-soft); }
     .doc-box.why .dt { color: var(--sky); }
-    .doc-box.warn { border-color: rgba(244, 63, 94, 0.42); background: var(--red-soft); }
+    .doc-box.warn { border-color: rgba(244, 63, 94, 0.4); background: var(--red-soft); }
     .doc-box.warn .dt { color: var(--red); }
-    .doc-box.trade { border-color: rgba(224, 181, 108, 0.42); background: var(--gold-soft); }
+    .doc-box.trade { border-color: rgba(232, 193, 112, 0.4); background: var(--gold-soft); }
     .doc-box.trade .dt { color: var(--gold); }
+    .doc-box.say { border-color: rgba(52, 211, 153, 0.35); background: var(--green-soft); }
+    .doc-box.say .dt { color: var(--green); }
 
     .ref-card {
       border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card);
-      padding: 12px 14px; display: grid; gap: 5px;
+      padding: 12px 13px; display: grid; gap: 5px;
     }
     .ref-card strong { font-family: "Space Grotesk", sans-serif; font-size: 0.92rem; color: var(--gold); }
     .ref-card p { font-size: 0.84rem; line-height: 1.52; color: var(--text); }
 
-    .rail-foot { padding: 12px 18px 14px; border-top: 1px solid var(--line); background: var(--panel); display: grid; gap: 7px; }
+    .drill {
+      border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card);
+      padding: 12px 13px;
+    }
+    .drill h3 {
+      font-family: "Space Grotesk", sans-serif; font-size: 0.95rem; color: var(--ink); margin-bottom: 6px;
+    }
+    .drill p { font-size: 0.84rem; line-height: 1.55; color: var(--text); margin-bottom: 10px; }
+    .drill .d-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .drill button {
+      border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 10px; padding: 6px 10px; border-radius: 8px;
+    }
+    .drill button:hover { border-color: var(--sky); color: var(--sky); }
+
+    .rail-foot {
+      padding: 11px 14px 13px; border-top: 1px solid var(--line);
+      background: var(--panel); display: grid; gap: 7px;
+    }
     .nav-btns { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
-    .nb { padding: 10px 12px; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; }
+    .nb {
+      padding: 10px 12px; border-radius: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
     .nb.back { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
     .nb.back:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nb.next { border: 1px solid var(--green); background: var(--green-soft); color: var(--green); }
-    .nb.next:hover { background: var(--green); color: #05110d; }
+    .nb.next { border: 1px solid var(--sky); background: var(--sky-soft); color: var(--sky); }
+    .nb.next:hover { background: var(--sky); color: #02060c; }
     .kb { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); }
 
     @media (max-width: 1120px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .tb-mid { display: none; }
-      .board3d { transform: scale(0.75) rotateX(18deg) !important; }
-      .rail { border-left: none; border-top: 1px solid var(--line); }
+      .board3d { transform: scale(0.72) rotateX(18deg) !important; }
+      .rail { border-left: none; border-top: 1px solid var(--line); min-height: 480px; }
       .timeline { grid-template-columns: repeat(4, 1fr); }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .rail-tabs { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .event-log { height: 90px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">3D</span>Event Router <span>Lab</span></a>
-    <div class="tb-mid">PUBLIC EDUCATIONAL LAB · AWS KINESIS · REDIS · DYNAMODB</div>
+    <a class="brand" href="index.html"><span class="brand-mark">3D</span>Event Router <em>Lab</em></a>
+    <div class="tb-mid">PUBLIC LAB · ZERO NDA · KINESIS · REDIS · DYNAMODB · MULTI-AZ</div>
     <div class="tb-right">
       <a class="tb-btn" href="index.html">← Portfolio</a>
       <button class="tb-ico" id="themeBtn" type="button" title="Toggle Light / Dark">☀</button>
@@ -384,8 +480,8 @@
     <main class="stage-col">
       <div class="head-row">
         <div>
-          <h1>Reliable Event-Driven Order Router</h1>
-          <p>Explore how buffering, caching, idempotency, dead-letter queues, double-entry ledgers, and failover fit together.</p>
+          <h1>Reliable Event-Driven <em>Order Router</em></h1>
+          <p>Walk the architecture the way you’d explain it in a design review — then break it on purpose.</p>
         </div>
         <div class="ctrl-strip">
           <div class="seg" role="group" aria-label="Simulation fault mode">
@@ -401,8 +497,15 @@
         </div>
       </div>
 
+      <div class="metrics" id="metrics">
+        <div class="metric"><span class="ml">Ingest rate</span><span class="mv" id="mRate">—</span></div>
+        <div class="metric"><span class="ml">Consumer lag</span><span class="mv" id="mLag">—</span></div>
+        <div class="metric"><span class="ml">Retry / dup rate</span><span class="mv" id="mRetry">—</span></div>
+        <div class="metric"><span class="ml">DLQ depth</span><span class="mv" id="mDlq">—</span></div>
+      </div>
+
       <div class="viewport3d" id="viewport3d">
-        <div class="hud-label" id="hudStatus">MODE: <b>NORMAL FLOW</b> · Click any 3D block to read its docs</div>
+        <div class="hud-label" id="hudStatus">MODE: <b>NORMAL FLOW</b> · Click any block for component docs</div>
         <div class="hud-right">
           <button class="p-btn" id="btnReplay" type="button">↻ Replay</button>
           <button class="p-btn" id="btnPause" type="button">⏸ Pause</button>
@@ -424,13 +527,21 @@
         <div class="legend">
           <div class="lg-row">
             <span class="lg"><i style="background:#fb923c"></i>request</span>
-            <span class="lg"><i style="background:#34d399"></i>confirmed / safe</span>
-            <span class="lg"><i style="background:#e0b56c"></i>event stream</span>
+            <span class="lg"><i style="background:#34d399"></i>confirmed</span>
+            <span class="lg"><i style="background:#e8c170"></i>event stream</span>
             <span class="lg"><i style="background:#a78bfa"></i>state write</span>
             <span class="lg"><i style="background:#f43f5e"></i>blocked / failed</span>
           </div>
-          <span>Drag cursor to tilt 3D board · ← → stage · Space pause</span>
+          <span>Move cursor to tilt · ← → stages · Space pause · R replay</span>
         </div>
+      </div>
+
+      <div class="event-log">
+        <div class="event-log-head">
+          <span>Live event stream</span>
+          <span id="logHint">stage transitions + fault effects</span>
+        </div>
+        <div class="event-log-body" id="eventLog"></div>
       </div>
 
       <div class="timeline" id="timeline"></div>
@@ -438,8 +549,9 @@
 
     <aside class="rail">
       <div class="rail-tabs">
-        <button class="rtab active" data-tab="guide" type="button">Stage Guide</button>
-        <button class="rtab" data-tab="docs" type="button">Pattern Docs</button>
+        <button class="rtab active" data-tab="guide" type="button">Stage</button>
+        <button class="rtab" data-tab="docs" type="button">Patterns</button>
+        <button class="rtab" data-tab="drills" type="button">Drills</button>
       </div>
 
       <div class="rail-scroll" id="railScroll">
@@ -450,32 +562,60 @@
           <div class="doc-box why"><div class="dt">WHY ADD THIS LAYER</div><div id="stWhy"></div></div>
           <div class="doc-box warn"><div class="dt">WHAT BREAKS WITHOUT IT</div><div id="stBreak"></div></div>
           <div class="doc-box trade"><div class="dt">DESIGN TRADE-OFF</div><div id="stTrade"></div></div>
+          <div class="doc-box say"><div class="dt">HOW I’D EXPLAIN IT</div><div id="stSay"></div></div>
         </div>
 
         <div class="pane" id="pane-docs">
           <div class="ref-card">
             <strong>Partitioned Event Streaming (AWS Kinesis)</strong>
-            <p>Incoming events are keyed (for example by account ID) so related updates land on the same shard in strict arrival order while independent accounts scale in parallel.</p>
+            <p>Key events (e.g. by account ID) so related updates stay ordered on one shard while independent traffic scales across shards.</p>
           </div>
           <div class="ref-card">
-            <strong>At-Least-Once Delivery &amp; Idempotency</strong>
-            <p>Distributed networks drop acknowledgments. Clients safely retry when every command carries a unique idempotency key checked atomically (such as a DynamoDB conditional write) before side effects occur.</p>
+            <strong>At-Least-Once + Idempotency</strong>
+            <p>Networks drop ACKs. Retries are normal. Make every command carry a unique key and gate side effects with an atomic conditional write.</p>
           </div>
           <div class="ref-card">
             <strong>Redis Buffering &amp; Hot Reads</strong>
-            <p>Keeping hot lookups, short-lived coordination locks, and rate counters in memory removes repetitive pressure from transactional databases.</p>
+            <p>Serve status, rate limits, and short locks from memory. Treat cache as rebuildable — never the sole source of financial truth.</p>
           </div>
           <div class="ref-card">
-            <strong>Dead-Letter Queues (DLQ)</strong>
-            <p>After bounded retries with exponential backoff, malformed events move to a separate queue for inspection and replay instead of blocking valid events behind them.</p>
+            <strong>Dead-Letter Queues</strong>
+            <p>After bounded retries, quarantine poison messages so one bad payload doesn’t stall an entire shard.</p>
           </div>
           <div class="ref-card">
-            <strong>Append-Only Double-Entry Ledgers</strong>
-            <p>Balances are derived from immutable debit/credit entries rather than overwriting a single mutable balance column—making corrections auditable and reconciliation continuous.</p>
+            <strong>Append-Only Double-Entry Ledger</strong>
+            <p>Derive balances from immutable debit/credit entries. Corrections append offsets; history stays auditable.</p>
           </div>
           <div class="ref-card">
-            <strong>Multi-Zone Failover (Redis Sentinel)</strong>
-            <p>Health probes monitor the active primary node across availability zones and promote a replica automatically when connectivity degrades.</p>
+            <strong>Multi-Zone Failover</strong>
+            <p>Replicate across AZs with health probes and automatic promotion. Untested failover is just hope with a runbook.</p>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-drills">
+          <div class="drill">
+            <h3>Drill 1 — Duplicate retry</h3>
+            <p>Simulate a client that never saw the first ACK. Watch whether the system executes twice or returns the original outcome.</p>
+            <div class="d-actions">
+              <button type="button" id="drillRetry">Inject Duplicate Retry</button>
+              <button type="button" id="drillNormal1">Reset to Normal</button>
+            </div>
+          </div>
+          <div class="drill">
+            <h3>Drill 2 — Zone outage</h3>
+            <p>Take the primary zone offline. Observe lag, routing shift, and whether standby promotion is visible on the board.</p>
+            <div class="d-actions">
+              <button type="button" id="drillOutage">Simulate Zone Outage</button>
+              <button type="button" id="drillNormal2">Reset to Normal</button>
+            </div>
+          </div>
+          <div class="drill">
+            <h3>Drill 3 — Teach the stages</h3>
+            <p>Walk stages 1 → 7. At each step, say out loud: what improved, what got more complex, and what metric you’d watch in production.</p>
+            <div class="d-actions">
+              <button type="button" id="drillResetStage">Jump to Stage 1</button>
+              <button type="button" id="drillLastStage">Jump to Failover</button>
+            </div>
           </div>
         </div>
       </div>
@@ -485,88 +625,95 @@
           <button class="nb back" id="btnBack" type="button">← Back</button>
           <button class="nb next" id="btnNext" type="button">Next Stage →</button>
         </div>
-        <div class="kb">← → stage · R replay · Space pause</div>
+        <div class="kb">← → stage · R replay · Space pause · 1–3 fault modes</div>
       </div>
     </aside>
   </div>
 
   <script>
     const DOCS = {
-      clients:  ["Clients & Producers", "External callers submitting commands or orders over HTTPS.", "Try toggling Duplicate Retry or Zone Outage above to see how the architecture responds."],
-      api:      ["Ingestion API Gateway", "Validates payload shape, checks authentication, assigns correlation IDs, and returns fast acknowledgments.", "Keep request handlers thin so bursts never starve web worker threads."],
-      kinesis:  ["AWS Kinesis Stream", "Durable append-only log split into shards. Partitioning by account ID keeps ordering consistent per account.", "Trade-off: Consumers run asynchronously, so downstream state catches up moments later."],
-      redis:    ["Redis Cache & Locks", "In-memory tier absorbing hot read lookups, short-lived locks, and burst rate limits.", "Note: Treat cached values as rebuildable—never the sole durable source of financial records."],
-      dynamo:   ["DynamoDB Idempotency", "Stores unique request keys using conditional puts so repeated retries return the first outcome without running twice.", "Without this, network timeouts turn harmless retries into duplicate actions."],
-      worker:   ["Consumer Workers", "Pull batches from Kinesis shards, validate business rules, and commit ledger entries.", "Use bounded retries with backoff; route persistent failures to the DLQ."],
-      dlq:      ["Dead-Letter Queue (DLQ)", "Quarantines malformed or repeatedly failing messages so healthy traffic keeps flowing uninterrupted.", "Always add alerting and a safe replay tool so quarantined events aren't forgotten."],
-      ledger:   ["Double-Entry Ledger", "Append-only debit and credit journal. Corrections append offsetting entries instead of deleting history.", "Guarantees full auditability and simplifies continuous reconciliation."],
-      zonea:    ["Primary Zone (AZ-A)", "Handles active traffic under normal conditions while replicating state to Zone B.", "Toggle Zone Outage above to watch routing shift cleanly."],
-      zoneb:    ["Standby Zone (AZ-B)", "Warm secondary node monitored by Sentinel health checks, ready to accept traffic automatically.", "Test failover regularly—untested recovery plans often fail during real incidents."]
+      clients:  ["Clients & Producers", "External callers submitting commands or orders over HTTPS. They only know success when they receive a durable ACK — or a safe retry path.", "Inject Duplicate Retry to model a client that never saw the first response."],
+      api:      ["Ingestion API Gateway", "Validates payload shape, authenticates, assigns correlation IDs, and returns fast acknowledgments. Keep handlers thin so bursts don’t starve worker threads.", "In production, this is also where you attach request IDs and rate limits."],
+      kinesis:  ["AWS Kinesis Stream", "Durable append-only log split into shards. Partition by account ID so related events stay ordered while unrelated traffic scales in parallel.", "Trade-off: consumers are async — downstream state catches up moments later."],
+      redis:    ["Redis Cache & Locks", "In-memory tier for hot reads, short-lived locks, and burst rate counters. Shields the primary store from read amplification.", "Never treat cache as the sole durable source of financial records."],
+      dynamo:   ["DynamoDB Idempotency", "Stores unique request keys with conditional puts so retries return the first outcome without executing side effects twice.", "Without this gate, timeouts turn harmless retries into double charges."],
+      worker:   ["Consumer Workers", "Pull batches from Kinesis shards, validate business rules, commit ledger entries, and route poison messages after bounded retries.", "Watch consumer lag and processing time — not just CPU."],
+      dlq:      ["Dead-Letter Queue (DLQ)", "Quarantines malformed or repeatedly failing messages so healthy traffic keeps flowing.", "Alert on depth. Ship a safe replay path or quarantined events become silent data loss."],
+      ledger:   ["Double-Entry Ledger", "Append-only debit and credit journal. Corrections append offsetting entries; history is never erased.", "Balances are derived views — not a single mutable column."],
+      zonea:    ["Primary Zone (AZ-A)", "Serves active traffic under normal conditions while replicating to the standby zone.", "Toggle Zone Outage to watch routing shift."],
+      zoneb:    ["Standby Zone (AZ-B)", "Warm secondary monitored by health checks, ready for automatic promotion.", "Failover that isn’t drilled regularly is theatre."]
     };
 
     const STAGES = [
       {
         short: "Sync",
         kind: "BASELINE", kCls: "bad",
-        title: "Starting point: direct request-response",
-        desc: "Every caller connects straight to the API, which waits synchronously for the database to commit before replying.",
-        why: "It is the simplest design to build first when traffic is low and predictable.",
-        brk: "When traffic spikes suddenly, slow database writes tie up API threads. Callers see timeouts and cannot tell whether their request succeeded.",
-        trade: "Simple to read and debug, but tightly couples frontend availability to database latency."
+        title: "Starting point: direct request–response",
+        desc: "Every caller hits the API, which waits for the database commit before replying. Simple, readable, and fine — until traffic or latency isn’t.",
+        why: "The simplest design when volume is low and predictable. Perfect baseline for measuring what each later layer actually buys you.",
+        brk: "A traffic spike or slow write pins API threads. Clients time out and cannot tell whether the order landed.",
+        trade: "Easy to reason about, but frontend availability is coupled to database latency.",
+        say: "“This is the happy-path sketch. I’d never stop here for money-moving traffic — but I always start here so the team shares the same mental model.”"
       },
       {
         short: "Kinesis",
         kind: "INGESTION", kCls: "",
-        title: "Add AWS Kinesis to absorb traffic bursts",
-        desc: "The API validates the command, appends it durably to a partitioned <strong>AWS Kinesis</strong> stream, and acknowledges immediately while workers process behind it.",
-        why: "Decouples sudden input spikes from downstream database capacity and preserves per-account order inside shards.",
-        brk: "Without a durable buffer, any traffic spike faster than database write speed drops commands or cascades into timeouts.",
-        trade: "Callers receive acceptance before final processing completes (eventual consistency)."
+        title: "Absorb bursts with a durable event log",
+        desc: "The API validates, appends to partitioned <strong>AWS Kinesis</strong>, and ACKs immediately. Workers process asynchronously behind the log.",
+        why: "Decouples sudden input spikes from downstream write capacity and preserves per-account order inside shards.",
+        brk: "Without a durable buffer, any spike faster than DB write speed drops commands or cascades timeouts.",
+        trade: "Callers get acceptance before final processing (eventual consistency).",
+        say: "“Kinesis is the shock absorber. I care about shard key design and consumer lag more than pretty dashboards.”"
       },
       {
         short: "Redis",
         kind: "BUFFERING", kCls: "",
-        title: "Layer Redis for hot reads & fast coordination",
-        desc: "Adding <strong>Redis</strong> beside the API serves repeated status lookups, rate-limit counters, and short-lived locks straight from memory.",
-        why: "Shields the primary store from read amplification and gives workers a fast coordination layer.",
-        brk: "Without caching, frequent status polling multiplies load on transactional storage during busy moments.",
-        trade: "Adds cache invalidation rules and memory sizing—always pair keys with explicit TTL expiration."
+        title: "Add Redis for hot reads & coordination",
+        desc: "<strong>Redis</strong> sits beside the API for status lookups, rate counters, and short locks — keeping repetitive pressure off the primary store.",
+        why: "Read amplification during busy windows is a silent killer. Memory buys headroom.",
+        brk: "Without caching, status polling multiplies load on transactional storage exactly when you can least afford it.",
+        trade: "Cache invalidation and memory sizing. Every key needs a TTL story.",
+        say: "“Cache is a performance layer, not a source of truth. If Redis vanishes, we rebuild — we don’t invent balances.”"
       },
       {
         short: "Idempotency",
         kind: "SAFETY", kCls: "good",
-        title: "Prevent duplicate execution with DynamoDB",
-        desc: "Every incoming command carries a unique request ID. Workers check <strong>DynamoDB</strong> conditional writes before committing so retries execute exactly once.",
-        why: "Networks drop responses. With at-least-once streaming, duplicate delivery is normal and must be harmless.",
-        brk: "Try <strong>Duplicate Retry</strong> above: without an idempotency gate, a retried request executes a second time.",
-        trade: "Adds one fast key lookup per command and requires a retention policy (TTL) for old request keys."
+        title: "Make retries safe with DynamoDB keys",
+        desc: "Every command carries a unique request ID. Workers use <strong>DynamoDB</strong> conditional writes so retries execute exactly once.",
+        why: "At-least-once delivery is reality. Duplicate side effects are optional — and unacceptable for money paths.",
+        brk: "Toggle <strong>Duplicate Retry</strong>: without an idempotency gate, the second attempt runs again.",
+        trade: "One fast key lookup per command and a TTL policy for old keys.",
+        say: "“If you can’t point to the idempotency key in the request and the store that enforces it, you don’t have safe retries — you have hope.”"
       },
       {
         short: "DLQ",
         kind: "RESILIENCE", kCls: "good",
-        title: "Isolate poison messages with a Dead-Letter Queue",
-        desc: "If a single corrupted event fails after bounded retries, the worker moves it into a <strong>DLQ</strong> for inspection instead of retrying it forever.",
-        why: "Stops one bad payload from stalling an entire shard and blocking healthy users behind it.",
-        brk: "Without a DLQ, poison messages loop infinitely, stall consumer lag, and eventually risk losing data past stream retention.",
-        trade: "Requires monitoring alerts on DLQ depth and an intentional replay workflow once fixed."
+        title: "Isolate poison messages with a DLQ",
+        desc: "After bounded retries, workers move persistent failures into a <strong>Dead-Letter Queue</strong> instead of looping forever.",
+        why: "One bad payload must not stall an entire shard and every healthy user behind it.",
+        brk: "Without a DLQ, poison messages inflate lag and risk data loss past stream retention.",
+        trade: "Needs alerting on depth and a deliberate replay workflow.",
+        say: "“DLQ is not a trash can. It’s a work queue with an owner and a clock.”"
       },
       {
         short: "Ledger",
         kind: "CORRECTNESS", kCls: "good",
-        title: "Record state in an append-only double-entry ledger",
-        desc: "Instead of overwriting a balance column, workers append balanced debit and credit entries to an immutable <strong>double-entry ledger</strong>.",
-        why: "Every change is traceable, auditable, and reconcilable continuously instead of hunting bugs in giant nightly batches.",
-        brk: "Mutable balance overwrites erase history—making concurrency bugs and partial failures hard to prove or fix.",
-        trade: "Uses more storage and requires materialized summaries for instant balance reads."
+        title: "Append-only double-entry ledger",
+        desc: "Workers append balanced debit/credit entries instead of overwriting a mutable balance column.",
+        why: "Auditability and continuous reconciliation beat nightly forensic hunts.",
+        brk: "Mutable overwrites erase history — concurrency bugs become unprovable.",
+        trade: "More storage; need materialized summaries for instant balance reads.",
+        say: "“Money systems should be append-mostly. If you ever need to ‘fix the number,’ you’ve already lost the plot.”"
       },
       {
         short: "Failover",
         kind: "AVAILABILITY", kCls: "good",
-        title: "Survive zone failures with multi-AZ failover",
-        desc: "<strong>Zone A</strong> and <strong>Zone B</strong> replicate state with automated health checks (Redis Sentinel + multi-AZ routing) so traffic shifts smoothly on degradation.",
-        why: "Individual cloud zones experience outages and network jitter; automated failover removes slow manual intervention.",
-        brk: "Try <strong>Zone Outage</strong> above: a single-zone setup stays down until operators rebuild or repoint traffic by hand.",
-        trade: "Higher cloud cost and strict requirements for testing split-brain protection and failover drills."
+        title: "Survive zone failure with multi-AZ routing",
+        desc: "<strong>Zone A</strong> and <strong>Zone B</strong> replicate with health checks so traffic shifts when the primary degrades.",
+        why: "Zones fail. Manual failover during an incident is too slow and too human.",
+        brk: "Toggle <strong>Zone Outage</strong>: single-zone stays dark until someone repoints traffic by hand.",
+        trade: "Higher cost and strict split-brain protection — plus regular drills.",
+        say: "“Availability is a rehearsal schedule. If you’ve never failed over on purpose, assume you can’t.”"
       }
     ];
 
@@ -574,9 +721,54 @@
     const seen = new Set([0]);
     const board = document.getElementById("board3d");
     const viewport = document.getElementById("viewport3d");
+    const eventLog = document.getElementById("eventLog");
+    const logLines = [];
+
+    const log = (msg, kind = "info") => {
+      const t = new Date();
+      const ts = `${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}:${String(t.getSeconds()).padStart(2,"0")}`;
+      logLines.unshift({ ts, msg, kind });
+      if (logLines.length > 40) logLines.pop();
+      eventLog.innerHTML = logLines.map((l) =>
+        `<div class="elog ${l.kind}"><span class="ts">${l.ts}</span><span>${l.msg}</span></div>`
+      ).join("");
+    };
 
     const applyTransform = () => {
       board.style.transform = `rotateX(${(tiltBase + hoverRx).toFixed(2)}deg) rotateY(${hoverRy.toFixed(2)}deg)`;
+    };
+
+    const updateMetrics = () => {
+      const rate = document.getElementById("mRate");
+      const lag = document.getElementById("mLag");
+      const retry = document.getElementById("mRetry");
+      const dlq = document.getElementById("mDlq");
+
+      // Synthetic but stage/fault-aware telemetry for teaching
+      let rps = 120, lagMs = 40, dup = 0.2, dlqN = 0;
+      if (stageIdx === 0) { rps = 80; lagMs = fault === "outage" ? 9999 : 180; dup = fault === "retry" ? 18 : 2; }
+      else if (stageIdx === 1) { rps = 420; lagMs = 90; }
+      else if (stageIdx === 2) { rps = 480; lagMs = 55; }
+      else if (stageIdx === 3) { rps = 500; lagMs = 50; dup = fault === "retry" ? 0.1 : 0.3; }
+      else if (stageIdx === 4) { rps = 510; lagMs = 48; dlqN = fault === "retry" ? 1 : 0; }
+      else if (stageIdx === 5) { rps = 520; lagMs = 45; }
+      else { rps = 530; lagMs = fault === "outage" ? 120 : 40; }
+
+      if (fault === "outage" && stageIdx < 6) { lagMs = Math.max(lagMs, 800); rps = Math.round(rps * 0.35); }
+      if (fault === "retry" && stageIdx < 3) { dup = 22; }
+
+      rate.textContent = `${rps.toLocaleString()} rps`;
+      rate.className = "mv" + (rps < 150 ? " warn" : " good");
+
+      if (lagMs > 1000) { lag.textContent = "UNAVAILABLE"; lag.className = "mv bad"; }
+      else if (lagMs > 200) { lag.textContent = `${lagMs} ms`; lag.className = "mv warn"; }
+      else { lag.textContent = `${lagMs} ms`; lag.className = "mv good"; }
+
+      retry.textContent = `${dup.toFixed(1)}%`;
+      retry.className = "mv" + (dup > 5 ? " bad" : dup > 1 ? " warn" : " good");
+
+      dlq.textContent = String(dlqN);
+      dlq.className = "mv" + (dlqN > 0 ? " warn" : " good");
     };
 
     const nodeHtml = (id, x, y, color, ico, title, sub, opts = {}) => {
@@ -610,7 +802,6 @@
       const isRetry = fault === "retry";
       const isOutage = fault === "outage";
 
-      // Stage 0: Sync Baseline
       if (stageIdx === 0) {
         nodes.push(
           nodeHtml("clients", 110, 195, "orange", "◉", "Clients", "Commands"),
@@ -622,7 +813,6 @@
           wireSvg("s0b", "M 390 195 L 665 195", isOutage ? "#f43f5e" : "var(--wire)", isOutage ? [] : [[isRetry ? "#f43f5e" : "#a78bfa", "1.7s", "0.2s"]], isOutage ? "6 5" : "")
         );
       } else {
-        // Progressive Full Architecture
         nodes.push(
           nodeHtml("clients", 92, 190, "orange", "◉", "Clients", isRetry ? "Retrying!" : "HTTPS"),
           nodeHtml("api", 245, 190, "blue", "⬡", "API Gateway", "Fast ACK")
@@ -631,33 +821,27 @@
           wireSvg("w_ca", "M 92 190 L 245 190", isRetry ? "#f59e0b" : "var(--wire)", [["#fb923c", "1.2s", "0s"], isRetry ? ["#f43f5e", "1.2s", "0.45s"] : ["#34d399", "1.2s", "0.6s"]])
         );
 
-        // Redis (Stage >= 2)
         if (stageIdx >= 2) {
           nodes.push(nodeHtml("redis", 245, 74, "green", "⚡", "Redis", "Hot cache / locks"));
           wires.push(wireSvg("w_ar", "M 245 190 L 245 74", "#34d399", [["#34d399", "1.4s", "0.1s"]]));
         }
 
-        // Kinesis (Stage >= 1)
-        nodes.push(nodeHtml("kinesis", 408, 190, "gold", "≈", "AWS Kinesis", "Sharded log", { badge: "ORDERED", bCol: "#e0b56c" }));
-        wires.push(wireSvg("w_ak", "M 245 190 L 408 190", "#e0b56c", [["#e0b56c", "1.3s", "0s"], ["#e0b56c", "1.3s", "0.5s"]]));
+        nodes.push(nodeHtml("kinesis", 408, 190, "gold", "≈", "AWS Kinesis", "Sharded log", { badge: "ORDERED", bCol: "#e8c170" }));
+        wires.push(wireSvg("w_ak", "M 245 190 L 408 190", "#e8c170", [["#e8c170", "1.3s", "0s"], ["#e8c170", "1.3s", "0.5s"]]));
 
-        // Worker (Stage >= 1)
         nodes.push(nodeHtml("worker", 552, 190, stageIdx >= 6 && isOutage ? "amber" : "green", "⚙", "Workers", stageIdx >= 6 ? "Multi-AZ" : "Batch pull"));
-        wires.push(wireSvg("w_kw", "M 408 190 L 552 190", "var(--wire)", [["#e0b56c", "1.3s", "0.2s"]]));
+        wires.push(wireSvg("w_kw", "M 408 190 L 552 190", "var(--wire)", [["#e8c170", "1.3s", "0.2s"]]));
 
-        // DynamoDB Idempotency (Stage >= 3)
         if (stageIdx >= 3) {
           nodes.push(nodeHtml("dynamo", 408, 308, isRetry ? "red" : "blue", "⛨", "DynamoDB", "Idempotency", isRetry ? { badge: "DUP BLOCKED ✓", bCol: "#34d399" } : { badge: "ONCE ONLY", bCol: "#38bdf8" }));
           wires.push(wireSvg("w_wd", "M 552 190 L 408 308", isRetry ? "#f43f5e" : "#38bdf8", [[isRetry ? "#f43f5e" : "#38bdf8", "1.2s", "0s"]]));
         }
 
-        // DLQ (Stage >= 4)
         if (stageIdx >= 4) {
           nodes.push(nodeHtml("dlq", 552, 308, "orange", "✉", "DLQ", "Poison replay", { badge: "ISOLATED", bCol: "#f59e0b" }));
           wires.push(wireSvg("w_wq", "M 552 190 L 552 308", "#f59e0b", [["#f59e0b", "1.9s", "0.3s"]], "5 4"));
         }
 
-        // Ledger / Zones (Stage >= 5 / 6)
         if (stageIdx >= 6) {
           nodes.push(
             nodeHtml("zonea", 694, 112, isOutage ? "red" : "purple", "⛁", "Zone A", isOutage ? "Degraded" : "Primary DB", isOutage ? { outage: true, dim: true, badge: "OUTAGE", bCol: "#f43f5e" } : { badge: "ACTIVE", bCol: "#34d399" }),
@@ -688,18 +872,26 @@
           document.getElementById("insText").textContent = info[1];
           document.getElementById("insNote").textContent = info[2];
           document.getElementById("inspector").classList.add("show");
+          log(`inspect · ${info[0]}`, "info");
         });
       });
     };
 
-    const renderUI = () => {
+    const renderUI = (opts = {}) => {
       const S = STAGES[stageIdx];
       seen.add(stageIdx);
       document.getElementById("inspector").classList.remove("show");
 
       document.getElementById("timeline").innerHTML = STAGES.map((st, i) =>
-        `<button class="tl-btn ${i === stageIdx ? "active" : ""} ${seen.has(i) ? "seen" : ""}" onclick="goStage(${i})"><span class="num">${i + 1}</span><span>${st.short}</span></button>`
+        `<button class="tl-btn ${i === stageIdx ? "active" : ""} ${seen.has(i) ? "seen" : ""}" data-stage="${i}" type="button"><span class="num">${i + 1}</span><span>${st.short}</span></button>`
       ).join("");
+      document.querySelectorAll(".tl-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          stageIdx = Number(b.dataset.stage);
+          log(`stage → ${stageIdx + 1}: ${STAGES[stageIdx].short}`, "info");
+          renderUI();
+        });
+      });
 
       document.getElementById("stNum").textContent = `STAGE ${stageIdx + 1} / ${STAGES.length}`;
       const kp = document.getElementById("stKind");
@@ -709,6 +901,7 @@
       document.getElementById("stWhy").innerHTML = S.why;
       document.getElementById("stBreak").innerHTML = S.brk;
       document.getElementById("stTrade").innerHTML = S.trade;
+      document.getElementById("stSay").innerHTML = S.say;
       document.getElementById("railScroll").scrollTop = 0;
 
       document.getElementById("btnBack").disabled = stageIdx === 0;
@@ -717,31 +910,41 @@
       const modeText = fault === "normal" ? "NORMAL FLOW" : fault === "retry" ? "DUPLICATE RETRY INJECTED" : "ZONE A OUTAGE SIMULATED";
       document.getElementById("hudStatus").innerHTML = `MODE: <b>${modeText}</b> · Click any 3D block to read its docs`;
 
+      updateMetrics();
       renderScene();
+
+      if (!opts.silent) {
+        if (fault === "retry") log("fault · duplicate retry injected — watch idempotency path", "warn");
+        if (fault === "outage") log("fault · zone A outage simulated — watch failover path", "err");
+      }
     };
 
-    window.goStage = (i) => { stageIdx = i; renderUI(); };
-    document.getElementById("btnBack").addEventListener("click", () => { if (stageIdx > 0) { stageIdx--; renderUI(); } });
+    document.getElementById("btnBack").addEventListener("click", () => {
+      if (stageIdx > 0) { stageIdx--; log(`stage ← ${stageIdx + 1}: ${STAGES[stageIdx].short}`, "info"); renderUI({ silent: true }); }
+    });
     document.getElementById("btnNext").addEventListener("click", () => {
-      if (stageIdx < STAGES.length - 1) { stageIdx++; renderUI(); }
+      if (stageIdx < STAGES.length - 1) { stageIdx++; log(`stage → ${stageIdx + 1}: ${STAGES[stageIdx].short}`, "ok"); renderUI({ silent: true }); }
       else window.location.href = "index.html";
     });
     document.getElementById("insClose").addEventListener("click", () => document.getElementById("inspector").classList.remove("show"));
     viewport.addEventListener("click", () => document.getElementById("inspector").classList.remove("show"));
 
-    // Fault simulation buttons
-    const setFault = (f) => {
+    const setFault = (f, silent = false) => {
       fault = f;
       document.getElementById("fmNormal").className = f === "normal" ? "active" : "";
       document.getElementById("fmRetry").className = f === "retry" ? "fault-on" : "";
       document.getElementById("fmOutage").className = f === "outage" ? "fault-on" : "";
-      renderUI();
+      if (!silent) {
+        if (f === "normal") log("fault cleared · normal flow restored", "ok");
+        if (f === "retry") log("injecting duplicate client retry…", "warn");
+        if (f === "outage") log("injecting primary zone failure…", "err");
+      }
+      renderUI({ silent: true });
     };
     document.getElementById("fmNormal").addEventListener("click", () => setFault("normal"));
     document.getElementById("fmRetry").addEventListener("click", () => setFault("retry"));
     document.getElementById("fmOutage").addEventListener("click", () => setFault("outage"));
 
-    // 3D Angle Controls + Smooth Pointer Parallax
     const setView = (deg, btnId) => {
       tiltBase = deg;
       ["vFlat", "vIso", "vDeep"].forEach((id) => document.getElementById(id).classList.toggle("active", id === btnId));
@@ -759,36 +962,57 @@
     });
     viewport.addEventListener("pointerleave", () => { hoverRx = 0; hoverRy = 0; applyTransform(); });
 
-    // Replay / Pause / Theme / Tabs / Keys
-    document.getElementById("btnReplay").addEventListener("click", () => { paused = false; document.getElementById("btnPause").textContent = "⏸ Pause"; renderScene(); });
+    document.getElementById("btnReplay").addEventListener("click", () => {
+      paused = false;
+      document.getElementById("btnPause").textContent = "⏸ Pause";
+      log("replay · packet animation restarted", "info");
+      renderScene();
+    });
     document.getElementById("btnPause").addEventListener("click", () => {
       const svg = document.getElementById("wireSvg");
       paused = !paused;
       if (paused && svg.pauseAnimations) svg.pauseAnimations();
       else if (svg.unpauseAnimations) svg.unpauseAnimations();
       document.getElementById("btnPause").textContent = paused ? "▶ Play" : "⏸ Pause";
+      log(paused ? "animation paused" : "animation resumed", "info");
     });
+
     document.getElementById("themeBtn").addEventListener("click", () => {
       const h = document.documentElement;
       const n = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
       h.setAttribute("data-theme", n);
       document.getElementById("themeBtn").textContent = n === "dark" ? "☀" : "☾";
     });
+
     document.querySelectorAll(".rtab").forEach((t) => t.addEventListener("click", () => {
       document.querySelectorAll(".rtab").forEach((x) => x.classList.remove("active"));
       document.querySelectorAll(".pane").forEach((p) => p.classList.remove("active"));
       t.classList.add("active");
       document.getElementById("pane-" + t.dataset.tab).classList.add("active");
     }));
+
+    // Drills
+    document.getElementById("drillRetry").addEventListener("click", () => setFault("retry"));
+    document.getElementById("drillOutage").addEventListener("click", () => setFault("outage"));
+    document.getElementById("drillNormal1").addEventListener("click", () => setFault("normal"));
+    document.getElementById("drillNormal2").addEventListener("click", () => setFault("normal"));
+    document.getElementById("drillResetStage").addEventListener("click", () => { stageIdx = 0; setFault("normal", true); log("drill · reset to stage 1", "info"); renderUI({ silent: true }); });
+    document.getElementById("drillLastStage").addEventListener("click", () => { stageIdx = 6; log("drill · jump to failover stage", "info"); renderUI({ silent: true }); });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") document.getElementById("btnNext").click();
       else if (e.key === "ArrowLeft") document.getElementById("btnBack").click();
       else if (e.key.toLowerCase() === "r") document.getElementById("btnReplay").click();
       else if (e.key === " ") { e.preventDefault(); document.getElementById("btnPause").click(); }
+      else if (e.key === "1") setFault("normal");
+      else if (e.key === "2") setFault("retry");
+      else if (e.key === "3") setFault("outage");
     });
 
+    log("lab online · public educational router · zero NDA data", "ok");
+    log("tip · walk stages left→right, then break the system with fault modes", "info");
     applyTransform();
-    renderUI();
+    renderUI({ silent: true });
   </script>
 </body>
 </html>

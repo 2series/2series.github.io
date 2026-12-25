@@ -32,10 +32,11 @@
       --btn-pri-ink: #050911;
       --code-bg: rgba(94, 234, 212, 0.09);
       --code-line: rgba(94, 234, 212, 0.24);
-      --glow-a: rgba(94, 234, 212, 0.1);
-      --glow-b: rgba(223, 186, 116, 0.08);
+      --glow-a: rgba(94, 234, 212, 0.12);
+      --glow-b: rgba(223, 186, 116, 0.09);
       --grid-dot: rgba(255, 255, 255, 0.05);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-deep: 0 28px 80px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] {
@@ -56,9 +57,10 @@
       --btn-pri-ink: #f6f3ed;
       --code-bg: rgba(15, 118, 110, 0.08);
       --code-line: rgba(15, 118, 110, 0.22);
-      --glow-a: rgba(15, 118, 110, 0.06);
-      --glow-b: rgba(154, 107, 25, 0.06);
+      --glow-a: rgba(15, 118, 110, 0.07);
+      --glow-b: rgba(154, 107, 25, 0.07);
       --grid-dot: rgba(15, 23, 42, 0.065);
+      --shadow-deep: 0 24px 60px rgba(15, 23, 42, 0.12);
     }
 
     [data-theme="satellite"] {
@@ -79,39 +81,58 @@
       --btn-pri-ink: #02060c;
       --code-bg: rgba(56, 189, 248, 0.1);
       --code-line: rgba(56, 189, 248, 0.28);
-      --glow-a: rgba(56, 189, 248, 0.13);
-      --glow-b: rgba(232, 193, 112, 0.06);
+      --glow-a: rgba(56, 189, 248, 0.15);
+      --glow-b: rgba(232, 193, 112, 0.08);
       --grid-dot: rgba(56, 189, 248, 0.075);
+      --shadow-deep: 0 36px 96px rgba(0, 0, 0, 0.5);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--bg); color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65; overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background 0.4s ease, color 0.35s ease;
     }
 
+    /* Atmosphere */
     .bg-atmosphere {
-      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 50% at 18% -5%, var(--glow-a), transparent 62%),
-        radial-gradient(ellipse 60% 45% at 88% 8%, var(--glow-b), transparent 62%),
+        radial-gradient(ellipse 80% 55% at 12% -8%, var(--glow-a), transparent 58%),
+        radial-gradient(ellipse 65% 50% at 92% 5%, var(--glow-b), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(56, 189, 248, 0.04), transparent 70%),
         var(--bg);
+      transition: background 0.5s ease;
     }
     .bg-grid {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 10%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 10%, transparent 85%);
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 8%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 8%, transparent 88%);
     }
+    .bg-scan {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.012) 2px,
+        rgba(255,255,255,0.012) 4px
+      );
+      opacity: 0.45;
+      mix-blend-mode: overlay;
+    }
+    [data-theme="light"] .bg-scan { opacity: 0.2; }
+
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 120;
       background: linear-gradient(90deg, var(--gold), var(--cyan), var(--terra));
+      box-shadow: 0 0 12px var(--cyan);
+      transition: width 0.08s linear;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -120,7 +141,9 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 90;
-      background: var(--header-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--header-bg);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
@@ -132,18 +155,25 @@
       font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink); font-weight: 500;
     }
     .brand-mark {
-      width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
       border: 1px solid var(--gold); color: var(--gold);
-      font-family: "Instrument Serif", serif; font-style: italic; font-size: 17px;
+      font-family: "Instrument Serif", serif; font-style: italic; font-size: 18px;
+      box-shadow: 0 0 20px rgba(232, 193, 112, 0.15);
     }
     .nav-links {
-      display: flex; align-items: center; gap: 20px;
+      display: flex; align-items: center; gap: 22px;
       font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
     }
+    .nav-links a { transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--ink); }
     .nav-links a.lab-pill {
-      color: var(--cyan); padding: 4px 11px; border-radius: 999px;
+      color: var(--cyan); padding: 5px 12px; border-radius: 999px;
       border: 1px solid var(--code-line); background: var(--code-bg);
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .nav-links a.lab-pill:hover {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
     }
     .nav-right { display: flex; align-items: center; gap: 8px; }
     .mode-switch {
@@ -154,102 +184,139 @@
       border: none; background: transparent; color: var(--muted);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px;
       padding: 5px 10px; border-radius: 6px; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
     .mode-btn.active { background: var(--btn-pri-bg); color: var(--btn-pri-ink); font-weight: 600; }
     .pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 10px; border-radius: 8px;
+      padding: 6px 11px; border-radius: 8px;
       border: 1px solid var(--line-strong); background: var(--surface);
       color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 10.5px; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
     }
-    .pill-btn.tldr { border-color: rgba(223, 186, 116, 0.5); color: var(--gold); }
-    .pill-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .pill-btn.tldr { border-color: rgba(232, 193, 112, 0.45); color: var(--gold); }
+    .pill-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
 
-    /* Monitor Strip */
+    /* Monitor */
     .monitor-bar { border-bottom: 1px solid var(--line); background: var(--surface-deep); }
     .monitor-inner {
-      max-width: 1360px; margin: 0 auto; padding: 6px 24px;
+      max-width: 1360px; margin: 0 auto; padding: 7px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 18px;
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
       overflow-x: auto; scrollbar-width: none; white-space: nowrap;
     }
     .monitor-inner::-webkit-scrollbar { display: none; }
     .ecg-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .ecg-group strong { color: var(--cyan); letter-spacing: 0.08em; }
-    .ecg-line { width: 100px; height: 18px; }
+    .ecg-group strong {
+      color: var(--cyan); letter-spacing: 0.1em;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+    .ecg-line { width: 110px; height: 18px; }
     .ecg-path {
       fill: none; stroke: var(--cyan); stroke-width: 1.8;
       stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 220; stroke-dashoffset: 220;
-      animation: ecgSweep 2.4s linear infinite;
-      filter: drop-shadow(0 0 4px var(--cyan));
+      stroke-dasharray: 240; stroke-dashoffset: 240;
+      animation: ecgSweep 2.2s linear infinite;
+      filter: drop-shadow(0 0 5px var(--cyan));
     }
     @keyframes ecgSweep {
-      0% { stroke-dashoffset: 220; opacity: 0.35; }
-      55% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: -220; opacity: 0.2; }
+      0% { stroke-dashoffset: 240; opacity: 0.3; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -240; opacity: 0.15; }
     }
-    .mon-meta { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+    .mon-meta { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
     .mon-meta b { color: var(--ink); font-weight: 500; }
 
-    /* Hero Intro */
-    .hero-intro { padding: 28px 0 22px; text-align: center; }
+    /* Hero */
+    .hero-intro {
+      padding: 36px 0 28px;
+      text-align: center;
+      position: relative;
+    }
     .chapter-tag {
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 5px 13px; border-radius: 999px;
+      padding: 6px 14px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: var(--surface);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--text);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 24px var(--glow-a);
     }
-    .pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+    .pulse-dot {
+      position: relative; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+    }
     .pulse-dot::after {
-      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
       border: 1px solid var(--cyan); animation: ripple 2.2s var(--ease) infinite;
     }
     @keyframes ripple {
-      0% { transform: scale(0.7); opacity: 0.9; }
-      100% { transform: scale(2.1); opacity: 0; }
+      0% { transform: scale(0.6); opacity: 0.95; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
     .hero-intro h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink);
-      max-width: 920px; margin: 0 auto;
+      font-size: clamp(2.35rem, 5vw, 4rem);
+      font-weight: 600; line-height: 1.02; letter-spacing: -0.038em; color: var(--ink);
+      max-width: 960px; margin: 0 auto;
     }
     .hero-intro h1 em {
       font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic; font-weight: 400; font-size: 1.12em; color: var(--gold);
+      font-style: italic; font-weight: 400; font-size: 1.1em; color: var(--gold);
     }
-    .hero-sub { max-width: 640px; margin: 13px auto 20px; font-size: 1rem; color: var(--text); }
+    .hero-sub {
+      max-width: 660px; margin: 16px auto 24px;
+      font-size: 1.05rem; color: var(--text); line-height: 1.7;
+    }
     .hero-sub strong { color: var(--ink); font-weight: 500; }
-    .hero-actions { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 12px;
+      padding: 12px 22px; border-radius: 12px;
       font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 500; cursor: pointer;
-      transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s var(--ease), background 0.2s, border-color 0.2s, box-shadow 0.25s;
     }
-    .btn-primary { background: var(--btn-pri-bg); color: var(--btn-pri-ink); border: 1px solid var(--btn-pri-bg); }
-    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--btn-pri-bg); color: var(--btn-pri-ink);
+      border: 1px solid var(--btn-pri-bg);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-3px); opacity: 0.95; box-shadow: 0 14px 36px rgba(56, 189, 248, 0.3); }
+    .btn-ghost {
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold); color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
 
-    /* Locked-Height 3-Column Live Earth Console */
+    /* Gods-eye console */
     .godseye {
       border-radius: 24px; border: 1px solid var(--line-strong);
-      background: var(--surface); backdrop-filter: blur(18px);
-      overflow: hidden; box-shadow: 0 36px 96px rgba(0, 0, 0, 0.44);
-      display: grid; grid-template-columns: 255px 1fr 365px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      display: grid; grid-template-columns: 255px 1fr 370px;
+      position: relative;
+    }
+    .godseye::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
     @media (min-width: 1041px) {
-      .godseye { height: 505px; }
-      .ge-left, .ge-center, .ge-right { height: 505px; min-height: 0; overflow: hidden; }
+      .godseye { height: 520px; }
+      .ge-left, .ge-center, .ge-right { height: 520px; min-height: 0; overflow: hidden; }
     }
 
     .ge-left {
       border-right: 1px solid var(--line); padding: 16px;
       display: flex; flex-direction: column; gap: 10px;
       background: var(--surface-deep);
+      position: relative; z-index: 2;
     }
     .ge-title {
       font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
@@ -259,8 +326,13 @@
       border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
       padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       cursor: pointer; text-align: left;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .layer-item.on { border-color: var(--cyan); }
+    .layer-item:hover { border-color: var(--line-strong); }
+    .layer-item.on {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.08);
+    }
     .layer-info strong { display: block; font-size: 12px; color: var(--ink); font-family: "Space Grotesk", sans-serif; }
     .layer-info span { display: block; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
     .layer-sw {
@@ -275,22 +347,22 @@
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text);
     }
     .leg-row { display: flex; align-items: center; gap: 8px; }
-    .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 6px currentColor; }
 
     .ge-telemetry {
       margin-top: auto; border-radius: 12px; border: 1px solid var(--line);
-      background: rgba(0, 0, 0, 0.22); padding: 11px 12px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.75; color: var(--muted);
+      background: rgba(0, 0, 0, 0.28); padding: 11px 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.8; color: var(--muted);
     }
     [data-theme="light"] .ge-telemetry { background: rgba(15, 23, 42, 0.04); }
     .ge-telemetry b { color: var(--cyan); font-weight: 500; }
 
     .ge-center {
       position: relative; width: 100%; cursor: grab;
-      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.09), transparent 72%);
+      background: radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.11), transparent 70%);
     }
     [data-theme="light"] .ge-center {
-      background: radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.07), rgba(226, 232, 240, 0.5) 75%);
+      background: radial-gradient(circle at 50% 48%, rgba(15, 118, 110, 0.08), rgba(226, 232, 240, 0.45) 75%);
     }
     .ge-center:active { cursor: grabbing; }
     #globeMount { width: 100%; height: 100%; display: block; }
@@ -299,61 +371,66 @@
       position: absolute; left: 12px; top: 12px; z-index: 10;
       max-width: calc(100% - 64px);
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 11px; border-radius: 9px;
+      padding: 7px 12px; border-radius: 9px;
       background: var(--surface-solid); border: 1px solid var(--line-strong);
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--ink);
       pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
     }
     .live-world-pill b { color: var(--cyan); }
 
     .flight-badge {
-      position: absolute; left: 12px; bottom: 56px; z-index: 10;
-      padding: 6px 11px; border-radius: 9px;
+      position: absolute; left: 12px; bottom: 58px; z-index: 10;
+      padding: 7px 12px; border-radius: 9px;
       background: var(--surface-solid); border: 1px solid var(--gold);
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--ink);
       display: none; pointer-events: none;
+      box-shadow: 0 0 24px rgba(232, 193, 112, 0.15);
     }
     .flight-badge.show { display: inline-flex; align-items: center; gap: 6px; }
     .flight-badge b { color: var(--gold); }
 
     .globe-controls { position: absolute; right: 12px; top: 12px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
     .g-ctrl {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 9px;
       border: 1px solid var(--line-strong); background: var(--surface-solid);
-      color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 14px;
+      color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 15px;
       cursor: pointer; display: grid; place-items: center;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
     }
-    .g-ctrl:hover { border-color: var(--cyan); color: var(--cyan); }
+    .g-ctrl:hover { border-color: var(--cyan); color: var(--cyan); transform: scale(1.05); }
 
     .ge-city-dock {
       position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
       z-index: 10; display: flex; gap: 4px; flex-wrap: nowrap;
       padding: 4px; border-radius: 999px;
       background: var(--surface-solid); border: 1px solid var(--line-strong);
-      backdrop-filter: blur(12px); max-width: calc(100% - 20px); overflow-x: auto;
+      backdrop-filter: blur(14px); max-width: calc(100% - 20px); overflow-x: auto;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
     }
     .city-pill {
       border: none; background: transparent; color: var(--muted);
       font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
     }
     .city-pill.active, .city-pill:hover { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
 
-    /* Right Panel: Clean Role & Work Story for Selected City (No News Clutter!) */
     .ge-right {
       border-left: 1px solid var(--line); padding: 20px;
-      display: flex; flex-direction: column; gap: 13px;
+      display: flex; flex-direction: column; gap: 12px;
       background: var(--surface-deep);
+      position: relative; z-index: 2;
     }
     .city-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+      padding-bottom: 11px; border-bottom: 1px solid var(--line);
     }
-    .city-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; color: var(--ink); }
+    .city-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.22rem; color: var(--ink); }
     #cityLocalClock { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
     .city-meta { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--gold); }
     .city-role { font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
-    .city-bullets { list-style: none; display: grid; gap: 9px; font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+    .city-bullets { list-style: none; display: grid; gap: 9px; font-size: 0.9rem; line-height: 1.52; color: var(--text); }
     .city-bullets li { padding-left: 15px; position: relative; }
     .city-bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); }
     .city-bullets strong { color: var(--ink); }
@@ -374,57 +451,81 @@
       border: 1px solid var(--line-strong); background: var(--surface-deep); color: var(--gold);
       font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
       padding: 5px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .pulse-open:hover { border-color: var(--gold); }
+    .pulse-open:hover { border-color: var(--gold); box-shadow: 0 0 14px rgba(232, 193, 112, 0.15); }
 
-    /* TRUE 3D TILT CARDS BELOW THE GLOBE */
-    .perspective-grid { perspective: 1200px; }
-
+    /* 3D cards */
+    .perspective-grid { perspective: 1400px; }
     .metric-cards {
-      margin: 28px 0 18px;
+      margin: 32px 0 20px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
     }
     .card-3d {
       position: relative; border-radius: 20px;
       border: 1px solid var(--line-strong);
-      background: linear-gradient(155deg, rgba(255,255,255,0.045), transparent 45%), var(--surface);
-      backdrop-filter: blur(14px);
-      padding: 24px 24px;
+      background:
+        linear-gradient(155deg, rgba(255,255,255,0.055), transparent 48%),
+        var(--surface);
+      backdrop-filter: blur(16px);
+      padding: 24px;
       transform-style: preserve-3d;
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s, box-shadow 0.25s;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      will-change: transform;
     }
     [data-theme="light"] .card-3d {
-      background: linear-gradient(155deg, rgba(255,255,255,0.9), rgba(241,245,249,0.75)), var(--surface);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      background: linear-gradient(155deg, rgba(255,255,255,0.95), rgba(241,245,249,0.8)), var(--surface);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
     }
-    .card-3d:hover { border-color: var(--gold); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42); }
-    .card-3d .pop { transform: translateZ(20px); }
+    .card-3d::after {
+      content: "";
+      position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 0%, var(--glow-a), transparent 55%);
+      transition: opacity 0.3s;
+    }
+    .card-3d:hover {
+      border-color: var(--gold);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+    .card-3d:hover::after { opacity: 1; }
+    .card-3d .pop { transform: translateZ(24px); }
 
     .m-val {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.8rem, 3vw, 2.3rem);
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.85rem, 3vw, 2.4rem);
       font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1;
     }
     .m-val span { color: var(--gold); }
-    .m-lbl { margin-top: 7px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); }
+    .m-lbl {
+      margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      letter-spacing: 0.07em; text-transform: uppercase; color: var(--cyan);
+    }
     .m-sub { margin-top: 4px; font-size: 0.84rem; color: var(--muted); }
 
-    /* Showcase 3D Trio (Lab + 2 Open Source Systems — No Flat Pentagon, No Duplication!) */
-    section.block { padding: 54px 0; }
-    .sec-head-clean { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    section.block { padding: 56px 0; }
+    .sec-head-clean {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 26px;
+    }
     .sec-head-clean h2 {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.4rem);
       font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
     }
-    .sec-head-clean h2 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); }
+    .sec-head-clean h2 em {
+      font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold);
+    }
 
-    .work-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; }
-    .w-card { display: flex; flex-direction: column; gap: 14px; min-height: 270px; }
-    .w-card.featured { border-color: rgba(56, 189, 248, 0.42); }
-    .w-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
-    .w-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; color: var(--ink); line-height: 1.2; }
+    .work-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px; }
+    .w-card { display: flex; flex-direction: column; gap: 14px; min-height: 280px; }
+    .w-card.featured { border-color: rgba(56, 189, 248, 0.45); }
+    .w-tag {
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase;
+    }
+    .w-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.32rem; color: var(--ink); line-height: 1.2; }
     .w-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); margin-top: -6px; }
-    .w-card p { font-size: 0.93rem; line-height: 1.58; color: var(--text); }
+    .w-card p { font-size: 0.93rem; line-height: 1.6; color: var(--text); }
     .mini-flow {
       padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-deep);
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -440,81 +541,139 @@
     }
     .w-foot a:hover { color: var(--cyan); }
 
-    /* Direct Line Contact Card */
-    .contact-wrap { padding: 26px 0 60px; }
+    /* Contact */
+    .contact-wrap { padding: 28px 0 64px; }
     .contact-card {
       border-radius: 26px; border: 1px solid var(--line-strong);
       background:
-        radial-gradient(ellipse 65% 80% at 15% 0%, var(--glow-a), transparent 65%),
-        radial-gradient(ellipse 55% 75% at 88% 100%, var(--glow-b), transparent 65%),
+        radial-gradient(ellipse 70% 80% at 12% 0%, var(--glow-a), transparent 62%),
+        radial-gradient(ellipse 55% 70% at 90% 100%, var(--glow-b), transparent 62%),
         var(--surface);
-      padding: 52px 38px; text-align: center;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      padding: 56px 40px; text-align: center;
+      box-shadow: var(--shadow-deep);
     }
-    .contact-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.07; color: var(--ink); }
-    .contact-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); }
-    .contact-sub { max-width: 540px; margin: 16px auto 26px; font-size: 1rem; }
+    .contact-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; color: var(--ink);
+    }
+    .contact-title em {
+      font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold);
+    }
+    .contact-sub { max-width: 560px; margin: 18px auto 28px; font-size: 1.02rem; line-height: 1.7; }
     .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .contact-meta { margin-top: 22px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .contact-meta {
+      margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted);
+      display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+    }
 
     footer { border-top: 1px solid var(--line); padding: 24px 0 40px; }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .foot-left { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); }
     .socials { display: flex; gap: 10px; }
-    .socials a { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--text); }
-    .socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .socials a {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-strong);
+      display: grid; place-items: center; color: var(--text);
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .socials a:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
     .socials svg { width: 16px; height: 16px; fill: currentColor; }
 
-    /* Slide-Over World Pulse News Drawer (Moved cleanly off the city card!) */
+    /* Drawer */
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 210;
-      background: rgba(4, 7, 13, 0.65); backdrop-filter: blur(6px);
+      background: rgba(4, 7, 13, 0.68); backdrop-filter: blur(8px);
       display: none; justify-content: flex-end;
     }
-    .drawer-backdrop.open { display: flex; }
+    .drawer-backdrop.open { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .drawer {
-      width: min(410px, 92vw); height: 100%;
+      width: min(420px, 94vw); height: 100%;
       background: var(--surface-solid); border-left: 1px solid var(--line-strong);
       padding: 20px; display: flex; flex-direction: column; gap: 14px;
-      box-shadow: -24px 0 70px rgba(0, 0, 0, 0.55);
+      box-shadow: -28px 0 80px rgba(0, 0, 0, 0.55);
+      animation: slideIn 0.32s var(--ease);
     }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-    .drawer-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.1rem; color: var(--ink); }
+    @keyframes slideIn { from { transform: translateX(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .drawer-head strong { font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; color: var(--ink); }
     .feed-toggle { display: inline-flex; padding: 2px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); }
-    .ft-btn { border: none; background: transparent; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 10px; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    .ft-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 10px;
+      padding: 5px 10px; border-radius: 5px; cursor: pointer;
+    }
     .ft-btn.active { background: var(--code-bg); color: var(--cyan); font-weight: 600; }
     .news-list { display: grid; gap: 10px; overflow-y: auto; align-content: start; }
     .news-item {
       border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
       padding: 12px 14px; font-size: 13px; line-height: 1.42; color: var(--text);
+      transition: border-color 0.2s, color 0.2s;
     }
     .news-item:hover { border-color: var(--gold); color: var(--ink); }
-    .news-item span { display: block; font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--gold); margin-top: 5px; }
+    .news-item span {
+      display: block; font-family: "JetBrains Mono", monospace;
+      font-size: 10px; color: var(--gold); margin-top: 5px;
+    }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(4, 7, 13, 0.76); backdrop-filter: blur(8px); display: none; align-items: flex-start; justify-content: center; padding: 12vh 20px 20px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 540px; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--surface-solid); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
-    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
-    .modal-close { border: none; background: transparent; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; }
-    .cmd-input { width: 100%; padding: 14px 18px; border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; font-family: "JetBrains Mono", monospace; font-size: 13px; }
-    .cmd-list { padding: 8px; display: grid; gap: 2px; max-height: 330px; overflow-y: auto; }
-    .cmd-item { display: flex; justify-content: space-between; width: 100%; padding: 11px 14px; border-radius: 8px; border: none; background: transparent; color: var(--ink); font-family: "Inter", sans-serif; font-size: 13.5px; cursor: pointer; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(4, 7, 13, 0.78); backdrop-filter: blur(10px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 12vh 20px 20px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.22s ease; }
+    .modal-box {
+      width: 100%; max-width: 540px; border-radius: 18px;
+      border: 1px solid var(--line-strong); background: var(--surface-solid);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55); overflow: hidden;
+      animation: modalUp 0.3s var(--ease);
+    }
+    @keyframes modalUp {
+      from { transform: translateY(12px) scale(0.98); opacity: 0.7; }
+      to { transform: none; opacity: 1; }
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
+    }
+    .modal-close {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer;
+    }
+    .cmd-input {
+      width: 100%; padding: 14px 18px; border: none; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--ink); outline: none;
+      font-family: "JetBrains Mono", monospace; font-size: 13px;
+    }
+    .cmd-list { padding: 8px; display: grid; gap: 2px; max-height: 340px; overflow-y: auto; }
+    .cmd-item {
+      display: flex; justify-content: space-between; width: 100%;
+      padding: 11px 14px; border-radius: 8px; border: none; background: transparent;
+      color: var(--ink); font-family: "Inter", sans-serif; font-size: 13.5px; cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
     .cmd-item:hover { background: var(--code-bg); color: var(--cyan); }
     .cmd-item span.hint { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
-    .tldr-body { padding: 22px; display: grid; gap: 14px; font-size: 0.94rem; }
-    .tldr-body h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; color: var(--ink); }
-    .tldr-body ul { list-style: none; display: grid; gap: 8px; }
+    .tldr-body { padding: 22px; display: grid; gap: 14px; font-size: 0.95rem; }
+    .tldr-body h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.32rem; color: var(--ink); }
+    .tldr-body ul { list-style: none; display: grid; gap: 9px; }
     .tldr-body li { padding-left: 16px; position: relative; }
     .tldr-body li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); }
     .tldr-body strong { color: var(--ink); }
 
     .toast {
-      position: fixed; bottom: 24px; left: 50%;
-      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; z-index: 250;
-      padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg);
+      position: fixed; bottom: 26px; left: 50%;
+      transform: translateX(-50%) translateY(22px); opacity: 0; pointer-events: none; z-index: 250;
+      padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--bg);
       font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500;
       transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -531,12 +690,14 @@
       .ge-center { height: 340px; }
       .contact-card { padding: 36px 20px; }
       .wrap, .monitor-inner, .nav-inner { padding-left: 14px; padding-right: 14px; }
+      .metric-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="bg-atmosphere"></div>
   <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
   <div class="progress-bar" id="progress"></div>
 
   <header>
@@ -579,12 +740,15 @@
   </div>
 
   <main id="top" class="wrap">
-    <!-- HERO -->
     <section class="hero-intro">
-      <div class="chapter-tag"><span class="pulse-dot"></span><span>LONDON · SOUTH AFRICA · SHANGHAI · SEOUL</span></div>
+      <div class="chapter-tag">
+        <span class="pulse-dot"></span>
+        <span>LONDON · SOUTH AFRICA · SHANGHAI · SEOUL</span>
+      </div>
       <h1>Anyone can spin up a swarm.<br />I make it <em>survive production.</em></h1>
       <p class="hero-sub">
-        <strong>Rihad Variawa</strong> — building fast, reliable backends, streaming platforms, and safe AI agent systems across four countries. Click any city on the globe to see what was built there.
+        <strong>Rihad Variawa</strong> — I design and ship fast, reliable backends, streaming platforms, and safe AI agent systems across four countries.
+        Click any city on the globe to see exactly what was built there — the constraints, the numbers, and the trade-offs.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
@@ -593,7 +757,6 @@
       </div>
     </section>
 
-    <!-- 3D EARTH CONSOLE (NO BROKEN AIRSPACE, NO RADIO, NO EXPERIENCE DUPLICATION!) -->
     <section id="earth" class="godseye">
       <aside class="ge-left">
         <div class="ge-title">Data Layers</div>
@@ -614,10 +777,10 @@
         </button>
 
         <div class="ge-legend">
-          <div class="leg-row"><span class="leg-dot" style="background:#e8c170;"></span><span>Career Cities</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#fb923c;"></span><span>Quake M2.5–4.7</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#f43f5e;"></span><span>Major Quake M4.8+</span></div>
-          <div class="leg-row"><span class="leg-dot" style="background:#38bdf8;"></span><span>ISS Live Orbit</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#e8c170;color:#e8c170;"></span><span>Career Cities</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#fb923c;color:#fb923c;"></span><span>Quake M2.5–4.7</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#f43f5e;color:#f43f5e;"></span><span>Major Quake M4.8+</span></div>
+          <div class="leg-row"><span class="leg-dot" style="background:#38bdf8;color:#38bdf8;"></span><span>ISS Live Orbit</span></div>
         </div>
 
         <div class="ge-telemetry">
@@ -640,7 +803,6 @@
         <div class="ge-city-dock" id="cityPills"></div>
       </div>
 
-      <!-- RIGHT PANEL: WHAT WAS BUILT IN EACH CITY -->
       <aside class="ge-right">
         <div class="city-head">
           <strong id="cityTitle">Johannesburg, SA</strong>
@@ -658,15 +820,37 @@
       </aside>
     </section>
 
-    <!-- 3D TILT METRIC CARDS -->
     <div class="perspective-grid metric-cards">
-      <div class="card-3d" data-tilt><div class="pop"><div class="m-val"><span>2</span> TB/hr</div><div class="m-lbl">Live Data Flow</div><div class="m-sub">Time-partitioned telemetry</div></div></div>
-      <div class="card-3d" data-tilt><div class="pop"><div class="m-val">$<span>50</span>M+</div><div class="m-lbl">Daily Volume</div><div class="m-sub">Low-latency pricing engines</div></div></div>
-      <div class="card-3d" data-tilt><div class="pop"><div class="m-val">&lt; <span>5</span>ms</div><div class="m-lbl">Response Speed</div><div class="m-sub">Async APIs &amp; raw sockets</div></div></div>
-      <div class="card-3d" data-tilt><div class="pop"><div class="m-val">-<span>55</span>%</div><div class="m-lbl">Faster Recovery</div><div class="m-sub">Circuit breakers &amp; DLQ replay</div></div></div>
+      <div class="card-3d" data-tilt>
+        <div class="pop">
+          <div class="m-val"><span>2</span> TB/hr</div>
+          <div class="m-lbl">Live Data Flow</div>
+          <div class="m-sub">Time-partitioned telemetry</div>
+        </div>
+      </div>
+      <div class="card-3d" data-tilt>
+        <div class="pop">
+          <div class="m-val">$<span>50</span>M+</div>
+          <div class="m-lbl">Daily Volume</div>
+          <div class="m-sub">Low-latency pricing engines</div>
+        </div>
+      </div>
+      <div class="card-3d" data-tilt>
+        <div class="pop">
+          <div class="m-val">&lt; <span>5</span>ms</div>
+          <div class="m-lbl">Response Speed</div>
+          <div class="m-sub">Async APIs &amp; raw sockets</div>
+        </div>
+      </div>
+      <div class="card-3d" data-tilt>
+        <div class="pop">
+          <div class="m-val">-<span>55</span>%</div>
+          <div class="m-lbl">Faster Recovery</div>
+          <div class="m-sub">Circuit breakers &amp; DLQ replay</div>
+        </div>
+      </div>
     </div>
 
-    <!-- 3D TILT INTERACTIVE LAB & OPEN SOURCE BUILDS -->
     <section id="builds" class="block perspective-grid">
       <div class="sec-head-clean">
         <h2>Interactive systems &amp; <em>open source.</em></h2>
@@ -682,7 +866,7 @@
               <span class="mf-node c">Idempotent</span><span>→</span>
               <span class="mf-node">Multi-AZ</span>
             </div>
-            <p>Public educational 3D walkthrough with zero NDA data. Step through 7 stages, tilt the board in 3D, trigger duplicate retries or zone outages, and inspect any component.</p>
+            <p>Public educational 3D walkthrough with zero NDA data. Step through seven stages, tilt the board, trigger duplicate retries or zone outages, and inspect any component live.</p>
             <div class="w-foot">
               <a href="lab.html">Launch 3D Lab →</a>
               <span style="color:var(--cyan);">LIVE</span>
@@ -695,7 +879,7 @@
             <div class="w-tag">Open Source</div>
             <h3>Enterprise MLOps Pipeline</h3>
             <div class="w-sub">Vault KV v2 · Great Expectations · MLflow</div>
-            <p>3-stage blocking release gate with runtime secret injection, PR schema-drift protection, and automated model promotion on PostgreSQL and SeaweedFS (S3).</p>
+            <p>Three-stage blocking release gate with runtime secret injection, PR schema-drift protection, and automated model promotion on PostgreSQL and SeaweedFS (S3).</p>
             <div class="w-foot">
               <a href="https://github.com/2series/enterprise-mlops-devsecops-pipeline" target="_blank" rel="noreferrer">View Repo ↗</a>
               <span style="color:var(--muted);">PUBLIC</span>
@@ -708,7 +892,7 @@
             <div class="w-tag">Open Source</div>
             <h3>Async ML Inference Engine</h3>
             <div class="w-sub">FastAPI · HTTP 202 · Redis TTL</div>
-            <p>Non-blocking model serving returning UUID task tickets in under 5ms, backed by background workers and stateless Redis result polling with automatic TTL cleanup.</p>
+            <p>Non-blocking model serving that returns UUID task tickets in under 5 ms, backed by background workers and stateless Redis result polling with automatic TTL cleanup.</p>
             <div class="w-foot">
               <a href="https://github.com/2series/async-ml-inference-redis-engine" target="_blank" rel="noreferrer">View Repo ↗</a>
               <span style="color:var(--muted);">PUBLIC</span>
@@ -718,14 +902,14 @@
       </div>
     </section>
 
-    <!-- DIRECT LINE -->
     <section id="contact" class="contact-wrap perspective-grid">
       <div class="card-3d contact-card" data-tilt>
         <div class="pop">
-          <div class="w-tag" style="margin-bottom:10px;">Direct Line</div>
+          <div class="w-tag" style="margin-bottom:12px;">Direct Line</div>
           <h2 class="contact-title">If your systems matter,<br />let’s <em>build it right.</em></h2>
           <p class="contact-sub">
-            Open to <strong>Principal / Staff Engineering</strong> roles (Remote UK, EU, US EST &amp; B2B Contract). Calls are briefly screened via Cal.com.
+            Open to <strong>Principal / Staff Engineering</strong> roles (Remote UK, EU, US EST &amp; B2B Contract).
+            Short calls are screened via Cal.com — bring the hard problem, not the pitch deck.
           </p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="https://cal.com/rihad-variawa" target="_blank" rel="noreferrer">Book 15 minutes →</a>
@@ -759,7 +943,7 @@
     </div>
   </footer>
 
-  <!-- Slide-Over World Pulse Drawer (Live Headlines & Weather kept cleanly separate!) -->
+  <!-- World Pulse Drawer -->
   <div class="drawer-backdrop" id="pulseBackdrop">
     <aside class="drawer" role="dialog" aria-modal="true" aria-label="World Pulse headlines">
       <div class="drawer-head">
@@ -780,7 +964,7 @@
     </aside>
   </div>
 
-  <!-- Searchable ⌘K -->
+  <!-- ⌘K -->
   <div class="modal-backdrop" id="cmdBackdrop">
     <div class="modal-box" role="dialog" aria-modal="true">
       <input class="cmd-input" id="cmdSearch" type="text" placeholder="Search cities, lab, themes, or actions…" autocomplete="off" />
@@ -788,7 +972,7 @@
     </div>
   </div>
 
-  <!-- Clean Fixed TL;DR Modal -->
+  <!-- TL;DR -->
   <div class="modal-backdrop" id="tldrBackdrop">
     <div class="modal-box" role="dialog" aria-modal="true">
       <div class="modal-head"><span>TL;DR · QUICK BRIEF</span><button class="modal-close" id="closeTldr" type="button">ESC ✕</button></div>
@@ -797,7 +981,7 @@
         <p>I build fast, reliable backend systems, event-driven streaming pipelines, and safe AI agent runtimes across prop trading, banking, FinTech, and enterprise platforms.</p>
         <ul>
           <li><strong>What I solve:</strong> Slow APIs, database lockups, dropped events, and runaway AI costs.</li>
-          <li><strong>Measured results:</strong> 2 TB/hr telemetry · sub-5ms response engines · 1B+ row zero-downtime migration · -55% MTTR · -28% AI compute overhead.</li>
+          <li><strong>Measured results:</strong> 2 TB/hr telemetry · sub-5ms response engines · 1B+ row zero-downtime migration · −55% MTTR · −28% AI compute overhead.</li>
           <li><strong>Availability:</strong> South Africa (UTC+2) · Remote UK / EU / US EST · Full-Time &amp; B2B Contract.</li>
         </ul>
         <div class="contact-actions" style="justify-content:flex-start;margin-top:4px;">
@@ -816,16 +1000,16 @@
     const safeUrl = (u = "") => (/^https?:\/\//i.test(u) ? u : "#");
     const getEmail = () => ["rihadv021", "gmail.com"].join("@");
 
-    // True CSS 3D Mouse Tilt on Cards
+    // Stronger CSS 3D tilt
     document.querySelectorAll("[data-tilt]").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(1000px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-2px)`;
+        card.style.transform = `perspective(1200px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px) scale(1.01)`;
       });
       card.addEventListener("pointerleave", () => {
-        card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+        card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)";
       });
     });
 
@@ -835,7 +1019,6 @@
       document.getElementById("loadTime").textContent = `${Math.max(12, ms)} ms`;
     });
 
-    // Great-circle geometry + exact screen-heading airplane
     const toRad = (d) => (d * Math.PI) / 180;
     const toDeg = (r) => (r * 180) / Math.PI;
     const haversineKm = (a1, o1, a2, o2) => {
@@ -879,7 +1062,6 @@
       71: "Light snow", 73: "Snow", 80: "Showers", 95: "Thunderstorm"
     };
 
-    // Each city owns its real work story directly — zero duplicate Experience section below!
     const CITIES = [
       {
         id: "jhb", iata: "JNB", label: "Joburg", title: "Johannesburg, SA",
@@ -928,7 +1110,7 @@
         role: "Senior Backend Engineer · FinTech",
         bullets: [
           "Replaced brittle sync pipes with <strong>AWS Kinesis + Redis</strong> (<strong>2,000+ RPS</strong>, zero lost messages).",
-          "Enforced DynamoDB idempotency (<strong>-45% timeouts</strong>) and multi-region failover (<strong>99.95%</strong> uptime).",
+          "Enforced DynamoDB idempotency (<strong>−45% timeouts</strong>) and multi-region failover (<strong>99.95%</strong> uptime).",
           "Cut end-of-day ledger settlement windows by <strong>60%</strong> + built React/TS ops consoles."
         ],
         chips: ["AWS Kinesis", "Redis", "DynamoDB", "React + TS"]
@@ -942,7 +1124,7 @@
         bullets: [
           "Built Python pricing engines handling <strong>$50M+ daily volume</strong> under <strong>5ms</strong>.",
           "Tuned Linux sockets (<strong>TCP_NODELAY, epoll</strong>) for <strong>99.99%</strong> feed availability.",
-          "Shipped inline circuit breakers halting cascading quotes during volatility."
+          "Shipped inline circuit breakers that halted cascading quotes during volatility spikes."
         ],
         chips: ["Python", "epoll", "FIX", "NumPy"]
       }
@@ -964,9 +1146,14 @@
       const h = document.documentElement;
       progress.style.width = `${Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100)}%`;
     }, { passive: true });
+
     const toast = document.getElementById("toast");
     const showToast = (m) => { toast.textContent = m; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
-    const copyEmail = async () => { const a = getEmail(); try { await navigator.clipboard.writeText(a); } catch {} showToast(`Copied ${a}`); };
+    const copyEmail = async () => {
+      const a = getEmail();
+      try { await navigator.clipboard.writeText(a); } catch {}
+      showToast(`Copied ${a}`);
+    };
     document.getElementById("copyEmail").addEventListener("click", copyEmail);
     document.getElementById("tldrCopy").addEventListener("click", copyEmail);
 
@@ -979,14 +1166,13 @@
     };
     setInterval(rotateWorldFeed, 4200);
 
-    // ================= 3D GLOBE + SCREEN-LOCKED ✈ AIRPLANE =================
     let world = null, currentAlt = 2.35, pathTimer = null, planeRaf = null;
     const stage = document.getElementById("globeStage");
     const mount = document.getElementById("globeMount");
     const flightBadge = document.getElementById("flightBadge");
 
     const planeEl = document.createElement("div");
-    planeEl.style.cssText = "width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 0 8px #e8c170);";
+    planeEl.style.cssText = "width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 0 10px #e8c170);";
     planeEl.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;fill:#ffffff;stroke:#e8c170;stroke-width:0.8;transform-origin:center;"><path d="M12 2L14 9L21 13L21 15L14 13L14 18.5L17 20.5L17 22L12 20.5L7 22L7 20.5L10 18.5L10 13L3 15L3 13L10 9Z"/></svg>`;
 
     const syncGlobeLayers = () => {
@@ -1080,7 +1266,6 @@
       planeRaf = requestAnimationFrame(step);
     };
 
-    // Weather + Separate World Pulse News Drawer
     let cityReqToken = 0, cityCtrl = null;
     const loadCityLive = async (city) => {
       const token = ++cityReqToken;
@@ -1103,7 +1288,9 @@
           document.getElementById("wxMain").textContent = txt;
           document.getElementById("pulseWx").textContent = `${txt} · Wind ${Math.round(c.wind_speed_10m)} km/h`;
         }
-      } catch (e) { if (e.name !== "AbortError" && token === cityReqToken) document.getElementById("wxMain").textContent = "Weather offline"; }
+      } catch (e) {
+        if (e.name !== "AbortError" && token === cityReqToken) document.getElementById("wxMain").textContent = "Weather offline";
+      }
 
       const q = feedKind === "tech" ? city.qTech : city.qTop;
       try {
@@ -1128,7 +1315,9 @@
           newsEl.innerHTML = hits.length
             ? hits.map((h) => `<a class="news-item" href="${esc(safeUrl(h.url || `https://news.ycombinator.com/item?id=${h.objectID}`))}" target="_blank" rel="noreferrer">${esc(h.title || "")}<span>Hacker News ↗</span></a>`).join("")
             : `<div class="news-item">No stories available right now.</div>`;
-        } catch (err) { if (err.name !== "AbortError" && token === cityReqToken) newsEl.innerHTML = `<div class="news-item">Headlines temporarily unavailable.</div>`; }
+        } catch (err) {
+          if (err.name !== "AbortError" && token === cityReqToken) newsEl.innerHTML = `<div class="news-item">Headlines temporarily unavailable.</div>`;
+        }
       }
     };
 
@@ -1220,13 +1409,13 @@
 
     try {
       world = new Globe(mount, { animateIn: true })
-        .width(stage.clientWidth || 680).height(stage.clientHeight || 505)
+        .width(stage.clientWidth || 680).height(stage.clientHeight || 520)
         .backgroundColor("rgba(0,0,0,0)")
-        .showAtmosphere(true).atmosphereAltitude(0.18)
+        .showAtmosphere(true).atmosphereAltitude(0.2)
         .pathsData([])
         .pathPoints("coords").pathPointLat((p) => p[0]).pathPointLng((p) => p[1]).pathPointAlt((p) => p[2])
-        .pathStroke(1.5).pathDashLength(0.08).pathDashGap(0.03).pathDashAnimateTime(1400)
-        .ringRepeatPeriod(1700)
+        .pathStroke(1.6).pathDashLength(0.07).pathDashGap(0.025).pathDashAnimateTime(1200)
+        .ringRepeatPeriod(1600)
         .htmlElementsData([])
         .htmlLat((d) => d.lat).htmlLng((d) => d.lng).htmlAltitude((d) => d.alt)
         .htmlElement(() => planeEl)
@@ -1242,7 +1431,7 @@
 
       applyGlobeTheme(currentMode);
       const ctrl = world.controls();
-      ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.4; ctrl.enableZoom = false;
+      ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.38; ctrl.enableZoom = false;
       world.pointOfView({ lat: 8, lng: 22, altitude: currentAlt }, 0);
       mount.addEventListener("pointerdown", () => { ctrl.autoRotate = false; });
 
@@ -1266,7 +1455,7 @@
         currentAlt = 2.35; world.pathsData([]); world.htmlElementsData([]);
         flightBadge.classList.remove("show");
         world.pointOfView({ lat: 8, lng: 22, altitude: currentAlt }, 850);
-        ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.4;
+        ctrl.autoRotate = true; ctrl.autoRotateSpeed = 0.38;
       });
     } catch {
       mount.innerHTML = '<div style="height:100%;display:grid;place-items:center;font-family:JetBrains Mono,monospace;font-size:12px;color:#94a3b8;text-align:center;padding:24px;">WebGL unavailable in this browser view.</div>';
@@ -1287,7 +1476,6 @@
     };
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-    // Drawers & Modals
     const pulseBackdrop = document.getElementById("pulseBackdrop");
     const openPulse = () => pulseBackdrop.classList.add("open");
     document.getElementById("openPulse").addEventListener("click", openPulse);
@@ -1345,7 +1533,8 @@
     tldrBackdrop.addEventListener("click", (e) => { if (e.target === tldrBackdrop) tldrBackdrop.classList.remove("open"); });
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault(); cmdBackdrop.classList.contains("open") ? cmdBackdrop.classList.remove("open") : openCmd();
+        e.preventDefault();
+        cmdBackdrop.classList.contains("open") ? cmdBackdrop.classList.remove("open") : openCmd();
       } else if (e.key === "Escape") {
         cmdBackdrop.classList.remove("open");
         tldrBackdrop.classList.remove("open");

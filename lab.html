@@ -3,138 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Router Lab — Rihad Variawa</title>
-  <meta name="description" content="Event order router. Stream, once, multi-AZ. Click a box. Break it on purpose." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23040810'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23e8c170'%3ER%3C/text%3E%3C/svg%3E" />
+  <title>Router Lab — Interactive 3D Architecture</title>
+  <meta name="description" content="Public 3D distributed systems lab: event buffering, idempotency, dead-letter isolation, double-entry ledgers, and multi-zone failover." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2302060c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23e8c170'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root, [data-theme="dark"] {
-      --bg:#02060c; --surface:#06111e; --panel:#0a1628; --line:rgba(125,211,252,.12);
-      --line-strong:rgba(125,211,252,.22); --ink:#f0f9ff; --text:#c1d3e4; --muted:#7694ae;
+      --bg:#02060c; --surface:#06111e; --panel:#081526; --card:#0d1d33;
+      --line:rgba(125,211,252,.12); --line-strong:rgba(125,211,252,.24);
+      --ink:#f0f9ff; --text:#c1d3e4; --muted:#7694ae;
       --gold:#e8c170; --cyan:#38bdf8; --terra:#fb923c; --good:#34d399; --bad:#f43f5e;
+      --grid:rgba(56,189,248,.07); --wire:rgba(226,232,240,.65);
       --ease:cubic-bezier(.16,1,.3,1);
     }
     [data-theme="light"] {
-      --bg:#f4f1ea; --surface:#fff; --panel:#f8fafc; --line:rgba(15,23,42,.1);
-      --line-strong:rgba(15,23,42,.16); --ink:#0f172a; --text:#334155; --muted:#64748b;
+      --bg:#f4f1ea; --surface:#ffffff; --panel:#faf8f4; --card:#efece4;
+      --line:rgba(15,23,42,.1); --line-strong:rgba(15,23,42,.18);
+      --ink:#0f172a; --text:#334155; --muted:#64748b;
       --gold:#9a6b19; --cyan:#0f766e; --terra:#c2410c; --good:#059669; --bad:#e11d48;
+      --grid:rgba(15,23,42,.06); --wire:rgba(15,23,42,.48);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(2,6,12,.9);backdrop-filter:blur(14px);position:sticky;top:0;z-index:40}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:11px 20px;border-bottom:1px solid var(--line);
+      background:rgba(2,6,12,.9);backdrop-filter:blur(14px);position:sticky;top:0;z-index:40;
+    }
     [data-theme="light"] header{background:rgba(244,241,234,.92)}
-    .brand{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink)}
-    .mark{width:24px;height:24px;border-radius:7px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:15px}
-    .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .chip,.icon-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:11px;padding:7px 11px;border-radius:9px;cursor:pointer}
+    .brand{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink)}
+    .mark{width:25px;height:25px;border-radius:7px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:16px}
+    .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .chip,.icon-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:border-color .15s,color .15s}
     .chip:hover,.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-    .chip.on{border-color:var(--cyan);background:rgba(56,189,248,.12);color:var(--cyan)}
-    .chip.danger.on{border-color:var(--bad);background:rgba(244,63,94,.12);color:var(--bad)}
-    .layout{display:grid;grid-template-columns:200px 1fr 320px;min-height:calc(100vh - 57px)}
-    @media(max-width:1100px){.layout{grid-template-columns:1fr}.spine,.rail{border-right:none;border-left:none;border-bottom:1px solid var(--line)}}
-    .spine{border-right:1px solid var(--line);background:var(--panel);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
-    .spine h2{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:0 8px 10px}
-    .step{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 10px;border-radius:10px;cursor:pointer;display:grid;gap:2px}
-    .step strong{font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--ink);font-weight:600}
-    .step span{font-family:"JetBrains Mono",monospace;font-size:10px}
+    .chip.on{border-color:var(--cyan);background:rgba(56,189,248,.13);color:var(--cyan)}
+    .chip.warn.on{border-color:var(--terra);background:rgba(251,146,60,.13);color:var(--terra)}
+    .chip.danger.on{border-color:var(--bad);background:rgba(244,63,94,.13);color:var(--bad)}
+
+    .layout{display:grid;grid-template-columns:210px 1fr 330px;min-height:calc(100vh - 54px)}
+    @media(max-width:1120px){.layout{grid-template-columns:1fr}.spine,.rail{border-right:none;border-left:none;border-bottom:1px solid var(--line)}}
+
+    /* Left Path Spine */
+    .spine{border-right:1px solid var(--line);background:var(--panel);padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+    .spine h2{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:2px 8px 8px}
+    .step{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;cursor:pointer;display:grid;gap:2px}
+    .step:hover{background:var(--surface)}
+    .step strong{font-family:"Space Grotesk",sans-serif;font-size:12.5px;color:var(--ink);font-weight:600}
+    .step span{font-family:"JetBrains Mono",monospace;font-size:9.8px}
     .step.active{border-color:var(--line-strong);background:var(--surface);color:var(--cyan)}
     .step.active strong{color:var(--cyan)}
     .step.done strong{color:var(--good)}
-    .stage-wrap{display:flex;flex-direction:column;min-height:0}
-    .hud{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-    .metric{min-width:110px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
-    .metric .l{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-    .metric .v{font-family:"Space Grotesk",sans-serif;font-size:1.25rem;color:var(--ink);font-weight:700;margin-top:2px}
+
+    /* Center Stage */
+    .stage-wrap{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .hud-metrics{display:flex;gap:8px;flex-wrap:wrap}
+    .metric{min-width:100px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:7px 11px}
+    .metric .l{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+    .metric .v{font-family:"Space Grotesk",sans-serif;font-size:1.12rem;color:var(--ink);font-weight:700;margin-top:1px}
     .metric .v.warn{color:var(--terra)}.metric .v.bad{color:var(--bad)}.metric .v.good{color:var(--good)}
+
+    .view-ctrls{display:flex;gap:6px;align-items:center}
+
+    /* 3D Perspective Viewport (No Squashed Text!) */
     .viewport{
-      flex:1;position:relative;overflow:hidden;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 40%,rgba(56,189,248,.08),transparent 70%),
-        linear-gradient(180deg,rgba(255,255,255,.02),transparent 40%),
-        var(--bg);
-      min-height:420px;
+      flex:1;position:relative;overflow:hidden;min-height:430px;
+      background:radial-gradient(ellipse 65% 55% at 50% 48%,rgba(56,189,248,.1),transparent 72%),var(--bg);
+      display:grid;place-items:center;
+      perspective:1250px;
     }
-    /* Board is FIXED. Only nodes/wires move. */
+    .board-scaler{width:760px;height:400px;transform-origin:center center;display:grid;place-items:center;perspective:1250px}
     .board{
-      position:absolute;left:50%;top:52%;
-      width:720px;height:420px;
-      transform:translate(-50%,-50%);
+      width:760px;height:400px;position:relative;
       transform-style:preserve-3d;
-      pointer-events:none;
+      transition:transform .35s var(--ease);
     }
     .floor{
-      position:absolute;inset:0;
-      border:1px solid var(--line);
-      border-radius:18px;
-      background:
-        linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px),
-        var(--panel);
-      background-size:28px 28px;
-      box-shadow:0 30px 80px rgba(0,0,0,.45);
-      transform:rotateX(58deg) rotateZ(-18deg) scale(1.05);
-      transform-origin:center center;
+      position:absolute;inset:0;border-radius:22px;
+      border:1px solid var(--line-strong);
+      background-color:var(--panel);
+      background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+      background-size:38px 38px;
+      box-shadow:0 36px 88px rgba(0,0,0,.5);
+      transform:translateZ(0);
     }
-    .nodes{position:absolute;inset:0;transform:rotateX(58deg) rotateZ(-18deg) scale(1.05);transform-origin:center center;pointer-events:auto}
+    .floor-edge{
+      position:absolute;left:12px;right:12px;bottom:-14px;height:14px;
+      border-radius:0 0 18px 18px;border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(15,30,54,.95),rgba(4,8,16,.98));
+      transform-origin:top;transform:rotateX(-90deg);
+    }
+    [data-theme="light"] .floor-edge{background:linear-gradient(180deg,#cbd5e1,#94a3b8)}
+
+    .wires{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(3px);pointer-events:none;overflow:visible}
+    .wires path{fill:none;stroke-width:2.2;stroke-linecap:round}
+
+    /* True Elevated 3D Rounded Nodes */
+    .nodes{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
     .node{
-      position:absolute;width:118px;min-height:58px;
-      border-radius:12px;border:1px solid var(--line-strong);
-      background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 50%),var(--surface);
-      box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.2);
-      padding:8px 10px;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;
-      pointer-events:auto;
+      position:absolute;width:114px;height:64px;margin-left:-57px;margin-top:-32px;
+      transform-style:preserve-3d;transform:translateZ(26px);
+      cursor:pointer;pointer-events:auto;
+      transition:transform .22s var(--ease);
     }
-    .node:hover,.node.selected{border-color:var(--cyan);box-shadow:0 16px 36px rgba(0,0,0,.4),0 0 0 1px var(--cyan);transform:translateY(-3px)}
-    .node .ico{font-size:14px;line-height:1}
-    .node .ttl{font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--ink);font-weight:600;margin-top:2px}
-    .node .sub{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);margin-top:2px}
-    .node .badge{position:absolute;top:-8px;right:-6px;font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 6px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--muted)}
-    .node.c-client{border-color:rgba(232,193,112,.45)}
-    .node.c-api{border-color:rgba(56,189,248,.45)}
-    .node.c-stream{border-color:rgba(251,146,60,.5)}
-    .node.c-cache{border-color:rgba(52,211,153,.45)}
-    .node.c-db{border-color:rgba(167,139,250,.5)}
-    .node.c-ledger{border-color:rgba(232,193,112,.55)}
-    .node.c-dlq{border-color:rgba(244,63,94,.55)}
-    .node.c-zone{border-color:rgba(56,189,248,.35)}
-    .node.fail{border-color:var(--bad)!important;animation:pulseFail 1.2s ease infinite}
-    @keyframes pulseFail{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.35)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
-    .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:rotateX(58deg) rotateZ(-18deg) scale(1.05);transform-origin:center center;overflow:visible}
-    .wires path{fill:none;stroke-width:2;opacity:.85}
-    .pkt{offset-rotate:0deg}
-    .log-strip{border-top:1px solid var(--line);background:var(--panel);padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);max-height:88px;overflow:auto}
-    .log-strip div{padding:2px 0}.log-strip .ok{color:var(--good)}.log-strip .err{color:var(--bad)}.log-strip .info{color:var(--cyan)}
+    .node:hover,.node.selected{transform:translateZ(40px)}
+    .n-shadow{
+      position:absolute;inset:5px;border-radius:15px;
+      background:rgba(0,0,0,.55);filter:blur(9px);
+      transform:translateZ(-24px) translateY(8px);pointer-events:none;
+    }
+    .n-wall-1,.n-wall-2{position:absolute;inset:0;border-radius:15px;pointer-events:none}
+    .n-wall-1{transform:translateZ(-11px);opacity:.92}
+    .n-wall-2{transform:translateZ(-19px);opacity:.72}
+    .n-face{
+      position:absolute;inset:0;border-radius:15px;
+      border:1.5px solid rgba(255,255,255,.32);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      padding:6px;color:#050b14;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+    }
+    .node.selected .n-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 2px var(--cyan)}
+    .node.fail .n-face{box-shadow:0 0 24px rgba(244,63,94,.65),0 0 0 2px var(--bad)!important}
+    .node.dim{opacity:.36}
+
+    .node .ico{font-size:14px;line-height:1;margin-bottom:2px}
+    .node .ttl{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;line-height:1.1}
+    .node .sub{font-family:"JetBrains Mono",monospace;font-size:8.8px;font-weight:600;opacity:.82;margin-top:2px}
+    .node .badge{
+      position:absolute;top:-22px;left:50%;transform:translateX(-50%) translateZ(16px);
+      font-family:"JetBrains Mono",monospace;font-size:8.8px;font-weight:700;
+      padding:2px 8px;border-radius:999px;border:1px solid currentColor;
+      background:#06111e;white-space:nowrap;pointer-events:none;
+    }
+
+    /* Node Color Palettes */
+    .c-client .n-face{background:linear-gradient(135deg,#fde68a,#e8c170);border-color:#fef3c7}
+    .c-client .n-wall-1,.c-client .n-wall-2{background:#855814}
+    .c-api .n-face{background:linear-gradient(135deg,#bae6fd,#38bdf8);border-color:#e0f2fe}
+    .c-api .n-wall-1,.c-api .n-wall-2{background:#0c4a6e}
+    .c-stream .n-face{background:linear-gradient(135deg,#fed7aa,#fb923c);border-color:#ffedd5}
+    .c-stream .n-wall-1,.c-stream .n-wall-2{background:#9a3412}
+    .c-cache .n-face{background:linear-gradient(135deg,#a7f3d0,#34d399);border-color:#d1fae5}
+    .c-cache .n-wall-1,.c-cache .n-wall-2{background:#065f46}
+    .c-db .n-face{background:linear-gradient(135deg,#ddd6fe,#a78bfa);border-color:#ede9fe}
+    .c-db .n-wall-1,.c-db .n-wall-2{background:#4c1d95}
+    .c-ledger .n-face{background:linear-gradient(135deg,#c7d2fe,#6366f1);border-color:#e0e7ff}
+    .c-ledger .n-wall-1,.c-ledger .n-wall-2{background:#312e81}
+    .c-dlq .n-face{background:linear-gradient(135deg,#fecdd3,#f43f5e);border-color:#ffe4e6}
+    .c-dlq .n-wall-1,.c-dlq .n-wall-2{background:#881337}
+    .c-zone .n-face{background:linear-gradient(135deg,#99f6e4,#14b8a6);border-color:#ccfbf1}
+    .c-zone .n-wall-1,.c-zone .n-wall-2{background:#115e59}
+
+    .log-strip{border-top:1px solid var(--line);background:var(--panel);padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);height:76px;overflow-y:auto}
+    .log-strip div{padding:1.5px 0}.log-strip .ok{color:var(--good)}.log-strip .err{color:var(--bad)}.log-strip .info{color:var(--cyan)}
+
+    /* Right Documentation Rail */
     .rail{border-left:1px solid var(--line);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
-    .rail h1{font-family:"Space Grotesk",sans-serif;font-size:1.35rem;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+    .rail h1{font-family:"Space Grotesk",sans-serif;font-size:1.3rem;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
     .rail h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--gold)}
-    .rail .q{font-size:.95rem;color:var(--text);line-height:1.55}
-    .box{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px}
-    .box .k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-    .box p{font-size:.88rem;color:var(--text);line-height:1.5}
-    .box.voice{border-color:rgba(232,193,112,.35)}
-    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .rail .q{font-size:.92rem;color:var(--text);line-height:1.55}
+    .box{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:11px 13px}
+    .box .k{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+    .box p{font-size:.86rem;color:var(--text);line-height:1.52}
+    .box.rule{border-color:rgba(56,189,248,.35)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
     .controls button{flex:1;min-width:70px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:11px;padding:10px;border-radius:10px;cursor:pointer}
     .controls button:hover{border-color:var(--cyan);color:var(--cyan)}
     .controls button.primary{background:var(--cyan);color:#02060c;border-color:var(--cyan);font-weight:600}
-    .inspector{position:fixed;right:20px;bottom:20px;width:min(340px,92vw);border:1px solid var(--line-strong);background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:none;z-index:50}
+
+    .inspector{position:fixed;right:20px;bottom:20px;width:min(340px,92vw);border:1px solid var(--gold);background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;z-index:50}
     .inspector.open{display:block}
     .inspector .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
     .inspector .h strong{font-family:"Space Grotesk",sans-serif;color:var(--ink)}
     .inspector .x{border:none;background:transparent;color:var(--muted);font-family:"JetBrains Mono",monospace;cursor:pointer}
-    .inspector p{font-size:.9rem;color:var(--text);line-height:1.55}
+    .inspector p{font-size:.88rem;color:var(--text);line-height:1.55}
     .inspector .tag{display:inline-block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--cyan);border:1px solid rgba(56,189,248,.3);padding:3px 8px;border-radius:6px}
-    footer{padding:10px 20px;border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    footer{padding:9px 20px;border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><span class="mark">R</span><span>rihad.variawa / lab</span></a>
+    <a class="brand" href="index.html"><span class="mark">R</span><span>rihad.variawa / router-lab</span></a>
     <div class="nav">
       <button class="chip on" id="faultNormal" type="button">Normal</button>
       <button class="chip" id="faultDup" type="button">Duplicate retry</button>
+      <button class="chip warn" id="faultPoison" type="button">Poison message</button>
       <button class="chip danger" id="faultZone" type="button">Zone outage</button>
       <button class="icon-btn" id="themeBtn" type="button">☀</button>
       <a class="chip" href="index.html">← Map</a>
@@ -143,31 +201,43 @@
 
   <div class="layout">
     <aside class="spine">
-      <h2>Path</h2>
+      <h2>Architecture Path</h2>
       <div id="steps"></div>
     </aside>
 
     <section class="stage-wrap">
-      <div class="hud" id="hud"></div>
-      <div class="viewport" id="viewport">
-        <div class="board" id="board">
-          <div class="floor"></div>
-          <svg class="wires" id="wires" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid meet"></svg>
-          <div class="nodes" id="nodes"></div>
+      <div class="hud">
+        <div class="hud-metrics" id="hud"></div>
+        <div class="view-ctrls">
+          <button class="chip" id="vFlat" type="button">Flat</button>
+          <button class="chip on" id="vIso" type="button">3D</button>
+          <button class="chip" id="vDeep" type="button">Deep 3D</button>
         </div>
       </div>
+
+      <div class="viewport" id="viewport">
+        <div class="board-scaler" id="scaler">
+          <div class="board" id="board">
+            <div class="floor"></div>
+            <div class="floor-edge"></div>
+            <svg class="wires" id="wires" viewBox="0 0 760 400"></svg>
+            <div class="nodes" id="nodes"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="log-strip" id="log"></div>
     </section>
 
     <aside class="rail">
       <div>
-        <div style="font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Order router</div>
+        <div style="font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Event-Driven Order Router</div>
         <h1 id="railTitle">Baseline</h1>
       </div>
       <p class="q" id="railQ"></p>
-      <div class="box"><div class="k">What changes</div><p id="railChange"></p></div>
-      <div class="box"><div class="k">What fails if you skip it</div><p id="railFail"></p></div>
-      <div class="box voice"><div class="k">How I say it</div><p id="railVoice"></p></div>
+      <div class="box"><div class="k">Why add this</div><p id="railChange"></p></div>
+      <div class="box"><div class="k">What breaks if skipped</div><p id="railFail"></p></div>
+      <div class="box rule"><div class="k">Design trade-off</div><p id="railTrade"></p></div>
       <div class="controls">
         <button type="button" id="btnBack">← Back</button>
         <button type="button" class="primary" id="btnNext">Next →</button>
@@ -183,296 +253,185 @@
   </div>
 
   <footer>
-    <span>Keyboard · ← → · R replay · 1 normal · 2 duplicate · 3 zone</span>
-    <span>Shanghai routing patterns · London platform constraints</span>
+    <span>Click any 3D block to read its docs · ← → step · R replay · 1–4 fault modes</span>
+    <span>Public educational architecture lab · Zero proprietary data</span>
   </footer>
 
   <script>
     const DOCS = {
-      client: {
-        title: "Trading client",
-        tag: "Producer",
-        body: "Submits an order intent. May retry on timeout. The router must treat a retry as the same order, not a second fill."
-      },
-      api: {
-        title: "API edge",
-        tag: "FastAPI · AsyncIO",
-        body: "Accepts the request, validates the schema, stamps a request id, and hands off to the stream. Does not own durability."
-      },
-      kinesis: {
-        title: "Kinesis stream",
-        tag: "Partitioned log",
-        body: "Ordered append log. Partition key is the order id so one order stays on one shard. Backpressure lives here, not in the web tier."
-      },
-      redis: {
-        title: "Redis",
-        tag: "Hot path · locks",
-        body: "Short-lived state and distributed locks. Fast enough for the open, not the system of record. Failover via Sentinel when a zone dies."
-      },
-      dynamo: {
-        title: "DynamoDB",
-        tag: "Idempotency store",
-        body: "Conditional put on the request key. First write wins. A duplicate retry returns the original outcome instead of a second fill."
-      },
-      ledger: {
-        title: "Ledger",
-        tag: "Postgres · double entry",
-        body: "Debit and credit in one transaction. Settlement reads the ledger, not the stream. If the numbers do not balance, the order did not happen."
-      },
-      dlq: {
-        title: "Dead letter queue",
-        tag: "Poison isolation",
-        body: "Bounded retries then isolation. A bad message does not block the shard. Replay is a deliberate action, not an accident."
-      },
-      zoneA: {
-        title: "Zone A",
-        tag: "Availability zone",
-        body: "One failure domain. Compute and a Redis node live here. When it dies, traffic must continue in Zone B."
-      },
-      zoneB: {
-        title: "Zone B",
-        tag: "Availability zone",
-        body: "Second failure domain. Warm consumers and a Redis replica. Not a passive backup story. Active capacity."
-      }
+      client:  { title:"Caller / Producer", tag:"External client", body:"Submits order requests over HTTPS. When a network response drops, the caller may safely retry using the exact same request ID." },
+      api:     { title:"Ingestion API Edge", tag:"Stateless FastAPI", body:"Validates schema, stamps correlation metadata, and acknowledges quickly after durable stream write. Never holds threads open for settlement." },
+      kinesis: { title:"AWS Kinesis Stream", tag:"Ordered partitioned log", body:"Appends incoming events into shards keyed by account ID so per-account order stays intact while absorbing sudden bursts." },
+      redis:   { title:"Redis Cache & Locks", tag:"In-memory speed tier", body:"Serves repeated read lookups, rate counters, and short coordination locks without hitting primary relational storage." },
+      dynamo:  { title:"DynamoDB Idempotency", tag:"Conditional write gate", body:"Checks unique request keys with atomic conditional puts. First write executes; retries return the cached result without double-execution." },
+      ledger:  { title:"Double-Entry Ledger", tag:"Append-only Postgres", body:"Records matching debit and credit rows in one ACID transaction. Never overwrites historical balances, keeping audits deterministic." },
+      dlq:     { title:"Dead-Letter Queue (DLQ)", tag:"Poison isolation", body:"Receives malformed or repeatedly failing events after bounded retries so one bad message never blocks an entire shard." },
+      zoneA:   { title:"Primary Zone (AZ-A)", tag:"Active availability zone", body:"Processes live consumer traffic and replicates state across zones. Monitored continuously by health probes." },
+      zoneB:   { title:"Secondary Zone (AZ-B)", tag:"Warm failover zone", body:"Takes over consumer & cache routing automatically via Sentinel/health checks if Zone A degrades." }
     };
 
     const STAGES = [
       {
-        id: "sync",
-        short: "Sync path",
-        title: "One request, one database",
-        q: "An order hits the API and writes straight to storage. Fine at noon. Not fine at the open.",
-        change: "Client → API → Ledger. No buffer. No second path.",
-        fail: "A timeout and a client retry create two fills. Morning volume stalls the web tier.",
-        voice: "I start from the path that looks simple, then show where it lies under load.",
-        metrics: { rps: "180", p99: "42 ms", dup: "open", dlq: "0" },
-        nodes: [
-          { id: "client", x: 40, y: 160, cls: "c-client", ico: "◎", title: "Client", sub: "Retry possible", doc: "client" },
-          { id: "api", x: 220, y: 160, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "FastAPI", doc: "api" },
-          { id: "ledger", x: 420, y: 160, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Postgres", doc: "ledger" }
+        id:"sync", short:"Sync path", title:"One request, one database",
+        q:"A caller hits the API and waits while the database commits directly inside the request.",
+        change:"Direct path: Client → API → Database. Zero buffering, zero extra hops.",
+        fail:"Under traffic bursts or slow queries, threads block, timeouts spike, and retries risk duplicate writes.",
+        trade:"Fastest to ship for low predictable load; tightly couples user latency to database lock contention.",
+        metrics:{rps:"Low",p99:"Variable",dup:"Open",dlq:"0"},
+        nodes:[
+          {id:"client",x:130,y:200,cls:"c-client",ico:"◎",title:"Client",sub:"Calls API",doc:"client"},
+          {id:"api",x:380,y:200,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Blocking",doc:"api"},
+          {id:"ledger",x:630,y:200,cls:"c-ledger",ico:"▤",title:"Database",sub:"Direct write",doc:"ledger"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "ledger", "#38bdf8"]
-        ]
+        wires:[["client","api","#e8c170"],["api","ledger","#38bdf8"]]
       },
       {
-        id: "numbers",
-        short: "Numbers",
-        title: "The open is not average traffic",
-        q: "Peak is the design load. Average is a comfort metric.",
-        change: "Same topology. Metrics jump. p99 climbs. Dup risk stays open.",
-        fail: "Architecture sized for averages fails when everyone submits at once.",
-        voice: "In Shanghai the open taught this every morning. Numbers first, then the diagram.",
-        metrics: { rps: "2,000+", p99: "180 ms", dup: "open", dlq: "0" },
-        nodes: [
-          { id: "client", x: 40, y: 160, cls: "c-client", ico: "◎", title: "Client", sub: "Burst", doc: "client" },
-          { id: "api", x: 220, y: 160, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Saturated", doc: "api", badge: "hot" },
-          { id: "ledger", x: 420, y: 160, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Lock waits", doc: "ledger", badge: "slow" }
+        id:"burst", short:"Burst load", title:"Spikes expose synchronous limits",
+        q:"Real traffic arrives in sharp waves—not smooth daily averages.",
+        change:"Same wiring, heavy burst load. Threads saturate waiting on row locks.",
+        fail:"Scaling more API servers alone only moves the pileup directly onto the database.",
+        trade:"Sizing servers for average traffic always fails during sudden market or peak events.",
+        metrics:{rps:"Burst!",p99:"Spiking",dup:"Open",dlq:"0"},
+        nodes:[
+          {id:"client",x:130,y:200,cls:"c-client",ico:"◎",title:"Client",sub:"Burst wave",doc:"client"},
+          {id:"api",x:380,y:200,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Queueing",doc:"api",badge:"BUSY"},
+          {id:"ledger",x:630,y:200,cls:"c-ledger",ico:"▤",title:"Database",sub:"Lock waits",doc:"ledger",badge:"HOT"}
         ],
-        wires: [
-          ["client", "api", "#fb923c"],
-          ["api", "ledger", "#fb923c"]
-        ]
+        wires:[["client","api","#fb923c"],["api","ledger","#f43f5e"]]
       },
       {
-        id: "stream",
-        short: "Stream",
-        title: "Put a log between accept and commit",
-        q: "Accept fast. Commit in workers. The edge stops owning durability.",
-        change: "Kinesis sits between API and workers. Partition key = order id.",
-        fail: "Without a log, retries and lag fight inside the request path.",
-        voice: "The stream is the contract with time. Everything else reads from it.",
-        metrics: { rps: "2,000+", p99: "18 ms", dup: "open", dlq: "0" },
-        nodes: [
-          { id: "client", x: 20, y: 150, cls: "c-client", ico: "◎", title: "Client", sub: "Submit", doc: "client" },
-          { id: "api", x: 160, y: 150, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Ack 202", doc: "api" },
-          { id: "kinesis", x: 320, y: 150, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Shards", doc: "kinesis", badge: "new" },
-          { id: "ledger", x: 500, y: 150, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Worker", doc: "ledger" }
+        id:"stream", short:"Stream log", title:"Buffer bursts with AWS Kinesis",
+        q:"Accept fast at the edge, land events in a durable partitioned log, and let workers drain smoothly.",
+        change:"AWS Kinesis sits between API Edge and Ledger workers, partitioned by account ID.",
+        fail:"Without durable buffering, spikes exceeding database capacity cause dropped orders and timeouts.",
+        trade:"Introduces eventual consistency: acceptance completes before final ledger settlement.",
+        metrics:{rps:"Buffered",p99:"Fast ACK",dup:"Open",dlq:"0"},
+        nodes:[
+          {id:"client",x:100,y:200,cls:"c-client",ico:"◎",title:"Client",sub:"Submits",doc:"client"},
+          {id:"api",x:285,y:200,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"HTTP 202",doc:"api"},
+          {id:"kinesis",x:475,y:200,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Shards",doc:"kinesis",badge:"NEW"},
+          {id:"ledger",x:660,y:200,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Workers",doc:"ledger"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "kinesis", "#fb923c"],
-          ["kinesis", "ledger", "#38bdf8"]
-        ]
+        wires:[["client","api","#e8c170"],["api","kinesis","#fb923c"],["kinesis","ledger","#38bdf8"]]
       },
       {
-        id: "redis",
-        short: "Hot path",
-        title: "Redis for the open, not the truth",
-        q: "Locks and short state belong in memory. Settlement does not.",
-        change: "Redis joins the worker path for locks and dedupe windows.",
-        fail: "Using Redis as the ledger loses history when a node dies.",
-        voice: "Fast path and source of truth are different jobs. I keep them apart.",
-        metrics: { rps: "2,000+", p99: "12 ms", dup: "open", dlq: "0" },
-        nodes: [
-          { id: "client", x: 20, y: 100, cls: "c-client", ico: "◎", title: "Client", sub: "Submit", doc: "client" },
-          { id: "api", x: 160, y: 100, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Ack 202", doc: "api" },
-          { id: "kinesis", x: 320, y: 100, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Shards", doc: "kinesis" },
-          { id: "redis", x: 320, y: 250, cls: "c-cache", ico: "⚡", title: "Redis", sub: "Locks", doc: "redis", badge: "new" },
-          { id: "ledger", x: 500, y: 160, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Postgres", doc: "ledger" }
+        id:"redis", short:"Hot cache", title:"Offload hot reads & locks to Redis",
+        q:"Memory handles repetitive status checks and short locks so databases focus purely on commits.",
+        change:"Redis joins beside the API and worker tier for fast status lookups and coordination.",
+        fail:"Without memory caching, frequent status polling amplifies read load during surges.",
+        trade:"Cache entries must have explicit TTLs and remain rebuildable from durable storage.",
+        metrics:{rps:"Buffered",p99:"Sub-ms read",dup:"Open",dlq:"0"},
+        nodes:[
+          {id:"client",x:100,y:155,cls:"c-client",ico:"◎",title:"Client",sub:"Submit/Poll",doc:"client"},
+          {id:"api",x:285,y:155,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Stateless",doc:"api"},
+          {id:"kinesis",x:475,y:115,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Shards",doc:"kinesis"},
+          {id:"redis",x:475,y:275,cls:"c-cache",ico:"⚡",title:"Redis",sub:"Cache + TTL",doc:"redis",badge:"NEW"},
+          {id:"ledger",x:660,y:185,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Postgres",doc:"ledger"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "kinesis", "#fb923c"],
-          ["kinesis", "redis", "#34d399"],
-          ["kinesis", "ledger", "#38bdf8"],
-          ["redis", "ledger", "#34d399"]
-        ]
+        wires:[["client","api","#e8c170"],["api","kinesis","#fb923c"],["api","redis","#34d399"],["kinesis","ledger","#38bdf8"],["redis","ledger","#34d399"]]
       },
       {
-        id: "once",
-        short: "Once",
-        title: "Idempotency is a write rule",
-        q: "A retry is not a new order. First successful write wins.",
-        change: "DynamoDB conditional put on the request key. Duplicate returns the same outcome.",
-        fail: "Without it, a timeout becomes a double fill.",
-        voice: "I care about the second message as much as the first. That is the job.",
-        metrics: { rps: "2,000+", p99: "14 ms", dup: "blocked", dlq: "0" },
-        nodes: [
-          { id: "client", x: 10, y: 100, cls: "c-client", ico: "◎", title: "Client", sub: "Retry ok", doc: "client" },
-          { id: "api", x: 140, y: 100, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Request id", doc: "api" },
-          { id: "kinesis", x: 280, y: 100, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Shards", doc: "kinesis" },
-          { id: "dynamo", x: 280, y: 250, cls: "c-db", ico: "◼", title: "DynamoDB", sub: "Idempotent", doc: "dynamo", badge: "new" },
-          { id: "redis", x: 430, y: 250, cls: "c-cache", ico: "⚡", title: "Redis", sub: "Locks", doc: "redis" },
-          { id: "ledger", x: 430, y: 100, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Once", doc: "ledger" }
+        id:"once", short:"Idempotency", title:"Enforce once-only execution with DynamoDB",
+        q:"Networks drop responses and callers retry. A retry must return the first result—never run twice.",
+        change:"DynamoDB stores each unique request ID via atomic conditional puts before ledger write.",
+        fail:"Click Duplicate Retry at the top: without this gate, retries silently execute twice.",
+        trade:"Adds one fast key check per event and requires TTL cleanup for aged keys.",
+        metrics:{rps:"Buffered",p99:"Fast ACK",dup:"Blocked",dlq:"0"},
+        nodes:[
+          {id:"client",x:95,y:155,cls:"c-client",ico:"◎",title:"Client",sub:"Safe retry",doc:"client"},
+          {id:"api",x:265,y:155,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Req key",doc:"api"},
+          {id:"kinesis",x:445,y:110,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Ordered",doc:"kinesis"},
+          {id:"dynamo",x:445,y:275,cls:"c-db",ico:"◼",title:"DynamoDB",sub:"Once-only",doc:"dynamo",badge:"NEW"},
+          {id:"redis",x:645,y:275,cls:"c-cache",ico:"⚡",title:"Redis",sub:"Locks",doc:"redis"},
+          {id:"ledger",x:645,y:110,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Committed 1×",doc:"ledger"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "kinesis", "#fb923c"],
-          ["kinesis", "dynamo", "#a78bfa"],
-          ["dynamo", "ledger", "#38bdf8"],
-          ["kinesis", "redis", "#34d399"],
-          ["redis", "ledger", "#34d399"]
-        ]
+        wires:[["client","api","#e8c170"],["api","kinesis","#fb923c"],["kinesis","dynamo","#a78bfa"],["dynamo","ledger","#38bdf8"],["api","redis","#34d399"]]
       },
       {
-        id: "dlq",
-        short: "DLQ",
-        title: "Poison stays out of the lane",
-        q: "A bad payload cannot hold a shard hostage.",
-        change: "Bounded retries, then dead letter. Replay is manual and logged.",
-        fail: "Endless retry turns one message into an outage.",
-        voice: "Isolation is a reliability feature. Not a nice-to-have.",
-        metrics: { rps: "2,000+", p99: "14 ms", dup: "blocked", dlq: "3" },
-        nodes: [
-          { id: "client", x: 10, y: 90, cls: "c-client", ico: "◎", title: "Client", sub: "Submit", doc: "client" },
-          { id: "api", x: 140, y: 90, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Ack 202", doc: "api" },
-          { id: "kinesis", x: 280, y: 90, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Shards", doc: "kinesis" },
-          { id: "dynamo", x: 280, y: 230, cls: "c-db", ico: "◼", title: "DynamoDB", sub: "Idempotent", doc: "dynamo" },
-          { id: "dlq", x: 430, y: 230, cls: "c-dlq", ico: "⚠", title: "DLQ", sub: "Poison", doc: "dlq", badge: "new" },
-          { id: "ledger", x: 430, y: 90, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Postgres", doc: "ledger" }
+        id:"dlq", short:"DLQ", title:"Quarantine poison payloads cleanly",
+        q:"One corrupted event must never stall an entire shard or block healthy callers.",
+        change:"After bounded retries, invalid payloads route to a Dead-Letter Queue (DLQ) for inspection.",
+        fail:"Click Poison Message above: without a DLQ, bad events loop infinitely and jam shard progress.",
+        trade:"Requires monitoring alerts on DLQ depth and an intentional replay tool after fixing bugs.",
+        metrics:{rps:"Unblocked",p99:"Fast ACK",dup:"Blocked",dlq:"Isolated"},
+        nodes:[
+          {id:"client",x:95,y:155,cls:"c-client",ico:"◎",title:"Client",sub:"Submit",doc:"client"},
+          {id:"api",x:265,y:155,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"HTTP 202",doc:"api"},
+          {id:"kinesis",x:445,y:110,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Shards",doc:"kinesis"},
+          {id:"dynamo",x:445,y:275,cls:"c-db",ico:"◼",title:"DynamoDB",sub:"Idempotent",doc:"dynamo"},
+          {id:"ledger",x:645,y:110,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Healthy flow",doc:"ledger"},
+          {id:"dlq",x:645,y:275,cls:"c-dlq",ico:"⚠",title:"DLQ",sub:"Quarantine",doc:"dlq",badge:"NEW"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "kinesis", "#fb923c"],
-          ["kinesis", "dynamo", "#a78bfa"],
-          ["dynamo", "ledger", "#38bdf8"],
-          ["kinesis", "dlq", "#f43f5e"]
-        ]
+        wires:[["client","api","#e8c170"],["api","kinesis","#fb923c"],["kinesis","dynamo","#a78bfa"],["dynamo","ledger","#38bdf8"],["kinesis","dlq","#f43f5e"]]
       },
       {
-        id: "ledger",
-        short: "Ledger",
-        title: "Settlement reads the books",
-        q: "The stream moves work. The ledger is what money believes.",
-        change: "Double-entry write. Debit and credit in one transaction.",
-        fail: "Streaming without a ledger means you cannot explain a balance.",
-        voice: "If I cannot reconcile it, I do not ship it.",
-        metrics: { rps: "2,000+", p99: "15 ms", dup: "blocked", dlq: "1" },
-        nodes: [
-          { id: "kinesis", x: 80, y: 140, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Input", doc: "kinesis" },
-          { id: "dynamo", x: 260, y: 80, cls: "c-db", ico: "◼", title: "DynamoDB", sub: "Once", doc: "dynamo" },
-          { id: "ledger", x: 260, y: 220, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Double entry", doc: "ledger", badge: "core" },
-          { id: "dlq", x: 460, y: 140, cls: "c-dlq", ico: "⚠", title: "DLQ", sub: "Isolated", doc: "dlq" }
+        id:"ledger", short:"Ledger", title:"Immutable double-entry accounting",
+        q:"Streams move events; an append-only ledger is what financial truth relies on.",
+        change:"Every processed event appends balanced debit and credit rows in one transaction.",
+        fail:"Mutable balance overwrites destroy audit history and hide race-condition discrepancies.",
+        trade:"Uses more storage and benefits from periodic snapshots for fast balance reads.",
+        metrics:{rps:"Audited",p99:"ACID",dup:"Blocked",dlq:"Isolated"},
+        nodes:[
+          {id:"kinesis",x:125,y:200,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Events",doc:"kinesis"},
+          {id:"dynamo",x:370,y:115,cls:"c-db",ico:"◼",title:"DynamoDB",sub:"Deduped",doc:"dynamo"},
+          {id:"dlq",x:370,y:285,cls:"c-dlq",ico:"⚠",title:"DLQ",sub:"Poison",doc:"dlq"},
+          {id:"ledger",x:625,y:200,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"D = C ✓",doc:"ledger",badge:"APPEND-ONLY"}
         ],
-        wires: [
-          ["kinesis", "dynamo", "#a78bfa"],
-          ["dynamo", "ledger", "#e8c170"],
-          ["kinesis", "dlq", "#f43f5e"]
-        ]
+        wires:[["kinesis","dynamo","#a78bfa"],["dynamo","ledger","#34d399"],["kinesis","dlq","#f43f5e"]]
       },
       {
-        id: "zones",
-        short: "Zones",
-        title: "One zone is a single point of failure",
-        q: "Zone A dies. Orders still accept. Workers continue in Zone B.",
-        change: "Active-active consumers. Redis Sentinel. No cold standby story.",
-        fail: "A single AZ design is a scheduled outage.",
-        voice: "I design for the failure I have already seen, not the one on a slide.",
-        metrics: { rps: "2,000+", p99: "16 ms", dup: "blocked", dlq: "0" },
-        nodes: [
-          { id: "api", x: 40, y: 150, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Multi-AZ", doc: "api" },
-          { id: "kinesis", x: 200, y: 150, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Regional", doc: "kinesis" },
-          { id: "zoneA", x: 380, y: 70, cls: "c-zone", ico: "A", title: "Zone A", sub: "Workers", doc: "zoneA", badge: "live" },
-          { id: "zoneB", x: 380, y: 240, cls: "c-zone", ico: "B", title: "Zone B", sub: "Workers", doc: "zoneB", badge: "live" },
-          { id: "ledger", x: 560, y: 150, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Multi-AZ", doc: "ledger" }
+        id:"zones", short:"Multi-AZ", title:"Survive zone failure automatically",
+        q:"Cloud zones degrade. Automated health probes shift routing cleanly to a warm secondary zone.",
+        change:"Consumers, Redis Sentinel, and database replicas span Zone A and Zone B.",
+        fail:"Click Zone Outage above: a single-zone setup stays down until manual intervention.",
+        trade:"Higher baseline infrastructure spend in exchange for continuous availability.",
+        metrics:{rps:"Redundant",p99:"Steady",dup:"Blocked",dlq:"Isolated"},
+        nodes:[
+          {id:"api",x:115,y:200,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Multi-AZ",doc:"api"},
+          {id:"kinesis",x:290,y:200,cls:"c-stream",ico:"≋",title:"AWS Kinesis",sub:"Regional",doc:"kinesis"},
+          {id:"zoneA",x:475,y:105,cls:"c-zone",ico:"A",title:"Zone A",sub:"Primary",doc:"zoneA",badge:"AZ-A"},
+          {id:"zoneB",x:475,y:295,cls:"c-zone",ico:"B",title:"Zone B",sub:"Failover",doc:"zoneB",badge:"AZ-B"},
+          {id:"ledger",x:655,y:200,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Replicated",doc:"ledger"}
         ],
-        wires: [
-          ["api", "kinesis", "#38bdf8"],
-          ["kinesis", "zoneA", "#34d399"],
-          ["kinesis", "zoneB", "#34d399"],
-          ["zoneA", "ledger", "#e8c170"],
-          ["zoneB", "ledger", "#e8c170"]
-        ]
+        wires:[["api","kinesis","#38bdf8"],["kinesis","zoneA","#34d399"],["kinesis","zoneB","#34d399"],["zoneA","ledger","#e8c170"],["zoneB","ledger","#e8c170"]]
       },
       {
-        id: "drill",
-        short: "Drill",
-        title: "Break it on purpose",
-        q: "Duplicate retry and zone loss are switches, not theory.",
-        change: "Use the top toggles. Watch metrics and the log.",
-        fail: "A design that cannot be drilled is a story, not a system.",
-        voice: "If I cannot fail it in a lab, I do not trust it in production.",
-        metrics: { rps: "2,000+", p99: "16 ms", dup: "blocked", dlq: "0" },
-        nodes: [
-          { id: "client", x: 20, y: 150, cls: "c-client", ico: "◎", title: "Client", sub: "Retry", doc: "client" },
-          { id: "api", x: 150, y: 150, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Edge", doc: "api" },
-          { id: "kinesis", x: 290, y: 150, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Log", doc: "kinesis" },
-          { id: "dynamo", x: 430, y: 60, cls: "c-db", ico: "◼", title: "DynamoDB", sub: "Once", doc: "dynamo" },
-          { id: "zoneA", x: 430, y: 160, cls: "c-zone", ico: "A", title: "Zone A", sub: "Can die", doc: "zoneA" },
-          { id: "zoneB", x: 430, y: 260, cls: "c-zone", ico: "B", title: "Zone B", sub: "Continues", doc: "zoneB" },
-          { id: "ledger", x: 580, y: 150, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Truth", doc: "ledger" }
+        id:"drill", short:"Fault drill", title:"Break every layer on purpose",
+        q:"A diagram on paper proves nothing until you inject retries, bad payloads, and zone outages.",
+        change:"Toggle Duplicate Retry, Poison Message, or Zone Outage at the top and inspect each node.",
+        fail:"Untested failover and replay tools almost always break under real incident pressure.",
+        trade:"Schedule regular chaos drills while systems are calm—not during peak load.",
+        metrics:{rps:"Drilled",p99:"Bounded",dup:"Blocked",dlq:"Safe"},
+        nodes:[
+          {id:"client",x:95,y:200,cls:"c-client",ico:"◎",title:"Client",sub:"Retries",doc:"client"},
+          {id:"api",x:235,y:200,cls:"c-api",ico:"⟨/⟩",title:"API",sub:"Edge",doc:"api"},
+          {id:"kinesis",x:380,y:115,cls:"c-stream",ico:"≋",title:"Kinesis",sub:"Log",doc:"kinesis"},
+          {id:"dynamo",x:380,y:285,cls:"c-db",ico:"◼",title:"DynamoDB",sub:"Once",doc:"dynamo"},
+          {id:"zoneA",x:530,y:105,cls:"c-zone",ico:"A",title:"Zone A",sub:"Active",doc:"zoneA"},
+          {id:"zoneB",x:530,y:295,cls:"c-zone",ico:"B",title:"Zone B",sub:"Warm",doc:"zoneB"},
+          {id:"ledger",x:670,y:200,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"Truth",doc:"ledger"}
         ],
-        wires: [
-          ["client", "api", "#e8c170"],
-          ["api", "kinesis", "#fb923c"],
-          ["kinesis", "dynamo", "#a78bfa"],
-          ["kinesis", "zoneA", "#34d399"],
-          ["kinesis", "zoneB", "#34d399"],
-          ["dynamo", "ledger", "#38bdf8"],
-          ["zoneA", "ledger", "#e8c170"],
-          ["zoneB", "ledger", "#e8c170"]
-        ]
+        wires:[["client","api","#e8c170"],["api","kinesis","#fb923c"],["kinesis","dynamo","#a78bfa"],["kinesis","zoneA","#34d399"],["kinesis","zoneB","#34d399"],["dynamo","ledger","#38bdf8"],["zoneA","ledger","#e8c170"],["zoneB","ledger","#e8c170"]]
       },
       {
-        id: "close",
-        short: "Close",
-        title: "What has to stay true",
-        q: "No silent loss. No double execute. No single zone fantasy.",
-        change: "Full path remains. The constraints are the product.",
-        fail: "Anything weaker is a demo.",
-        voice: "That is the bar I bring into a design review.",
-        metrics: { rps: "2,000+", p99: "15 ms", dup: "blocked", dlq: "0" },
-        nodes: [
-          { id: "api", x: 40, y: 150, cls: "c-api", ico: "⟨/⟩", title: "API", sub: "Accept", doc: "api" },
-          { id: "kinesis", x: 180, y: 150, cls: "c-stream", ico: "≋", title: "Kinesis", sub: "Order", doc: "kinesis" },
-          { id: "dynamo", x: 330, y: 70, cls: "c-db", ico: "◼", title: "DynamoDB", sub: "Once", doc: "dynamo" },
-          { id: "dlq", x: 330, y: 230, cls: "c-dlq", ico: "⚠", title: "DLQ", sub: "Isolate", doc: "dlq" },
-          { id: "ledger", x: 500, y: 150, cls: "c-ledger", ico: "▤", title: "Ledger", sub: "Settle", doc: "ledger" }
+        id:"invariants", short:"Invariants", title:"The four rules that keep it safe",
+        q:"Buffer bursts, enforce once-only writes, quarantine bad payloads, and keep money append-only.",
+        change:"Full resilient path active across ingestion, dedupe, quarantine, and double-entry state.",
+        fail:"Skipping any one rule leaves a gap when real networks, clients, or zones misbehave.",
+        trade:"Every layer earns its keep by preventing a specific real-world failure mode.",
+        metrics:{rps:"Resilient",p99:"Bounded",dup:"Blocked",dlq:"Replayable"},
+        nodes:[
+          {id:"api",x:115,y:200,cls:"c-api",ico:"⟨/⟩",title:"API Edge",sub:"Fast ACK",doc:"api"},
+          {id:"kinesis",x:295,y:200,cls:"c-stream",ico:"≋",title:"Kinesis",sub:"Durable",doc:"kinesis"},
+          {id:"dynamo",x:475,y:115,cls:"c-db",ico:"◼",title:"DynamoDB",sub:"Idempotent",doc:"dynamo"},
+          {id:"dlq",x:475,y:285,cls:"c-dlq",ico:"⚠",title:"DLQ",sub:"Quarantine",doc:"dlq"},
+          {id:"ledger",x:655,y:200,cls:"c-ledger",ico:"▤",title:"Ledger",sub:"D = C ✓",doc:"ledger",badge:"VERIFIED"}
         ],
-        wires: [
-          ["api", "kinesis", "#38bdf8"],
-          ["kinesis", "dynamo", "#a78bfa"],
-          ["kinesis", "dlq", "#f43f5e"],
-          ["dynamo", "ledger", "#e8c170"]
-        ]
+        wires:[["api","kinesis","#38bdf8"],["kinesis","dynamo","#a78bfa"],["kinesis","dlq","#f43f5e"],["dynamo","ledger","#34d399"]]
       }
     ];
 
-    let idx = 0;
-    let fault = "normal"; // normal | dup | zone
-    let selected = null;
+    let idx = 0, fault = "normal", tiltX = 16, hoverRx = 0, hoverRy = 0;
 
     const el = {
       steps: document.getElementById("steps"),
@@ -480,189 +439,226 @@
       wires: document.getElementById("wires"),
       hud: document.getElementById("hud"),
       log: document.getElementById("log"),
+      board: document.getElementById("board"),
+      scaler: document.getElementById("scaler"),
+      viewport: document.getElementById("viewport"),
       railTitle: document.getElementById("railTitle"),
       railQ: document.getElementById("railQ"),
       railChange: document.getElementById("railChange"),
       railFail: document.getElementById("railFail"),
-      railVoice: document.getElementById("railVoice"),
+      railTrade: document.getElementById("railTrade"),
       inspector: document.getElementById("inspector"),
       insTitle: document.getElementById("insTitle"),
       insBody: document.getElementById("insBody"),
       insTag: document.getElementById("insTag")
     };
 
-    function centerOf(n) {
-      return { x: n.x + 59, y: n.y + 29 };
-    }
+    const applyTilt = () => {
+      el.board.style.transform = `rotateX(${(tiltX + hoverRx).toFixed(2)}deg) rotateY(${hoverRy.toFixed(2)}deg)`;
+    };
+    const fitBoard = () => {
+      const r = el.viewport.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const s = Math.min(1, (r.width - 28) / 760, (r.height - 28) / 420);
+      el.scaler.style.transform = `scale(${Math.max(0.45, s).toFixed(3)})`;
+    };
+    if (window.ResizeObserver) new ResizeObserver(fitBoard).observe(el.viewport);
+    window.addEventListener("resize", fitBoard);
 
-    function logLine(cls, text) {
+    const logLine = (cls, txt) => {
+      if (!txt) return;
       const d = document.createElement("div");
       d.className = cls;
-      d.textContent = `${new Date().toLocaleTimeString()} · ${text}`;
+      d.textContent = `${new Date().toLocaleTimeString()} · ${txt}`;
       el.log.prepend(d);
-      while (el.log.children.length > 8) el.log.lastChild.remove();
-    }
+      while (el.log.children.length > 6) el.log.lastChild.remove();
+    };
 
-    function openDoc(key) {
-      const d = DOCS[key];
-      if (!d) return;
-      selected = key;
+    const openDoc = (key) => {
+      const d = DOCS[key]; if (!d) return;
       el.insTitle.textContent = d.title;
       el.insBody.textContent = d.body;
       el.insTag.textContent = d.tag;
       el.inspector.classList.add("open");
       document.querySelectorAll(".node").forEach(n => n.classList.toggle("selected", n.dataset.doc === key));
-    }
+    };
 
-    function applyFaultVisual(nodes) {
-      nodes.forEach(n => {
-        const nodeEl = document.querySelector(`.node[data-id="${n.id}"]`);
-        if (!nodeEl) return;
-        nodeEl.classList.remove("fail");
-        if (fault === "zone" && n.id === "zoneA") nodeEl.classList.add("fail");
-        if (fault === "dup" && (n.id === "dynamo" || n.id === "client")) nodeEl.classList.add("fail");
-      });
-    }
-
-    function metricsFor(stage) {
-      const m = { ...stage.metrics };
-      if (fault === "dup") {
-        m.dup = stage.id === "sync" || stage.id === "numbers" || stage.id === "stream" || stage.id === "redis" ? "DOUBLE" : "blocked";
-        if (m.dup === "DOUBLE") m.p99 = "22 ms";
-      }
-      if (fault === "zone") {
-        m.p99 = "28 ms";
-        m.rps = "1,850";
-        if (stage.id === "zones" || stage.id === "drill" || stage.id === "close") m.p99 = "17 ms";
-      }
-      return m;
-    }
-
-    function renderHUD(stage) {
-      const m = metricsFor(stage);
-      const dupClass = m.dup === "DOUBLE" ? "bad" : m.dup === "blocked" ? "good" : "warn";
-      el.hud.innerHTML = `
-        <div class="metric"><div class="l">Ingest</div><div class="v">${m.rps}</div></div>
-        <div class="metric"><div class="l">p99 accept</div><div class="v">${m.p99}</div></div>
-        <div class="metric"><div class="l">Duplicate</div><div class="v ${dupClass}">${m.dup}</div></div>
-        <div class="metric"><div class="l">DLQ depth</div><div class="v">${m.dlq}</div></div>
-      `;
-    }
-
-    function renderSteps() {
-      el.steps.innerHTML = STAGES.map((s, i) => `
-        <button class="step ${i === idx ? "active" : ""} ${i < idx ? "done" : ""}" data-i="${i}" type="button">
-          <strong>${String(i + 1).padStart(2, "0")} · ${s.short}</strong>
-          <span>${s.title}</span>
-        </button>
-      `).join("");
-      el.steps.querySelectorAll(".step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          idx = Number(btn.dataset.i);
-          render();
-        });
-      });
-    }
-
-    function renderScene(stage) {
+    const renderScene = (stage) => {
       const map = Object.fromEntries(stage.nodes.map(n => [n.id, n]));
-      el.nodes.innerHTML = stage.nodes.map(n => `
-        <div class="node ${n.cls}" data-id="${n.id}" data-doc="${n.doc}" style="left:${n.x}px;top:${n.y}px">
-          ${n.badge ? `<span class="badge">${n.badge}</span>` : ""}
-          <div class="ico">${n.ico}</div>
-          <div class="ttl">${n.title}</div>
-          <div class="sub">${n.sub}</div>
-        </div>
-      `).join("");
+      el.nodes.innerHTML = stage.nodes.map(n => {
+        const isZoneAFail = fault === "zone" && (n.id === "zoneA" || (stage.id === "sync" && n.id === "ledger"));
+        const isDupFail = fault === "dup" && (n.id === "client" || (n.id === "dynamo") || (stage.id === "sync" && n.id === "ledger"));
+        const isPoison = fault === "poison" && (n.id === "dlq" || (!map.dlq && n.id === "ledger"));
+        const failCls = (isZoneAFail || (fault === "dup" && stage.id !== "once" && stage.id !== "dlq" && stage.id !== "ledger" && stage.id !== "zones" && stage.id !== "drill" && stage.id !== "invariants" && n.id === "ledger") || (fault === "poison" && !map.dlq && n.id === "ledger")) ? "fail" : "";
+        const dimCls = isZoneAFail ? "dim" : "";
+        let bdg = n.badge || "";
+        let bCol = "#34d399";
+        if (isZoneAFail) { bdg = "DOWN"; bCol = "#f43f5e"; }
+        else if (fault === "zone" && n.id === "zoneB") { bdg = "ACTIVE ✓"; bCol = "#34d399"; }
+        else if (fault === "dup" && n.id === "dynamo") { bdg = "DEDUPED ✓"; bCol = "#34d399"; }
+        else if (fault === "dup" && !map.dynamo && n.id === "ledger") { bdg = "2× WRITE!"; bCol = "#f43f5e"; }
+        else if (isPoison && n.id === "dlq") { bdg = "CAUGHT ✓"; bCol = "#f59e0b"; }
+        else if (isPoison && n.id === "ledger") { bdg = "STALLED!"; bCol = "#f43f5e"; }
+
+        return `
+          <div class="node ${n.cls} ${failCls} ${dimCls}" data-id="${n.id}" data-doc="${n.doc}" style="left:${n.x}px;top:${n.y}px">
+            <div class="n-shadow"></div>
+            <div class="n-wall-2"></div>
+            <div class="n-wall-1"></div>
+            <div class="n-face">
+              <div class="ico">${n.ico}</div>
+              <div class="ttl">${n.title}</div>
+              <div class="sub">${n.sub}</div>
+            </div>
+            ${bdg ? `<span class="badge" style="color:${bCol}">${bdg}</span>` : ""}
+          </div>`;
+      }).join("");
 
       el.nodes.querySelectorAll(".node").forEach(node => {
         node.addEventListener("click", e => {
           e.stopPropagation();
           openDoc(node.dataset.doc);
-          logLine("info", `Inspect ${node.querySelector(".ttl").textContent}`);
+          logLine("info", `Inspected ${node.querySelector(".ttl").textContent}`);
         });
       });
 
-      const paths = stage.wires.map(([a, b, color], i) => {
+      // Synchronized exact center-to-center wires on floor
+      el.wires.innerHTML = stage.wires.map(([a, b, baseCol], i) => {
         const A = map[a], B = map[b];
         if (!A || !B) return "";
-        const p1 = centerOf(A), p2 = centerOf(B);
-        const mx = (p1.x + p2.x) / 2;
-        const my = (p1.y + p2.y) / 2 - 20;
-        const d = `M ${p1.x} ${p1.y} Q ${mx} ${my} ${p2.x} ${p2.y}`;
-        const dur = 1.6 + (i % 3) * 0.25;
-        return `
-          <path d="${d}" stroke="${color}" stroke-dasharray="6 6" opacity="0.9">
-            <animate attributeName="stroke-dashoffset" from="24" to="0" dur="${dur}s" repeatCount="indefinite" />
-          </path>
-          <circle r="3.5" fill="${color}" class="pkt">
-            <animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}" />
-          </circle>
-        `;
-      }).join("");
-      el.wires.innerHTML = paths;
-      applyFaultVisual(stage.nodes);
-    }
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 - (Math.abs(A.y - B.y) < 10 ? 22 : 0);
+        const d = `M ${A.x} ${A.y} Q ${mx} ${my} ${B.x} ${B.y}`;
+        let col = baseCol, dash = "", pkts = [baseCol];
 
-    function renderRail(stage) {
-      el.railTitle.innerHTML = stage.title.replace(/once/i, '<em>once</em>').replace(/failure/i, '<em>failure</em>');
-      if (!el.railTitle.innerHTML.includes("<em>")) {
-        el.railTitle.textContent = stage.title;
-      }
+        if (fault === "zone" && (a === "zoneA" || b === "zoneA")) {
+          col = "#f43f5e"; dash = "6 5"; pkts = [];
+        } else if (fault === "zone" && (a === "zoneB" || b === "zoneB")) {
+          col = "#34d399"; pkts = ["#34d399", "#34d399"];
+        } else if (fault === "dup" && (a === "client" || b === "dynamo" || (!map.dynamo && b === "ledger"))) {
+          col = "#f43f5e"; pkts = ["#fb923c", "#f43f5e"];
+        } else if (fault === "poison" && b === "dlq") {
+          col = "#f59e0b"; dash = "5 4"; pkts = ["#f59e0b", "#f43f5e"];
+        }
+
+        const dur = (1.5 + (i % 3) * 0.25).toFixed(2);
+        const dots = pkts.map((pc, pi) =>
+          `<circle r="4.2" fill="${pc}"><animateMotion dur="${dur}s" begin="${(pi * 0.45).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`
+        ).join("");
+        return `<path d="${d}" stroke="${col}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="0.88"/>${dots}`;
+      }).join("");
+    };
+
+    const renderHUD = (stage) => {
+      const m = { ...stage.metrics };
+      const hasDedup = ["once","dlq","ledger","zones","drill","invariants"].includes(stage.id);
+      const hasDlq = ["dlq","ledger","drill","invariants"].includes(stage.id);
+      const hasZones = ["zones","drill"].includes(stage.id);
+
+      if (fault === "dup") m.dup = hasDedup ? "Blocked ✓" : "2× Fill!";
+      if (fault === "poison") m.dlq = hasDlq ? "Isolated ✓" : "Stalled!";
+      if (fault === "zone") { m.p99 = hasZones ? "Rerouted ✓" : "Outage!"; }
+
+      const dupCls = m.dup.includes("!") ? "bad" : m.dup.includes("✓") ? "good" : "";
+      const p99Cls = m.p99.includes("!") ? "bad" : m.p99.includes("✓") ? "good" : "";
+      const dlqCls = m.dlq.includes("!") ? "bad" : m.dlq.includes("✓") ? "good" : "";
+
+      el.hud.innerHTML = `
+        <div class="metric"><div class="l">Load</div><div class="v">${m.rps}</div></div>
+        <div class="metric"><div class="l">Latency</div><div class="v ${p99Cls}">${m.p99}</div></div>
+        <div class="metric"><div class="l">Duplicate</div><div class="v ${dupCls}">${m.dup}</div></div>
+        <div class="metric"><div class="l">Poison msg</div><div class="v ${dlqCls}">${m.dlq}</div></div>
+      `;
+    };
+
+    const render = () => {
+      const stage = STAGES[idx];
+      el.steps.innerHTML = STAGES.map((s, i) => `
+        <button class="step ${i === idx ? "active" : ""} ${i < idx ? "done" : ""}" data-i="${i}" type="button">
+          <strong>${String(i + 1).padStart(2, "0")} · ${s.short}</strong>
+          <span>${s.title}</span>
+        </button>`).join("");
+      el.steps.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => { idx = Number(b.dataset.i); render(); }));
+
+      renderHUD(stage);
+      renderScene(stage);
+      el.railTitle.textContent = stage.title;
       el.railQ.textContent = stage.q;
       el.railChange.textContent = stage.change;
       el.railFail.textContent = stage.fail;
-      el.railVoice.textContent = stage.voice;
-    }
+      el.railTrade.textContent = stage.trade;
+      document.getElementById("btnBack").disabled = idx === 0;
+      document.getElementById("btnNext").textContent = idx < STAGES.length - 1 ? "Next →" : "Back to Map ↗";
 
-    function render() {
-      const stage = STAGES[idx];
-      renderSteps();
-      renderHUD(stage);
-      renderScene(stage);
-      renderRail(stage);
-      if (fault === "dup") logLine(stage.metrics.dup === "blocked" || ["once","dlq","ledger","zones","drill","close"].includes(stage.id) ? "ok" : "err",
-        fault === "dup" ? (["once","dlq","ledger","zones","drill","close"].includes(stage.id) ? "Duplicate blocked by conditional put" : "Duplicate would double-fill on this stage") : "");
-      if (fault === "zone") logLine("err", "Zone A marked down · traffic on Zone B");
-      if (fault === "normal") logLine("info", `Stage ${idx + 1}/${STAGES.length} · ${stage.short}`);
-    }
+      if (fault === "dup") logLine(["once","dlq","ledger","zones","drill","invariants"].includes(stage.id) ? "ok" : "err",
+        ["once","dlq","ledger","zones","drill","invariants"].includes(stage.id) ? "Duplicate retry caught by DynamoDB conditional put" : "Duplicate retry would double-execute here");
+      else if (fault === "poison") logLine(["dlq","ledger","drill","invariants"].includes(stage.id) ? "ok" : "err",
+        ["dlq","ledger","drill","invariants"].includes(stage.id) ? "Poison message quarantined in DLQ; main path clear" : "Poison payload stalled worker lane");
+      else if (fault === "zone") logLine(["zones","drill"].includes(stage.id) ? "ok" : "err",
+        ["zones","drill"].includes(stage.id) ? "Zone A outage detected — traffic continues in Zone B" : "Single-zone failure took path offline");
+      else logLine("info", `Stage ${idx + 1}/${STAGES.length} · ${stage.short}`);
+    };
 
-    function setFault(next) {
+    const setFault = (next) => {
       fault = next;
       document.getElementById("faultNormal").classList.toggle("on", next === "normal");
       document.getElementById("faultDup").classList.toggle("on", next === "dup");
+      document.getElementById("faultPoison").classList.toggle("on", next === "poison");
       document.getElementById("faultZone").classList.toggle("on", next === "zone");
       render();
-    }
+    };
 
     document.getElementById("faultNormal").addEventListener("click", () => setFault("normal"));
     document.getElementById("faultDup").addEventListener("click", () => setFault("dup"));
+    document.getElementById("faultPoison").addEventListener("click", () => setFault("poison"));
     document.getElementById("faultZone").addEventListener("click", () => setFault("zone"));
-    document.getElementById("btnBack").addEventListener("click", () => { idx = Math.max(0, idx - 1); render(); });
-    document.getElementById("btnNext").addEventListener("click", () => { idx = Math.min(STAGES.length - 1, idx + 1); render(); });
-    document.getElementById("btnReplay").addEventListener("click", () => { idx = 0; setFault("normal"); el.log.innerHTML = ""; render(); logLine("info", "Replay from baseline"); });
+
+    const setView = (deg, id) => {
+      tiltX = deg;
+      ["vFlat","vIso","vDeep"].forEach(k => document.getElementById(k).classList.toggle("on", k === id));
+      applyTilt();
+    };
+    document.getElementById("vFlat").addEventListener("click", () => setView(0, "vFlat"));
+    document.getElementById("vIso").addEventListener("click", () => setView(16, "vIso"));
+    document.getElementById("vDeep").addEventListener("click", () => setView(34, "vDeep"));
+
+    el.viewport.addEventListener("pointermove", e => {
+      const r = el.viewport.getBoundingClientRect();
+      hoverRy = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      hoverRx = -((e.clientY - r.top) / r.height - 0.5) * 8;
+      applyTilt();
+    });
+    el.viewport.addEventListener("pointerleave", () => { hoverRx = 0; hoverRy = 0; applyTilt(); });
+
+    document.getElementById("btnBack").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (idx < STAGES.length - 1) { idx++; render(); }
+      else window.location.href = "index.html";
+    });
+    document.getElementById("btnReplay").addEventListener("click", () => { idx = 0; setFault("normal"); el.log.innerHTML = ""; render(); });
     document.getElementById("insClose").addEventListener("click", () => el.inspector.classList.remove("open"));
+    el.viewport.addEventListener("click", () => el.inspector.classList.remove("open"));
+
     document.getElementById("themeBtn").addEventListener("click", () => {
       const h = document.documentElement;
       const n = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
       h.setAttribute("data-theme", n);
       document.getElementById("themeBtn").textContent = n === "dark" ? "☀" : "☾";
     });
+
     document.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") document.getElementById("btnNext").click();
       if (e.key === "ArrowLeft") document.getElementById("btnBack").click();
       if (e.key.toLowerCase() === "r") document.getElementById("btnReplay").click();
       if (e.key === "1") setFault("normal");
       if (e.key === "2") setFault("dup");
-      if (e.key === "3") setFault("zone");
+      if (e.key === "3") setFault("poison");
+      if (e.key === "4") setFault("zone");
       if (e.key === "Escape") el.inspector.classList.remove("open");
     });
 
-    // Board never tracks the mouse. Only nodes respond.
-    document.getElementById("viewport").addEventListener("pointermove", () => {});
-
+    applyTilt();
+    fitBoard();
     render();
-    logLine("info", "Lab ready · click any box");
   </script>
 </body>
 </html>
